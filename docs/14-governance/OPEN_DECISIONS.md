@@ -1,31 +1,31 @@
-# Ally Care — Open Decisions & Decision Packets
+# AP Care — Open Decisions & Decision Packets
 
 | Field | Value |
 |---|---|
 | **Document ID** | `GOV-002` |
 | **Status** | `DRAFT — PENDING REVIEW` |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Last Updated** | `2026-12-21` |
 | **Owner** | Ally Partners — Founder & Product Governance Lead |
-| **Source References** | `SRC-001` (Sections 1–20), `SRC-002`, `EXT-018`–`EXT-029` |
+| **Source References** | `SRC-001` (Sections 1–20), `SRC-002`, `EXT-018`–`EXT-037` |
 | **Dependencies** | [`DECISION_REGISTER.md`](DECISION_REGISTER.md), [`RISK_REGISTER.md`](RISK_REGISTER.md), [`../13-delivery-roadmap/MVP_DELIVERY_PLAN.md`](../13-delivery-roadmap/MVP_DELIVERY_PLAN.md) |
 
-> **Purpose:** Actionable decision packets for every **`BLOCKED` (7)**, **`PROPOSED` (12)**, and **`DEFERRED` (1)** item in [`DECISION_REGISTER.md`](DECISION_REGISTER.md) so founders, counsel, clinical advisers, designers, and engineers can approve, amend, or reject each item without hunting across 90+ files.
+> **Purpose:** Actionable decision packets for every **`BLOCKED` (6)**, **`PROPOSED` (13)**, and **`DEFERRED` (1)** item in [`DECISION_REGISTER.md`](DECISION_REGISTER.md) so founders, counsel, clinical advisers, designers, and engineers can approve, amend, or reject each item without hunting across 90+ files.
 
 ---
 
-## 1. Priority `BLOCKED` Decision Packets (External Legal / Clinical / Partner Blockers)
+## 1. Priority `BLOCKED` & Naming Decision Packets (External Legal / Clinical / Partner Gates)
 
-### `DEC-001` — Brand & Legal Entity Name (`BLOCKED`)
-- **Exact Question:** Should Ally Partners proceed with `Ally Care` / `Ally Care Health Technologies Limited`, modify the name, or adopt a distinct brand name given the verified active Nigerian digital health platform **`ALLYCare`** (BAS Technologies Limited / `ALLY Healthcare Limited`, NHIA-accredited HMO)?
-- **Options:**
-  1. *Proceed with `Ally Care` unchanged* — only if formal Nigerian IP counsel opinion clears Classes 35, 36, 42, 44 & passing-off risk.
-  2. *Qualify / modify the brand name* (co-existence strategy) — lower collision risk only if counsel confirms distinct commercial impression.
-  3. *Adopt a distinct new brand name* — cleanest trademark, CAC, `.ng` domain, app-store, and institutional-trust separation before engineering investment locks brand strings.
-- **Recommendation (`PROPOSED`):** Hold `Ally Care` strictly as an **internal working name**; run urgent live CAC + Nigerian Trademarks Registry search (`EXT-029`) and lean strongly toward **Option 3** unless counsel issues a clean clearance memo.
-- **Impact of Delay:** Blocks CAC incorporation, trademark filings, primary domain/email setup, final SVG export (`DEC-009`), pilot MSA execution, and public marketing. *Does NOT block Phase 1 internal coding under working name.*
+### `DEC-001` — Brand & Legal Entity Name: **`AP Care`** (`PROPOSED — PENDING CAC & TRADEMARK CLEARANCE`)
+- **Exact Question:** Should Ally Partners formally register and clear **`AP Care`** / **`AP Care Health Technologies Limited`** (adopted 2026-12-21 after comparative desk research superseded legacy `Ally Care` due to BAS Group's `ALLYCare` / `ALLY Healthcare Limited`)?
+- **Evaluated Options (Weighted Scores in [`NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md)):**
+  1. **`AP Care`** (`4.60 / 5.00` — **`RECOMMENDED / PROPOSED`**): Zero active Nigerian healthcare matches; fits 11-char SMS Sender ID (`7 chars`); scales beyond campuses; *strict rule: never abbreviate to standalone `APC` (`APC Cares` political party association)*.
+  2. **`ap Care - App`** (`2.53 / 5.00` — **`REJECTED`**): Inconsistent casing; `- App` contradicts mobile-first web/PWA (`DEC-012`).
+  3. **`Ally Partner Care`** (`2.50 / 5.00` — **`REJECTED`**): Nigerian searches still route directly to BAS Group's `ALLYCare` / `ALLY Healthcare Limited`; 17 chars exceeds SMS Sender ID limit.
+- **Recommendation (`PROPOSED`):** Commission live CAC reservation (`AP Care Health Technologies Limited`), Nigerian Trademarks Registry search (Nice Classes 35, 36, 42, 44), and registrar WHOIS check (`apcare.ng`, `apcare.com.ng`, `apcare.com`). Use `AP Care` strictly as a working name until counsel clears it.
+- **Impact of Delay:** Delays CAC incorporation, trademark filings, final domain purchase, `DEC-009` SVG wordmark update, pilot MSA signing, and public marketing. *Does NOT block Phase 1 internal coding with configurable brand strings.*
 - **Owner:** Founder + Nigerian IP Counsel.
-- **Required Evidence:** Live CAC reservation result + Trademarks Registry search report (Classes 35, 36, 42, 44) + signed IP counsel memo + Founder selection.
+- **Required Evidence:** Live CAC reservation result + Trademarks Registry search report (Classes 35, 36, 42, 44) + signed IP counsel memo + Founder approval.
 
 ### `DEC-016` — Pilot Institution Selection & Written Programme Approval (`BLOCKED`)
 - **Exact Question:** Which recognised Nigerian tertiary institution will host the closed Phase 8 pilot, what is the pilot cohort size/window, and which internal approvals (VC/Senate/Council/Bursary/Health/Legal) are required?
@@ -36,7 +36,7 @@
 - **Required Evidence:** Executed pilot MSA/MOU, institutional governance sign-off packet, approved notice version, recipient-policy schedule, and fee schedule.
 
 ### `DEC-017` — Production Cloud Region & NDPA 2023 Cross-Border Data Residency (`BLOCKED`)
-- **Exact Question:** Is in-country Nigeria hosting legally mandatory for Ally Care's health-coordination data, or may Ally Care deploy in an established global cloud region (e.g., AWS `af-south-1` Cape Town or `eu-west-1` Ireland) under NDPC cross-border transfer safeguards?
+- **Exact Question:** Is in-country Nigeria hosting legally mandatory for AP Care's health-coordination data, or may AP Care deploy in an established global cloud region (e.g., AWS `af-south-1` Cape Town or `eu-west-1` Ireland) under NDPC cross-border transfer safeguards?
 - **Options:**
   1. *Verified Nigerian Tier-3 local cloud/data centre* (strongest sovereignty; verify managed PG16 PITR, KMS, SLA & ops maturity).
   2. *Global cloud region (`eu-west-1` / `af-south-1`)* with executed SCCs, Transfer Impact Assessment (TIA), encryption & NDPA basis.
@@ -49,7 +49,7 @@
 ### `DEC-018` — NDPA Controller vs. Processor Role Split & DPA Terms (`BLOCKED`)
 - **Exact Question:** Under NDPA 2023, which entity is Data Controller, Joint Controller, or Data Processor for each processing activity (cohort roster/booking, specimen/clinical testing, platform security/audit, aggregate reporting)?
 - **Options:**
-  1. *Hypothesis Baseline:* Institution = Controller (programme/roster); Partner Lab = Independent Controller (clinical testing/records); Ally Care = Processor (coordination/reporting) + Independent Controller (platform security/audit logs).
+  1. *Hypothesis Baseline:* Institution = Controller (programme/roster); Partner Lab = Independent Controller (clinical testing/records); AP Care = Processor (coordination/reporting) + Independent Controller (platform security/audit logs).
   2. *Joint Controller arrangement* for specified overlapping stages (higher shared compliance duty).
 - **Recommendation (`PROPOSED`):** Validate **Option 1** with Nigerian counsel and draft clean bilateral/tripartite DPAs prohibiting secondary commercial use, specifying sub-processors, audit rights, and breach clocks.
 - **Impact of Delay:** Blocks Gate B legal readiness, privacy notice accuracy, and formal NDPC DCMI/DCPMI filing posture.
@@ -116,7 +116,7 @@ Observed discrepancies flagged during pre-development cross-document audit:
 ## 3. `DEFERRED` Decision Packet
 
 ### `DEC-010` — Tagline Evolution Beyond `Coordinated Campus Healthcare` (`DEFERRED`)
-- **Exact Question:** Should Ally Care replace `Coordinated Campus Healthcare` with a broader tagline covering occupational, pre-employment, and general wellness screening?
+- **Exact Question:** Should AP Care replace `Coordinated Campus Healthcare` with a broader tagline covering occupational, pre-employment, and general wellness screening?
 - **Options:** (1) Keep `Coordinated Campus Healthcare` for Phase 1 tertiary market; (2) Adopt broader corporate tagline now (e.g., *Coordinated Health Screening*); (3) Sub-brand per vertical later.
 - **Recommendation (`PROPOSED`):** Keep **`Coordinated Campus Healthcare`** for Phase 1 tertiary launch — clear, resonant, and accurate to `SRC-002`. Revisit at **Phase 9+ expansion trigger** (or bundle into `DEC-001` rebrand if a new name is selected!).
 - **Owner:** Founder.

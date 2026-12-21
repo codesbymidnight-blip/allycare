@@ -1,4 +1,4 @@
-# Ally Care — Competitor Feature Matrix
+# AP Care — Competitor Feature Matrix
 
 | Field | Value |
 |---|---|
@@ -27,7 +27,7 @@ Cells reflect **publicly verified capabilities only** — no hidden/login-walled
 
 ## 2. Operating Model & Clinical Governance Matrix
 
-| Capability / Boundary | Healthtracka | MyMedicalBank | MyLabScope | MDaaS / BeaconHealth | Clafiya | Helium Health | Reliance Health | SYNLAB Nigeria | Afriglobal Medicare | Medicat | CastleBranch | Point & Click | **Ally Care (PROPOSED)** |
+| Capability / Boundary | Healthtracka | MyMedicalBank | MyLabScope | MDaaS / BeaconHealth | Clafiya | Helium Health | Reliance Health | SYNLAB Nigeria | Afriglobal Medicare | Medicat | CastleBranch | Point & Click | **AP Care (PROPOSED)** |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **Country / Primary Market** | NG | NG | NG | NG | NG | NG/WA | NG | NG/Intl | NG | USA | USA | USA | **NG (Tertiary first)** |
 | **Owns / Operates Testing Labs** | No (partners) | No (marketplace) | No (lab SaaS) | Yes | No (marketplace) | No (EMR SaaS) | Partial (clinics + network) | Yes | Yes | No | No | No | **No (Strictly excluded)** |
@@ -42,9 +42,9 @@ Cells reflect **publicly verified capabilities only** — no hidden/login-walled
 
 ## 3. Workspace & Multi-Tenant Institution Matrix
 
-Evaluates coverage against Ally Care's **5 exact workspaces**.
+Evaluates coverage against AP Care's **5 exact workspaces**.
 
-| Workspace Capability | Healthtracka | MyMedicalBank | MyLabScope | MDaaS / BeaconHealth | Clafiya | Helium Health | Reliance Health | SYNLAB Nigeria | Afriglobal Medicare | Medicat | CastleBranch | Point & Click | **Ally Care (PROPOSED)** |
+| Workspace Capability | Healthtracka | MyMedicalBank | MyLabScope | MDaaS / BeaconHealth | Clafiya | Helium Health | Reliance Health | SYNLAB Nigeria | Afriglobal Medicare | Medicat | CastleBranch | Point & Click | **AP Care (PROPOSED)** |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **1. Student / Patient Self-Service Portal** | Yes (consumer) | Yes (consumer) | Yes (booking) | Partial | Yes (consumer) | Partial (patient) | Yes (enrollee) | Yes (patient) | Yes (app/web) | **Yes (student)** | **Yes (student)** | **Yes (student)** | **Yes (Cohort-aware)** |
 | **2. Partner Laboratory Portal** | NPD | Partial | **Yes** | Internal | NPD | Internal module | NPD | **Yes (`PathProvider`)** | NPD | No | NPD | No | **Yes (Credential-gated MLS)** |
@@ -58,9 +58,9 @@ Evaluates coverage against Ally Care's **5 exact workspaces**.
 
 ## 4. Twelve Domain Modules Coverage Matrix
 
-Evaluates coverage against Ally Care's **12 exact domain modules** (`SRC-001` Section 7).
+Evaluates coverage against AP Care's **12 exact domain modules** (`SRC-001` Section 7).
 
-| # | Domain Module | Healthtracka | MyMedicalBank | MyLabScope | MDaaS / BeaconHealth | Clafiya | Helium Health | Reliance Health | SYNLAB Nigeria | Afriglobal Medicare | Medicat | CastleBranch | Point & Click | **Ally Care (PROPOSED)** |
+| # | Domain Module | Healthtracka | MyMedicalBank | MyLabScope | MDaaS / BeaconHealth | Clafiya | Helium Health | Reliance Health | SYNLAB Nigeria | Afriglobal Medicare | Medicat | CastleBranch | Point & Click | **AP Care (PROPOSED)** |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Identity & Membership** | Partial | Partial | Partial | NPD | Partial | Yes | Yes | Partial | Partial | Yes | Yes | Yes | **Yes (Multi-tenant RBAC)** |
 | 2 | **Tenant & Institution** | Partial (corp) | No | Partial (lab) | No | Partial (corp) | Yes (hospital) | Partial (corp) | Partial (corp) | NPD | Yes | Yes | Yes | **Yes (NUC/NBTE/NCCE ready)** |
@@ -79,7 +79,7 @@ Evaluates coverage against Ally Care's **12 exact domain modules** (`SRC-001` Se
 
 ## 5. Nigerian Localisation & Readiness Summary
 
-| Localisation Dimension | Nigerian DTC / Marketplaces | Nigerian Lab SaaS & Chains | Nigerian EMR / HMO | US Campus EHR / Compliance | **Ally Care (PROPOSED)** |
+| Localisation Dimension | Nigerian DTC / Marketplaces | Nigerian Lab SaaS & Chains | Nigerian EMR / HMO | US Campus EHR / Compliance | **AP Care (PROPOSED)** |
 |---|---|---|---|---|---|
 | **Local Payment Rails (NGN, bank/card/transfer)** | Yes | Yes / Partial | Yes | No | **Yes (Config-driven, no hardcoded fees)** |
 | **MLSCN Act / ISO 15189 Partner Verification** | NPD | Partial / Yes (own ISO) | NPD | No | **Yes (Mandatory partner onboarding gate)** |

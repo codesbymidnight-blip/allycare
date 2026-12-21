@@ -1,4 +1,4 @@
-# Ally Care — Laboratory Onboarding (`OPS-002`)
+# AP Care — Laboratory Onboarding (`OPS-002`)
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-Partner laboratories are the **clinical backbone** of Ally Care. Because Ally Care does not own labs, collect specimens, or validate results, rigorous laboratory onboarding is essential to protect students, satisfy institutions, and shield Ally Care from clinical-quality and reputational failures (`RSK-003`).
+Partner laboratories are the **clinical backbone** of AP Care. Because AP Care does not own labs, collect specimens, or validate results, rigorous laboratory onboarding is essential to protect students, satisfy institutions, and shield AP Care from clinical-quality and reputational failures (`RSK-003`).
 
 This workflow covers **both**:
 - **Primary Screening Laboratories** (specimen collection, chain of custody, preliminary immunoassay screening, MLS validation & release)
@@ -72,7 +72,7 @@ flowchart LR
   - Strict labelling: preliminary positive = **PRESUMPTIVE**, never definitive.
   - Formal chain-of-custody referral obligation to contracted confirmatory reference lab.
   - Mandatory preservation of original result history on corrections (reason + MLS signer + timestamp).
-  - Confidentiality, NDPA 2023 security duties, breach-notification deadline (e.g., notify Ally Care immediately upon discovery — exact contractual hours set by legal counsel).
+  - Confidentiality, NDPA 2023 security duties, breach-notification deadline (e.g., notify AP Care immediately upon discovery — exact contractual hours set by legal counsel).
   - Immediate suspension rights if MLSCN license lapses, EQA fails, or SEV-1 quality breach occurs.
 
 ### Stage 5 — Credential & Technical Verification *(QA Lead — Hard Gate)*
@@ -92,7 +92,7 @@ flowchart LR
   - Scanning/verifying booking eligibility tokens (note: waiver status is hidden — all cleared students look identical!).
   - Chain-of-custody capture & rejected-specimen tagging.
   - Presumptive-positive confirmatory workflow (do NOT communicate "drug positive / guilty" verbally to students; follow approved clinical-counselling script).
-  - Executing versioned corrections instead of calling Ally Care to "delete a record."
+  - Executing versioned corrections instead of calling AP Care to "delete a record."
   - Escalation contacts for IT outages, disputed specimens, and privacy incidents.
 
 ### Stage 7 — Synthetic Sandbox End-to-End Test *(Ops + Lab Team + QA)*

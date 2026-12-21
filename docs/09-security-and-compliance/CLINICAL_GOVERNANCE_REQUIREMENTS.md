@@ -1,4 +1,4 @@
-# Ally Care — Clinical Governance Requirements
+# AP Care — Clinical Governance Requirements
 
 | Field | Value |
 |---|---|
@@ -11,13 +11,13 @@
 | **Dependencies** | [`PROJECT_CHARTER.md`](../00-foundation/PROJECT_CHARTER.md), [`PROVIDER_VERIFICATION.md`](../11-operations/PROVIDER_VERIFICATION.md), [`LABORATORY_ONBOARDING.md`](../11-operations/LABORATORY_ONBOARDING.md), [`INCIDENT_MANAGEMENT.md`](../11-operations/INCIDENT_MANAGEMENT.md) |
 
 > [!CAUTION]
-> **Not a Clinical Protocol:** This document defines **software and governance guardrails** ensuring Ally Care enforces safe clinical boundaries across independent partner laboratories. It is **NOT a medical SOP, toxicology manual, or clinical protocol**. Screening cutoffs, specimen-collection techniques, confirmatory assay validation, Medical Review Officer (MRO) procedures, and appeals protocols **must be authored/signed off by a qualified Nigerian medical practitioner, clinical toxicologist, and MLSCN-licensed laboratory governance adviser prior to live student processing (Gate B)**.
+> **Not a Clinical Protocol:** This document defines **software and governance guardrails** ensuring AP Care enforces safe clinical boundaries across independent partner laboratories. It is **NOT a medical SOP, toxicology manual, or clinical protocol**. Screening cutoffs, specimen-collection techniques, confirmatory assay validation, Medical Review Officer (MRO) procedures, and appeals protocols **must be authored/signed off by a qualified Nigerian medical practitioner, clinical toxicologist, and MLSCN-licensed laboratory governance adviser prior to live student processing (Gate B)**.
 
 ---
 
 ## 1. Accountability Separation: Coordinator vs. Partner Laboratory
 
-| Responsibility | Ally Care (Platform Coordinator) | Partner Laboratory (MLSCN-Verified) | Tertiary Institution (Health / Welfare) |
+| Responsibility | AP Care (Platform Coordinator) | Partner Laboratory (MLSCN-Verified) | Tertiary Institution (Health / Welfare) |
 |---|---|---|---|
 | Programme setup, eligibility, booking & payment routing | **Responsible** | Informed of assigned schedule | Approves policy & cohort |
 | Credential verification tracking & readiness gates | **Responsible** (verifies & enforces gate) | Submits valid licences & EQA | Views verified status badge |
@@ -63,7 +63,7 @@ stateDiagram-v2
 
 ## 3. Chain of Custody (CoC) Data Capture Requirements (`FR-030`–`FR-032`)
 
-**Partner laboratories retain physical custody and integrity of specimens at all times.** Ally Care provides the **digital append-only custody ledger** capturing structured metadata for evidential traceability and dispute resolution:
+**Partner laboratories retain physical custody and integrity of specimens at all times.** AP Care provides the **digital append-only custody ledger** capturing structured metadata for evidential traceability and dispute resolution:
 
 | Stage | Required Digital CoC Fields (Zero PII on Container!) |
 |---|---|
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 ## 6. Result Wording & Stigma-Free UI Standards
 
-| Avoid (Prohibited / Stigmatising) | Required Ally Care Terminology |
+| Avoid (Prohibited / Stigmatising) | Required AP Care Terminology |
 |---|---|
 | `POSITIVE` / `FAILED TEST` / `DIRTY` (on preliminary result) | **`Presumptive Positive — Confirmatory Lab Testing Required`** + plain-English note: *"Preliminary screening tests can sometimes react to legal medications or everyday substances. A confirmatory laboratory test (GC-MS / LC-MS/MS) is required before any final result."* |
 | `CLEAN` / `PASSED` | **`Negative — Within Screening Panel Thresholds`** |
@@ -106,7 +106,7 @@ stateDiagram-v2
 | `REJECTED STUDENT` (when sample fails QC) | **`Specimen Recollection Required`** + empathetic non-blaming reason (e.g., *"A new sample is needed to complete your check."*) |
 | Silent deletion / "Updated result" without explanation | **`Amended Result`** badge displaying version notice + guidance to contact support/medical unit for clarification |
 
-- **Privacy-Safe Alerts:** SMS/email/push alerts read strictly: *"There is an update available in your Ally Care portal. Sign in securely to view details."* — **never** naming analytes, test outcomes, or "drug test positive" (`FR-045`).
+- **Privacy-Safe Alerts:** SMS/email/push alerts read strictly: *"There is an update available in your AP Care portal. Sign in securely to view details."* — **never** naming analytes, test outcomes, or "drug test positive" (`FR-045`).
 - **Signposting:** Every released non-negative student result view displays verified campus **Health Centre / Counselling** and confidential **dispute/appeal** contact details (supplied by institution during onboarding).
 
 ---

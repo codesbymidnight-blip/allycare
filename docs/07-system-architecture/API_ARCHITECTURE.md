@@ -1,4 +1,4 @@
-# Ally Care — API Architecture & Contract Governance
+# AP Care — API Architecture & Contract Governance
 
 | Field | Value |
 |---|---|

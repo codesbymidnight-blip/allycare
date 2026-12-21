@@ -1,4 +1,4 @@
-# Ally Care — Responsive Design & Low-Bandwidth Strategy
+# AP Care — Responsive Design & Low-Bandwidth Strategy
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Nigerian Device & Connectivity Context
 
-Ally Care is designed **mobile-first** for the **Student Portal** and **public onboarding**, while ensuring **desktop-optimised clinical/operational efficiency** for partner labs, university leads, internal ops, and QA reviewers.
+AP Care is designed **mobile-first** for the **Student Portal** and **public onboarding**, while ensuring **desktop-optimised clinical/operational efficiency** for partner labs, university leads, internal ops, and QA reviewers.
 
 **Design Assumptions (`PROPOSED` engineering calibration):**
 - **Student Devices:** Predominantly mid-range and entry-level Android smartphones (`360×800`, `390×844`, `412×915` portrait CSS viewports), modest RAM, smaller screens, sometimes high ambient sunlight on campuses.
@@ -74,7 +74,7 @@ Fixed bottom tab bars (Student Portal) and sticky primary CTA footers **must** a
 
 ## 5. Touch Targets, Input Ergonomics & Fluid Sizing
 
-- **Touch Targets:** Minimum **`44×44 px`** on all mobile interactive elements (WCAG 2.2 SC 2.5.8 floor is `24×24 px`; Ally Care enforces `48px` height on primary Student buttons, `44px` on icons/nav tabs/chips).
+- **Touch Targets:** Minimum **`44×44 px`** on all mobile interactive elements (WCAG 2.2 SC 2.5.8 floor is `24×24 px`; AP Care enforces `48px` height on primary Student buttons, `44px` on icons/nav tabs/chips).
 - **Spacing Between Targets:** Minimum **`8px`** gap between adjacent buttons/chips to avoid mis-taps during check-in or consent acceptance.
 - **Mobile Form Ergonomics:**
   - Use appropriate keyboard types (`inputmode="numeric"` for OTP/verification codes, `type="email"` for institutional email, `type="tel"` for Nigerian phone numbers `+234`).

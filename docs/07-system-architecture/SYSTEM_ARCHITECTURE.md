@@ -1,4 +1,4 @@
-# Ally Care — System Architecture Overview
+# AP Care — System Architecture Overview
 
 | Field | Value |
 |---|---|
@@ -10,7 +10,7 @@
 | **Source References** | `SRC-001` (Sections 1, 3–7, 10–14, 16), `SRC-002` |
 | **Dependencies** | [`../03-product/PRODUCT_REQUIREMENTS.md`](../03-product/PRODUCT_REQUIREMENTS.md), [`../04-user-experience/WORKFLOW_SPECIFICATIONS.md`](../04-user-experience/WORKFLOW_SPECIFICATIONS.md), [`../06-technology-strategy/MOBILE_APPLICATION_DECISION.md`](../06-technology-strategy/MOBILE_APPLICATION_DECISION.md) |
 
-> **Architecture Posture (`VERIFIED` from `SRC-001` §1 & §5):** Ally Care is designed as a **clean, modular monolith** with stateless horizontal API instances, separate durable background worker processes, PostgreSQL 16 as system of record with Row-Level Security (RLS) defence-in-depth, Redis + BullMQ queues, private S3-compatible object storage, and adapter-isolated external integrations. Concrete vendor selections are `PROPOSED` in [`TECH_STACK_RECOMMENDATION.md`](TECH_STACK_RECOMMENDATION.md) (`DEC-013`).
+> **Architecture Posture (`VERIFIED` from `SRC-001` §1 & §5):** AP Care is designed as a **clean, modular monolith** with stateless horizontal API instances, separate durable background worker processes, PostgreSQL 16 as system of record with Row-Level Security (RLS) defence-in-depth, Redis + BullMQ queues, private S3-compatible object storage, and adapter-isolated external integrations. Concrete vendor selections are `PROPOSED` in [`TECH_STACK_RECOMMENDATION.md`](TECH_STACK_RECOMMENDATION.md) (`DEC-013`).
 
 ---
 
@@ -47,10 +47,10 @@ flowchart TD
     STU["Student<br/>(Mobile-First Web / PWA)"]
     LAB["Partner Lab Staff & MLS<br/>(Independent Accredited Lab)"]
     UNI["University Admins &<br/>Authorised Clinical Lead"]
-    OPS["Ally Care Operations,<br/>Finance & Support"]
+    OPS["AP Care Operations,<br/>Finance & Support"]
     QA["Quality, Compliance &<br/>Audit Reviewers"]
 
-    AC["Ally Care Platform<br/>(Coordination Only — NOT a Lab<br/>or Diagnostic Authority)"]
+    AC["AP Care Platform<br/>(Coordination Only — NOT a Lab<br/>or Diagnostic Authority)"]
 
     PSP["Licensed Nigerian PSP<br/>(Hosted Checkout + Signed Webhooks)<br/>[Adapter-Isolated]"]
     MSG["Email & SMS Gateways<br/>(Privacy-Safe Alerts Only)<br/>[Adapter-Isolated]"]
@@ -231,7 +231,7 @@ Every request and background task traverses these cleanly separated layers:
 2. **External Webhooks (PSP → API):** Separate webhook ingress endpoint verifying cryptographic HMAC signature, timestamp replay window, and event-ID uniqueness *before* trusting payload data.
 3. **API / Worker → PostgreSQL:** Dedicated least-privilege runtime DB role (cannot `UPDATE`/`DELETE` audit rows, authorised results, or posted ledger journals; cannot alter DDL; RLS enforced without `BYPASSRLS`).
 4. **Partner Lab Cross-Tenant Boundary:** Partner labs are separate entities from institution tenants and receive scoped assignment grants per `(institution, programme, service_scope)` ([`MULTI_TENANCY_ARCHITECTURE.md`](MULTI_TENANCY_ARCHITECTURE.md)).
-5. **Internal Ops Boundary:** Ally Care internal staff hold **no blanket clinical-record access**. Exceptional inspection requires the Break-Glass workflow (`FR-055`).
+5. **Internal Ops Boundary:** AP Care internal staff hold **no blanket clinical-record access**. Exceptional inspection requires the Break-Glass workflow (`FR-055`).
 
 ### 4.3 Integration & Clinical Boundary
 - External PSPs, email/SMS gateways, and future LIS/SIS connectors sit behind typed ports/adapters (`ADR-009`).

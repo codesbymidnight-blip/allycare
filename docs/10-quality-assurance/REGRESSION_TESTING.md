@@ -1,4 +1,4 @@
-# Ally Care — Regression Testing Strategy
+# AP Care — Regression Testing Strategy
 
 | Field | Value |
 |---|---|

@@ -1,4 +1,4 @@
-# Ally Care — Multi-Tenancy Architecture & Isolation Model
+# AP Care — Multi-Tenancy Architecture & Isolation Model
 
 | Field | Value |
 |---|---|
@@ -52,7 +52,7 @@ Conceptual policy structure enforced across three distinct access modes (bound s
 |---|---|---|
 | **`tenant_scoped`** | Student (`STU`), University (`UNI`) | `tenant_id = current_setting('app.current_tenant_id')::uuid` *(plus row-owner check `student_user_id = current_setting('app.current_actor_id')::uuid` for Student clinical reads)* |
 | **`provider_assigned`** | Partner Lab (`LAB`) | `EXISTS` join to active `provider_assignments` row matching `(provider_id = app.current_provider_id AND tenant_id = row.tenant_id AND programme_id = row.programme_id AND status = 'active')` |
-| **`ops_metadata_only`** | Ally Care Ops (`OPS`) | Allowed on operational tables (`tenants`, `providers`, `programmes`, `tickets`, `ledger_journals`); **DENIED on raw `result_versions` / clinical values** unless a valid, unexpired, approved `break_glass_grant_id` matches (`FR-055`)! |
+| **`ops_metadata_only`** | AP Care Ops (`OPS`) | Allowed on operational tables (`tenants`, `providers`, `programmes`, `tickets`, `ledger_journals`); **DENIED on raw `result_versions` / clinical values** unless a valid, unexpired, approved `break_glass_grant_id` matches (`FR-055`)! |
 | **`qa_audit_read`** | Quality & Audit (`QA`) | Read-only access to `audit_logs`, `provider_credentials`, `qc_eqa_evidence`, `quality_incidents`, `capa_items`, and redacted/version metadata per QA remit |
 
 **Fail-Closed Rule:** If `app.current_tenant_id` or `app.access_mode` is unset or null on a pooled connection, `current_setting(..., true)` yields `NULL` and **RLS returns zero rows / rejects writes**—never failing open!
@@ -71,7 +71,7 @@ How cross-tenant safety works without leaking data between universities:
 
 ---
 
-## 5. Ally Care Internal Ops: Zero Blanket Clinical Access (`FR-055`)
+## 5. AP Care Internal Ops: Zero Blanket Clinical Access (`FR-055`)
 
 Unlike typical SaaS platforms where internal super-admins can view every row:
 - **Ops staff** manage tenant onboarding, provider verification, programme setup, scheduling capacity, non-clinical exceptions, financial ledgers, reconciliation, queues, and support tickets.

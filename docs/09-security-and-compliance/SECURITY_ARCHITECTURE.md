@@ -1,4 +1,4 @@
-# Ally Care — Security Architecture
+# AP Care — Security Architecture
 
 | Field | Value |
 |---|---|
@@ -16,14 +16,14 @@
 
 ## 1. Security Objectives & Design Principles
 
-Ally Care coordinates highly sensitive health-screening workflows for Nigerian tertiary institutions on a **bootstrapped, modular-monolith** architecture (`NFR-018`). Because the platform handles sensitive health-adjacent records, multi-party financial settlements, and multi-institution tenancy, security is enforced through **defence in depth** — assuming any single layer (browser UI, API controller, cache, or developer workstation) could fail or be bypassed.
+AP Care coordinates highly sensitive health-screening workflows for Nigerian tertiary institutions on a **bootstrapped, modular-monolith** architecture (`NFR-018`). Because the platform handles sensitive health-adjacent records, multi-party financial settlements, and multi-institution tenancy, security is enforced through **defence in depth** — assuming any single layer (browser UI, API controller, cache, or developer workstation) could fail or be bypassed.
 
 | Principle | Architectural Meaning | Mapped Req / Rule |
 |---|---|---|
 | **Deny by Default** | Zero access to tenants, modules, clinical records, or exports without explicit server-side permission grants. | `FR-004`, `NFR-001` |
 | **Zero Trust in the Client** | Browser state, hidden buttons, query parameters, URL IDs, and payment redirects are never trusted for authorisation, pricing, or payment confirmation. | `FR-041`, `FR-042`, `NFR-020` |
 | **Tenant & Role Hard Isolation** | Every read/write enforces tenant scope, active workspace membership, assigned provider scope, and clinical credential status across API, service, DB (RLS), cache, queue, and object storage. | `FR-003`, `FR-023`, `NFR-001` |
-| **Clinical & Dignity Boundaries** | Ally Care coordinates workflows only; partner labs retain clinical/validation/release authority. Preliminary positives are never definitive. Zero automated adverse actions. | `SRC-001` §3; `FR-035`, `FR-039` |
+| **Clinical & Dignity Boundaries** | AP Care coordinates workflows only; partner labs retain clinical/validation/release authority. Preliminary positives are never definitive. Zero automated adverse actions. | `SRC-001` §3; `FR-035`, `FR-039` |
 | **Privacy & Data Minimisation** | Collect minimum required attributes; pseudonymise specimens (`FR-030`); keep raw results out of URLs, logs, notifications, and analytics. | `NFR-004`, `FR-045` |
 | **Tamper-Evident Accountability** | Sensitive access, result authorisations/corrections, role grants, exports, and financial journals are immutable and append-only. | `FR-038`, `FR-043`, `FR-052` |
 | **Synthetic-Only Non-Prod** | Strictly zero real student health, identity, or payment data inside dev, staging, demo, automated tests, or AI coding tools. | `NFR-004`, `WNT-006` |
@@ -130,7 +130,7 @@ flowchart TB
 
 ## 3. OWASP Top 10 & API Security Top 10 Mitigation Matrix
 
-| Risk Category | Ally Care Threat Example | Concrete Architectural Mitigation | Linked Req / Test |
+| Risk Category | AP Care Threat Example | Concrete Architectural Mitigation | Linked Req / Test |
 |---|---|---|---|
 | **Broken Object Level Auth (IDOR / BOLA)** | Student A changes `order_id` to view Student B's result; Lab A reads Lab B's unassigned queue. | Central RBAC+ABAC check + PostgreSQL RLS + composite `(tenant_id, id)` FKs + non-sequential UUIDv4/ULID identifiers; uniform 403/404 responses. | `FR-004`, `FR-023`, `NFR-001`, `TC-SEC-01` |
 | **Broken Authentication & MFA** | Credential stuffing against student portal; takeover of `LAB_DIRECTOR_AUTH` account. | Argon2id hashing, mandatory TOTP MFA for privileged roles, adaptive lockout/rate limits, rotating refresh tokens with reuse revocation, session kill on suspend. | `FR-001`, `FR-002`, `FR-005` |

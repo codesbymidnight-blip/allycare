@@ -1,4 +1,4 @@
-# Ally Care — Product Vision
+# AP Care — Product Vision
 
 | Field | Value |
 |---|---|
@@ -18,13 +18,13 @@
 
 **To become Nigeria's most trusted, privacy-preserving digital infrastructure for coordinating fair, transparent, and clinically accountable institutional health-screening programmes.**
 
-*Working Brand Note (`DEC-001`):* "Ally Care" (proposed entity: Ally Care Health Technologies Limited, parent: Ally Partners) is subject to Corporate Affairs Commission (CAC) availability, trademark clearance, and resolution of the naming conflict with active Nigerian brand `ALLYCare` (BAS Group). Product vision and architecture remain valid independent of the final cleared brand name.
+*Working Brand Note (`DEC-001`):* "AP Care" (proposed entity: AP Care Health Technologies Limited, parent: Ally Partners) is subject to Corporate Affairs Commission (CAC) availability, trademark clearance, and resolution of the naming conflict with active Nigerian brand `ALLYCare` (BAS Group). Product vision and architecture remain valid independent of the final cleared brand name.
 
 ---
 
 ## 2. Mission Statement
 
-Ally Care exists to replace fragmented spreadsheets, paper vouchers, opaque manual laboratory handoffs, and stigmatising campus workflows with one secure, multi-tenant coordination platform connecting **tertiary institutions**, **students**, and **independently operated, verified partner laboratories**—without ever usurping clinical judgement, student dignity, or institutional due process.
+AP Care exists to replace fragmented spreadsheets, paper vouchers, opaque manual laboratory handoffs, and stigmatising campus workflows with one secure, multi-tenant coordination platform connecting **tertiary institutions**, **students**, and **independently operated, verified partner laboratories**—without ever usurping clinical judgement, student dignity, or institutional due process.
 
 ---
 
@@ -46,7 +46,7 @@ Recognised Nigerian tertiary institutions—universities (NUC-regulated), polyte
 ### 4.1 Phase 1 Primary Market (`VERIFIED FROM SOURCE` — `SRC-001` §2)
 - **Recognised Nigerian tertiary institutions:** Federal, state, and private universities, polytechnics, colleges of education, and allied accredited tertiary institutions.
 - **Entry Motion:** Single approved pilot institution with written institutional approval, qualified legal/privacy review, and verified MLSCN-licensed partner laboratory coverage before any broader rollout.
-- **Important Market Constraint (`RSK-002`):** Ally Care does **not** assume or rely on a federal mandate, NDLEA directive, or Federal Ministry of Education portal integration. Institutional adoption is evaluated strictly on written institutional approval and clear value to student welfare, operational order, and clinical governance.
+- **Important Market Constraint (`RSK-002`):** AP Care does **not** assume or rely on a federal mandate, NDLEA directive, or Federal Ministry of Education portal integration. Institutional adoption is evaluated strictly on written institutional approval and clear value to student welfare, operational order, and clinical governance.
 
 ### 4.2 Future Expansion Markets (`PROPOSED` — Configurable Programme Types)
 1. General student wellness and matriculation medical screening coordination.
@@ -64,7 +64,7 @@ Every product requirement, screen, API contract, and workflow decision must upho
 
 | # | Principle | Practical Rule in Product Design |
 |---|---|---|
-| **P1** | **Coordinator, Never Clinician** | Ally Care manages logistics, authorisation records, scheduling, payments, routing, and oversight. Partner labs own specimen collection, testing, clinical validation, and result release. |
+| **P1** | **Coordinator, Never Clinician** | AP Care manages logistics, authorisation records, scheduling, payments, routing, and oversight. Partner labs own specimen collection, testing, clinical validation, and result release. |
 | **P2** | **Presumptive Means Presumptive** | Preliminary immunoassay positives are never displayed, exported, or described as definitive diagnoses. Confirmatory testing workflows (e.g., GC-MS / LC-MS/MS via qualified partners) are first-class citizens. |
 | **P3** | **Welfare Over Punishment** | Zero automated expulsion, admission denial, clearance blocking, or disciplinary action is ever triggered by a screening result. Human review, due process, and support referrals govern outcomes. |
 | **P4** | **Privacy by Default, Access by Purpose** | University dashboards default to aggregate, small-group-suppressed reporting. Individual student-level visibility requires an explicit authorised role, declared purpose, MFA, and immutable audit trail. |
@@ -80,17 +80,17 @@ Every product requirement, screen, API contract, and workflow decision must upho
 **`PROPOSED` North-Star Impact:**
 > **% of eligible, authorised students in an active institutional programme who complete a verified, fairly governed screening journey (from notice/authorisation through booking, coordinated collection, authorised result release—including confirmatory resolution where indicated—and reconciled settlement) within contracted SLA windows, with zero unauthorised disclosures and zero automated adverse actions.**
 
-Because Ally Care is an ethical coordination platform, **positive test rate, number of flagged students, and disciplinary outcomes are explicitly forbidden as success metrics.** See [`PRODUCT_SUCCESS_METRICS.md`](PRODUCT_SUCCESS_METRICS.md).
+Because AP Care is an ethical coordination platform, **positive test rate, number of flagged students, and disciplinary outcomes are explicitly forbidden as success metrics.** See [`PRODUCT_SUCCESS_METRICS.md`](PRODUCT_SUCCESS_METRICS.md).
 
 ---
 
 ## 7. Explicit Product Non-Goals
 
-To preserve legal clarity, clinical safety, and bootstrapped focus, Ally Care **will NOT**:
+To preserve legal clarity, clinical safety, and bootstrapped focus, AP Care **will NOT**:
 
 1. Own, lease, or operate physical diagnostic laboratories or specimen-collection centres at launch.
 2. Perform laboratory assays, interpret diagnostic images/markers, validate results, or diagnose substance-use disorders.
-3. Replace a full Laboratory Information System (LIS) inside partner laboratories (the Laboratory Portal coordinates Ally Care-assigned work, handoffs, and result authorisation interfaces).
+3. Replace a full Laboratory Information System (LIS) inside partner laboratories (the Laboratory Portal coordinates AP Care-assigned work, handoffs, and result authorisation interfaces).
 4. Trigger automated student expulsion, suspension, admission withdrawal, or disciplinary penalties based on screening outcomes.
 5. Act as a law-enforcement surveillance tool or share student health records with agencies without explicit lawful basis and documented authority.
 6. Claim, advertise, simulate, or scrape NDLEA, Federal Ministry of Education, or other government portals without written approval and formal technical agreements.
@@ -107,7 +107,7 @@ To preserve legal clarity, clinical safety, and bootstrapped focus, Ally Care **
 | 1 | **Student Portal** | Enrolled/admitted students | Calm, mobile-first guidance from eligibility and consent through verified payment, appointment pass, private result access, and support/appeals. |
 | 2 | **Laboratory Portal** | Verified partner lab staff & credentialed MLS authorisers | Focused work queue, check-in, specimen ID/rejection handling, processing & result entry, dual-control authorisation, confirmatory referrals, and QC tracking. |
 | 3 | **University Dashboard** | Programme leads, registrars, medical/counselling leads, bursary observers | Real-time programme oversight, cohort onboarding completion, slot distribution, aggregate small-group-suppressed reporting, and fee allocation summaries. |
-| 4 | **Ally Care Operations Console** | Internal Ally Care ops, onboarding, finance & support staff | Tenant/provider onboarding, programme publishing, exception recovery, immutable ledger reconciliation/refunds, queue health, and break-glass governance. |
+| 4 | **AP Care Operations Console** | Internal AP Care ops, onboarding, finance & support staff | Tenant/provider onboarding, programme publishing, exception recovery, immutable ledger reconciliation/refunds, queue health, and break-glass governance. |
 | 5 | **Quality & Audit Workspace** | Authorised QA, compliance & audit personnel | Credential/licence evidence, QC/EQA monitoring, turnaround & rejection analytics, incident/CAPA registers, and tamper-evident audit exploration. |
 
 ---

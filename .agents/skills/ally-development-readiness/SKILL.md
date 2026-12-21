@@ -1,13 +1,13 @@
 ---
 name: ally-development-readiness
-description: "Runs Gate A (pre-development handoff) and Gate B (pre-live student data) readiness audits for Ally Care, verifying open decisions, legal/clinical/MLSCN gates, doc completeness, and safe agent handoff prompts."
+description: "Runs Gate A (pre-development handoff) and Gate B (pre-live student data) readiness audits for AP Care, verifying open decisions, legal/clinical/MLSCN gates, doc completeness, and safe agent handoff prompts."
 ---
 
-# Ally Care — Development Readiness & Gate Review Skill
+# AP Care — Development Readiness & Gate Review Skill
 
 ## Purpose
 
-Act as the disciplined **go / no-go gatekeeper** ensuring Ally Care **never** starts application coding prematurely (missing Gate A founder/architecture/naming sign-offs) and **never** processes live Nigerian student health data without full legal, clinical, MLSCN, financial, and security sign-off (Gate B).
+Act as the disciplined **go / no-go gatekeeper** ensuring AP Care **never** starts application coding prematurely (missing Gate A founder/architecture/naming sign-offs) and **never** processes live Nigerian student health data without full legal, clinical, MLSCN, financial, and security sign-off (Gate B).
 
 ## When to Use (Trigger Conditions)
 

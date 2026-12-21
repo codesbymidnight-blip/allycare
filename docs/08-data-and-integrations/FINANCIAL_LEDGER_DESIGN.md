@@ -1,4 +1,4 @@
-# Ally Care — Immutable Double-Entry Financial Ledger Design
+# AP Care — Immutable Double-Entry Financial Ledger Design
 
 | Field | Value |
 |---|---|
@@ -20,7 +20,7 @@
 2. **Integer Minor Units Only:** `amount_kobo BIGINT NOT NULL CHECK (amount_kobo > 0)` with explicit `entry_side IN ('DEBIT', 'CREDIT')` — zero floating-point types and zero ambiguous negative signs.
 3. **Immutable Posted Records:** Once `ledger_journals.status = 'posted'`, neither `ledger_journals` nor `ledger_entries` may ever be `UPDATE`d or `DELETE`d (enforced via revoked DB grants + `BEFORE UPDATE OR DELETE` trigger). Corrections, refunds, chargebacks, and adjustments post **new compensating reversal journals** linking `reversal_of_journal_id`.
 4. **Canonical 8-Component Taxonomy (`BUS-006`):** Every entry tags one of: `GROSS_AMOUNT`, `TAXES_LEVIES`, `GATEWAY_FEE`, `LAB_PAYABLE`, `ALLY_CARE_FEE`, `INSTITUTION_ALLOCATION`, `REFUNDS_ADJUSTMENTS`, or `NET_SETTLEMENT`.
-5. **Ring-Fenced Pass-Through Separation:** Funds owed to partner labs, institutions, confirmatory reserves, or tax authorities stay in **dedicated liability accounts and segregated bank accounts (`1010`)**, strictly separated from Ally Care operating cash (`1030`).
+5. **Ring-Fenced Pass-Through Separation:** Funds owed to partner labs, institutions, confirmatory reserves, or tax authorities stay in **dedicated liability accounts and segregated bank accounts (`1010`)**, strictly separated from AP Care operating cash (`1030`).
 6. **Zero Outcome-Linked Pricing:** Fee schedules contain zero columns, rules, or joins referencing clinical outcomes (`WNT-002`).
 
 ---
@@ -31,17 +31,17 @@
 |---|---|---|---|---|---|
 | `1010` | **Ring-Fenced Settlement Cash** | `asset` | `DEBIT` | Yes | Dedicated bank account holding PSP deposits pending payout |
 | `1020` | **PSP Settlement Receivable** | `asset` | `DEBIT` | Yes | Verified in-transit funds held by PSP prior to bank sweep |
-| `1030` | **Ally Care Operating Cash** | `asset` | `DEBIT` | No | Unrestricted Ally Care cash (receives earned net fees only) |
+| `1030` | **AP Care Operating Cash** | `asset` | `DEBIT` | No | Unrestricted AP Care cash (receives earned net fees only) |
 | `1040` | **Sponsor / Waiver Receivable** | `asset` | `DEBIT` | Yes | Committed subsidy owed by institution/sponsor for waived cohorts |
 | `2000` | **Unearned Screening Receipts Clearing** | `liability` | `CREDIT` | Yes | Gross collected receipt awaiting split accrual / service rule |
 | `2010` | **Partner Lab Payable** *(sub-ledger by `lab_id`)* | `liability` | `CREDIT` | Yes | Outcome-independent fee owed to partner lab |
 | `2020` | **Institution Allocation Payable** *(sub-ledger by `tenant_id`)* | `liability` | `CREDIT` | Yes | Optional contracted institutional share (`₦0` if uncontracted) |
-| `2030` | **Confirmatory Reserve Pool Liability** | `liability` | `CREDIT` | Yes | Ring-fenced Option A neutral reserve (`₦0` Ally Care profit!) |
+| `2030` | **Confirmatory Reserve Pool Liability** | `liability` | `CREDIT` | Yes | Ring-fenced Option A neutral reserve (`₦0` AP Care profit!) |
 | `2040` | **Taxes & Statutory Levies Payable** | `liability` | `CREDIT` | Yes | Output VAT / WHT reserved for statutory remittance (*confirm rules*) |
 | `2050` | **Refund Liability Payable** | `liability` | `CREDIT` | Yes | Approved refunds awaiting PSP/bank disbursement |
 | `2060` | **Chargeback / Dispute Suspense** | `liability` | `CREDIT` | Yes | Disputed funds temporarily held during investigation |
-| `4010` | **Ally Care Coordination Fee Revenue** | `revenue` | `CREDIT` | No | Platform coordination fee (outcome-independent) |
-| `4090` | **Refunds & Adjustments (Contra-Revenue)** | `contra_revenue` | `DEBIT` | No | Reversals reducing Ally Care earned fee on refund |
+| `4010` | **AP Care Coordination Fee Revenue** | `revenue` | `CREDIT` | No | Platform coordination fee (outcome-independent) |
+| `4090` | **Refunds & Adjustments (Contra-Revenue)** | `contra_revenue` | `DEBIT` | No | Reversals reducing AP Care earned fee on refund |
 | `5010` | **Gateway Processing Fee Expense** | `expense` | `DEBIT` | No | Base PSP fee (if platform-borne; pass-through if payer-borne) |
 | `5015` | **Gateway Fee Input VAT (7.5%)** | `expense` / `asset` | `DEBIT` | No | 7.5% VAT charged on PSP fee *(confirm input-VAT recoverability)* |
 | `5020` | **Payout / Bank Transfer Fee Expense** | `expense` | `DEBIT` | No | NIBSS/bulk payout fees (contracted bearer) |
@@ -95,9 +95,9 @@ $$ LANGUAGE plpgsql;
 
 > [!WARNING]
 > **SYNTHETIC EXAMPLE — NOT A DEFAULT, QUOTED, OR PROPOSED PRICE (`DEC-004`, `WNT-003`):**
-> The figures below (**`₦20,000.00` = `2,000,000 kobo`** gross, illustrative non-`30/70` split) exist **solely to prove double-entry arithmetic down to `0 kobo` variance**. Never hardcode or quote these values as Ally Care or national benchmark pricing.
+> The figures below (**`₦20,000.00` = `2,000,000 kobo`** gross, illustrative non-`30/70` split) exist **solely to prove double-entry arithmetic down to `0 kobo` variance**. Never hardcode or quote these values as AP Care or national benchmark pricing.
 > - **Illustrative PSP Formula (Paystack local benchmark, platform-borne):** `1.5% × ₦20,000 + ₦100 = ₦400.00` (`40,000 kobo`) + **`7.5% VAT = ₦30.00` (`3,000 kobo`)** → Total GW deduction = **`₦430.00` (`43,000 kobo`)**.
-> - **Illustrative Split:** `LAB_PAYABLE` = `₦12,000.00` (`1,200,000`) · `INSTITUTION_ALLOCATION` = `₦3,700.00` (`370,000`) · `ALLY_CARE_FEE` (pre-tax) = `₦4,000.00` (`400,000`) · Illustrative Output Tax on Ally Care Fee *(verify!)* = `₦300.00` (`30,000`). **Check:** `1,200,000 + 370,000 + 400,000 + 30,000 = 2,000,000 kobo`.
+> - **Illustrative Split:** `LAB_PAYABLE` = `₦12,000.00` (`1,200,000`) · `INSTITUTION_ALLOCATION` = `₦3,700.00` (`370,000`) · `ALLY_CARE_FEE` (pre-tax) = `₦4,000.00` (`400,000`) · Illustrative Output Tax on AP Care Fee *(verify!)* = `₦300.00` (`30,000`). **Check:** `1,200,000 + 370,000 + 400,000 + 30,000 = 2,000,000 kobo`.
 
 ### 4.1 Event 1 — Verified Payment Collection (`JRN-SYN-001`)
 *Triggered by signed webhook / S2S verify (`source_event_type = 'payment_verified'`).*
@@ -118,12 +118,12 @@ $$ LANGUAGE plpgsql;
 | `DEBIT` | `2000` Unearned Receipts Clearing | `GROSS_AMOUNT` | `invoice:SYN-01` | `2,000,000` | — |
 | `CREDIT` | `2010` Partner Lab Payable | `LAB_PAYABLE` | `lab:SYN-A` | — | `1,200,000` |
 | `CREDIT` | `2020` Institution Allocation Payable | `INSTITUTION_ALLOCATION` | `tenant:SYN-U` | — | `370,000` |
-| `CREDIT` | `4010` Ally Care Coordination Fee Revenue | `ALLY_CARE_FEE` | `ally_care` | — | `400,000` |
+| `CREDIT` | `4010` AP Care Coordination Fee Revenue | `ALLY_CARE_FEE` | `ally_care` | — | `400,000` |
 | `CREDIT` | `2040` Taxes & Statutory Levies Payable | `TAXES_LEVIES` | `firs_reserve` | — | `30,000` |
 | **Total** | | | | **`2,000,000`** | **`2,000,000`** |
 
 ### 4.3 Event 3 — PSP Bank Sweep to Ring-Fenced Cash (`JRN-SYN-003`)
-*When PSP deposits T+1/same-day batch into Ally Care's segregated Settlement Account.*
+*When PSP deposits T+1/same-day batch into AP Care's segregated Settlement Account.*
 
 | Side | Account | Component | Debit (kobo) | Credit (kobo) |
 |---|---|---|---:|---:|
@@ -148,7 +148,7 @@ $$ LANGUAGE plpgsql;
 ### 4.5 Event 4B — Alternative Scenario: Full Refund (`100%` = `₦20,000.00` = `2,000,000 kobo`)
 *Shown standalone on an un-refunded identical transaction (`JRN-SYN-FULL` reversing `JRN-SYN-002`):*
 - `DR 2010 Partner Lab Payable` `1,200,000` · `DR 2020 Institution Allocation` `370,000` · `DR 4090 Contra-Revenue` `400,000` · `DR 2040 Taxes Payable` `30,000` / `CR 2050 Refund Liability` `2,000,000`.
-- **PSP Fee Note:** Most Nigerian PSPs do **not** refund the `43,000 kobo` gateway fee + VAT on refunded transactions. Therefore Ally Care's contract must define whether the `43,000` kobo stays absorbed in `5010/5015` (funded from operating cash) or is deducted per disclosed cancellation terms.
+- **PSP Fee Note:** Most Nigerian PSPs do **not** refund the `43,000 kobo` gateway fee + VAT on refunded transactions. Therefore AP Care's contract must define whether the `43,000` kobo stays absorbed in `5010/5015` (funded from operating cash) or is deducted per disclosed cancellation terms.
 
 ### 4.6 Event 5 — Net Settlement Payouts & Earned Fee Sweep (Post-Event 4A Partial Refund)
 *Balances remaining after Event 4A: Lab = `900,000` · Institution = `277,500` · Output Tax Reserve = `22,500` · Ally Earned Net Fee (less `43,000` GW fee borne) = `257,000`.*
@@ -157,7 +157,7 @@ $$ LANGUAGE plpgsql;
 |---|---|---|---:|---:|
 | `JRN-SYN-006` | `2010` Partner Lab Payable | `1010` Ring-Fenced Settlement Cash | `900,000` | `₦9,000.00` |
 | `JRN-SYN-007` | `2020` Institution Allocation Payable | `1010` Ring-Fenced Settlement Cash | `277,500` | `₦2,775.00` |
-| `JRN-SYN-008` | `1030` Ally Care Operating Cash | `1010` Ring-Fenced Settlement Cash | `257,000` | `₦2,570.00` |
+| `JRN-SYN-008` | `1030` AP Care Operating Cash | `1010` Ring-Fenced Settlement Cash | `257,000` | `₦2,570.00` |
 
 **Final Closing Cash Reconciliation Check (`1010 Ring-Fenced Settlement Cash`):**
 `1,957,000 (deposit) − 500,000 (partial refund) − 900,000 (lab payout) − 277,500 (institution payout) − 257,000 (earned net fee sweep) = 22,500 kobo (₦225.00)`

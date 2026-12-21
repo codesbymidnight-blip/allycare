@@ -1,13 +1,13 @@
-# Ally Care — External Research Source Register
+# AP Care — External Research Source Register
 
 | Field | Value |
 |---|---|
 | **Document ID** | `MKT-006` |
 | **Status** | `DRAFT — PENDING REVIEW` |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Last Updated** | `2026-12-21` |
 | **Owner** | Ally Partners — Market Research & Strategy Lead |
-| **Source References** | `SRC-001`, `SRC-002`, `EXT-001`–`EXT-029` |
+| **Source References** | `SRC-001`, `SRC-002`, `EXT-001`–`EXT-037` |
 | **Dependencies** | [`source-register.md`](../00-foundation/source-register.md) |
 
 ---
@@ -19,7 +19,7 @@ This register catalogues every external market, competitor, policy, regulatory, 
 **Strict Evidence Rules:**
 - **No fabricated citations or URLs.** Only explicitly verified root domains provided in the research brief are listed as URLs; statutory bodies, policy announcements, and unlinked public reports are cited by official issuing entity and document/announcement title rather than guessed deep-link URLs.
 - **Fact vs. Limitation separation.** Every entry records whether key commercial details (pricing, client counts, API specifications, registry filings, or verified reviews) are behind login walls, unpublished, or pending formal counsel verification.
-- **Non-endorsement rule.** Inclusion of a government body, regulator, or policy announcement (`EXT-015`–`EXT-024`) provides **public context only** and must never be construed as endorsement, partnership, mandate guarantee, or technical integration with Ally Care.
+- **Non-endorsement rule.** Inclusion of a government body, regulator, or policy announcement (`EXT-015`–`EXT-024`) provides **public context only** and must never be construed as endorsement, partnership, mandate guarantee, or technical integration with AP Care.
 
 ---
 
@@ -60,7 +60,7 @@ This register catalogues every external market, competitor, policy, regulatory, 
 |---|---|---|---|---|
 | `EXT-018` | **NDLEA & Federal Ministry of Education (FME)** — July 2025 Abuja Meeting | Publicly reported high-level meeting between NDLEA Chairman Brig. Gen. Mohamed Buba Marwa (rtd.) and Minister of Education Dr. Tunji Alausa proposing compulsory and random drug integrity tests for incoming/returning tertiary students, updated curricula, Substance Use Prevention Units, Drug Desk Officers, and WADA clubs. | `2026-12-21` | **Policy proposal/context only.** No unified federal operational portal, nationwide binding live mandate, or vendor endorsement is verified. |
 | `EXT-019` | **Public Nigerian University Reporting** (e.g., ATBU, Osun State University) | Reported piecemeal, institution-specific student drug-screening requirements implemented independently by individual universities. | `2026-12-21` | Demonstrates fragmented institutional adoption rather than uniform federal rollout. Exact current fee schedules, clinical SOPs, and lab vendors for cited institutions are not publicly verified. |
-| `EXT-020` | **Sector Stakeholder Reactions** — NANS, ASUU, Committee of Vice-Chancellors (CVC) | Publicly reported objections and constraints: NANS protested student fee burdens (including reported ₦10,000 fee concerns); ASUU opposed punitive mandatory testing without counselling/rehabilitation; CVC highlighted underfunded campus health centres and counselling units. | `2026-12-21` | Highlights political, ethical, affordability, and campus-capacity sensitivity. Reported fee examples reflect stakeholder commentary, **not** Ally Care pricing. |
+| `EXT-020` | **Sector Stakeholder Reactions** — NANS, ASUU, Committee of Vice-Chancellors (CVC) | Publicly reported objections and constraints: NANS protested student fee burdens (including reported ₦10,000 fee concerns); ASUU opposed punitive mandatory testing without counselling/rehabilitation; CVC highlighted underfunded campus health centres and counselling units. | `2026-12-21` | Highlights political, ethical, affordability, and campus-capacity sensitivity. Reported fee examples reflect stakeholder commentary, **not** AP Care pricing. |
 
 ---
 
@@ -87,7 +87,20 @@ This register catalogues every external market, competitor, policy, regulatory, 
 | `EXT-026` | **ALLY Healthcare Limited** | NHIA-accredited HMO affiliated with the ALLY ecosystem; verified public domain `allyhealthcare.ng`. | `2026-12-21` | Exact commercial shareholding disclosures and active enrollee counts not publicly verified beyond public HMO/brand presence. |
 | `EXT-027` | **Google Play Store Listing (`ALLY: Save, Invest & Protect` / `AllyCare`)** | Public mobile app store listing demonstrating active consumer-facing mobile naming overlap in Nigeria's healthcare/protection category. | `2026-12-21` | Download volumes, live ratings, and store keyword indexing change continuously; verify live store status immediately before any launch naming action. |
 | `EXT-028` | **BAS Financial Services Limited** | Affiliated BAS Group financial arm publicly described as a SEC-licensed Fund & Portfolio Manager, establishing institutional credibility and brand footprint adjacent to ALLYCare. | `2026-12-21` | Regulatory license status quoted strictly as corporate affiliation context; not audited for unrelated filings. |
-| `EXT-029` | **CAC Nigeria & Nigerian Trademarks, Patents and Designs Registry** | Statutory authorities governing company name incorporation and Nice Classification trademark examination (relevant classes: **35, 36, 42, 44**). | `2026-12-21` | **No live registry clearance search has been performed.** Legal counsel must execute formal CAC availability and Trademarks Registry conflict searches before `DEC-001` can exit `BLOCKED` status. |
+| `EXT-029` | **CAC Nigeria & Nigerian Trademarks, Patents and Designs Registry** | Statutory authorities governing company name incorporation and Nice Classification trademark examination (relevant classes: **35, 36, 42, 44**). | `2026-12-21` | **No live registry clearance search has been performed.** Legal counsel must execute formal CAC availability and Trademarks Registry conflict searches before `DEC-001` can exit `PROPOSED` status. |
+
+### 6.1 Comparative Candidate Naming Research (`EXT-030`–`EXT-037`)
+
+| Source ID | Entity / Query Scope | Subject Matter | Access Date | Reliability & Caveats |
+|---|---|---|---|---|
+| `EXT-030` | **Web Search — `"AP Care" OR "APCare" Nigeria`** | Screening for active Nigerian healthcare, diagnostics, or clinic platforms using `AP Care`. Zero active direct Nigerian matches identified. | `2026-12-21` | Desk search only; does not substitute for live CAC or Nigerian Trademarks Registry searches. |
+| `EXT-031` | **Closest Nigerian Brand Entities** (`Apline Group` / `aplinegroup.com`, `ASCARE` / `ascare.ng`, `AlphaCare` / `alphacare.ng`, `CARE Nigeria` / `carenigeria.org`) | Adjacent Nigerian healthcare and NGO brands screened for phonetic/visual similarity against `AP Care`. All assessed as distinct. | `2026-12-21` | Corporate filings and trademark classes for listed entities were not audited. |
+| `EXT-032` | **Web Search — `"Ally Partner Care" healthcare Nigeria`** | Verification showing searches for `"Ally Partner Care"` continue to route directly to **BAS Group's `ALLYCare` / `ALLY Healthcare Limited`** (`allyhealthcare.ng`). | `2026-12-21` | Demonstrates high residual search/customer confusion risk for `Ally Partner Care`. |
+| `EXT-033` | **Global App Stores — `AP-Care`, `AP Care Companion Program`, `ApCare`, `Aptcare`, `AP Medcare`** | Non-Nigerian/niche apps indexed on Google Play and Apple App Store (fertility companion, nurse education tool, utility app, care-home management, pharmacy/telehealth). | `2026-12-21` | Store listings change frequently; none appear to operate in Nigerian tertiary screening coordination. Disambiguated store subtitle advised if native apps are built later. |
+| `EXT-034` | **Domain Indexing Check — `apcare.com`, `apcare.ng`, `apcare.com.ng`** | Search indexing showed no active competing public websites resolving on these exact domains (nor on `allypartnercare.com` / `allypartnerscare.com`). | `2026-12-21` | **Not a live WHOIS/registrar availability guarantee.** Unindexed or parked registrations can still exist; run accredited registrar lookup before purchase. |
+| `EXT-035` | **`APC Cares` (`apccares.org`) / All Progressives Congress (APC)** | Grassroots political community-support initiative in Nigeria using the `APC` acronym. | `2026-12-21` | Grounds the mandatory brand rule prohibiting standalone abbreviation of **`AP Care`** to **`APC`**. |
+| `EXT-036` | **Other Nigerian `"Ally"` Entities** (`First Ally Group`, `Ally Consulting`, `African Ally`) | Existing Nigerian corporate groups using `"Ally"`, demonstrating crowded search space around `"Ally"`. | `2026-12-21` | Corporate group presence context only; distinct sectors. |
+| `EXT-037` | **Nigerian SMS Alphanumeric Sender ID Constraints** | Standard 11-character alphanumeric Sender ID limit enforced by Nigerian mobile networks / SMS aggregators. | `2026-12-21` | Confirms `AP Care` (7 chars) fits directly whereas `Ally Partner Care` (17 chars) exceeds the limit. Exact carrier registration rules verified during `DEC-023` SMS onboarding. |
 
 ---
 

@@ -1,4 +1,4 @@
-# Ally Care — Audit & Logging Policy
+# AP Care — Audit & Logging Policy
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Strict Separation: Operational Logs vs. Audit Events
 
-Ally Care maintains **two architecturally separate telemetry planes** — never mixing diagnostic debug logs with legal/clinical accountability records.
+AP Care maintains **two architecturally separate telemetry planes** — never mixing diagnostic debug logs with legal/clinical accountability records.
 
 | Dimension | Operational / Application Logs | Tamper-Evident Audit Events |
 |---|---|---|
@@ -77,7 +77,7 @@ The following items **MUST NEVER** appear in **operational logs, error stack tra
 | **Payment Card Data** | PAN, CVV, expiry, PIN, full bank account numbers (except masked last 4 where ops recon needs it) | Hosted PSP token/reference ID (`ref_...`) |
 | **Clinical / Screening Content** | Analyte names (`cannabis`, `opioids`, etc.), outcome values (`presumptive_positive`, `confirmed_positive`, `negative`), MRO clinical notes, specimen photos | Opaque `result_id` / neutral state (`update_available`) |
 | **Sensitive Identifiers** | Full student name, matric number in URLs/logs, NIN/BVN, phone numbers, email addresses, date of birth, accessibility health notes | Internal opaque UUID (`stu_...`), masked display (`j***@uni.edu.ng`) only in UI |
-| **Notification Previews** | Subject/body saying `"Drug test positive"`, `"Come for confirmatory GC-MS"` | Generic text: `"An update is available in your Ally Care portal."` (`FR-045`) |
+| **Notification Previews** | Subject/body saying `"Drug test positive"`, `"Come for confirmatory GC-MS"` | Generic text: `"An update is available in your AP Care portal."` (`FR-045`) |
 | **URL Query Parameters** | `?token=...`, `?result=positive`, `?matric=...`, `?email=...` | `POST` bodies or opaque UUID path segments (`/orders/{uuid}`) |
 
 **Automated Enforcement:** Structured logger applies a central recursive key-denylist + regex redactor (catching Bearer tokens, emails, Nigerian phone patterns, JWT shapes) **and** a CI test (`TC-SEC-13`) asserts zero leaked fixtures across emitted logs, URLs, and SMS templates.

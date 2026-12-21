@@ -1,4 +1,4 @@
-# Ally Care — Product Scope
+# AP Care — Product Scope
 
 | Field | Value |
 |---|---|
@@ -39,7 +39,7 @@
 | **Student Portal** | Invite/self-registration, cohort identity matching, eligibility view, versioned notice & consent/authorisation capture, configurable fee checkout & receipt, booking/reschedule/cancel, digital appointment pass, screening status timeline, private authorised result view (incl. confirmatory pathway guidance), notifications, and support/dispute submission. | `FR-001`, `FR-016`–`FR-019`, `FR-025`–`FR-027`, `FR-029`, `FR-039`, `FR-041`–`FR-042`, `FR-045`, `FR-048`, `FR-053` |
 | **Laboratory Portal** | Scoped assigned work queue, daily appointment/check-in roster, identity verification, pseudonymised specimen ID capture, specimen rejection/recollection workflow, processing status & result entry (`negative`, `presumptive positive`, `invalid`, `inconclusive`), credentialed single/dual-control authorisation, confirmatory referral handoff, immutable result corrections, and lab QC/turnaround view. | `FR-002`, `FR-021`, `FR-027`, `FR-030`–`FR-038`, `FR-048`, `FR-053`–`FR-054` |
 | **University Dashboard** | Institution/campus/department/cohort onboarding progress, programme approval sign-off, appointment capacity distribution, aggregate screening outcomes with small-group suppression, approved fee/allocation finance summary, and explicitly role-gated, purpose-declared, audited student-level support view. | `FR-006`–`FR-011`, `FR-015`, `FR-048`–`FR-051` |
-| **Ally Care Operations Console** | Institution tenant onboarding, partner laboratory verification & credential gating, programme publishing, slot/capacity oversight, stuck-workflow exception queue, configurable fee schedule setup, immutable balanced ledger, gateway reconciliation, controlled partial/full refunds, system/queue health, support escalations, and break-glass clinical access requests. | `FR-006`–`FR-013`, `FR-020`–`FR-024`, `FR-040`–`FR-044`, `FR-046`, `FR-048`, `FR-052`–`FR-055` |
+| **AP Care Operations Console** | Institution tenant onboarding, partner laboratory verification & credential gating, programme publishing, slot/capacity oversight, stuck-workflow exception queue, configurable fee schedule setup, immutable balanced ledger, gateway reconciliation, controlled partial/full refunds, system/queue health, support escalations, and break-glass clinical access requests. | `FR-006`–`FR-013`, `FR-020`–`FR-024`, `FR-040`–`FR-044`, `FR-046`, `FR-048`, `FR-052`–`FR-055` |
 | **Quality & Audit Workspace** | Provider licence/credential evidence inspection, QC/EQA evidence & turnaround oversight, rejected-specimen analysis, incident/CAPA logging, immutable append-only audit log explorer, and compliance check tracking. | `FR-021`–`FR-022`, `FR-048`, `FR-052`, `FR-054`–`FR-055` |
 
 ### 2.3 Channels & Integrations in MVP
@@ -73,7 +73,7 @@ These items are **hard prohibitions**—not merely deferred features:
 
 | Prohibited Capability | Reason / Rule Violated | Enforcement Point |
 |---|---|---|
-| **Laboratory Ownership, Specimen Collection, or Diagnostic Assay Execution** | Ally Care is a coordination platform only (`SRC-001` §3, Rules 1–4). | Operating model, contracts, UI copy, provider onboarding gates. |
+| **Laboratory Ownership, Specimen Collection, or Diagnostic Assay Execution** | AP Care is a coordination platform only (`SRC-001` §3, Rules 1–4). | Operating model, contracts, UI copy, provider onboarding gates. |
 | **Labelling Preliminary Immunoassay Positive as Definitive Diagnosis** | Clinical safety & fairness (`SRC-001` §3, Rules 6–7). | Domain enum/state machine, UI labels, PDF/export templates, automated tests. |
 | **Automated Expulsion, Admission Denial, Clearance Block, or Disciplinary Action** | Zero automated adverse decisions (`SRC-001` §3, Rule 8). | Absence of adverse-action triggers/webhooks/APIs; verified in `TC-DOM` tests. |
 | **Unrestricted Student-Level Result Views for General University Admins** | Aggregate by default; purpose-limited access (`SRC-001` §3, Rules 9–10). | Server-side ABAC/RBAC, small-group suppression, audit logging. |

@@ -1,4 +1,4 @@
-# Ally Care — Accessibility Testing Plan (WCAG 2.2 AA)
+# AP Care — Accessibility Testing Plan (WCAG 2.2 AA)
 
 | Field | Value |
 |---|---|
@@ -16,9 +16,9 @@
 
 ## 1. Accessibility Verification Approach
 
-**Target Standard:** **WCAG 2.2 Level AA** across public/auth pages and all 5 Ally Care workspaces (50 screens total).
+**Target Standard:** **WCAG 2.2 Level AA** across public/auth pages and all 5 AP Care workspaces (50 screens total).
 
-Automated tools catch roughly **30–40%** of real accessibility defects. Ally Care therefore combines **three complementary verification tiers**:
+Automated tools catch roughly **30–40%** of real accessibility defects. AP Care therefore combines **three complementary verification tiers**:
 
 1. **Automated Scanning (Every UI PR & Release):**
    - `@axe-core/playwright` integrated into E2E workflows scanning rendered DOM states (initial load, form validation error state, open modal/drawer, populated table, empty state, and `SYNTHETIC` banner).

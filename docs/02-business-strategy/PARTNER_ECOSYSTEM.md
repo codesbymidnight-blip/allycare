@@ -1,4 +1,4 @@
-# Ally Care — Partner Ecosystem (`BUS-003`)
+# AP Care — Partner Ecosystem (`BUS-003`)
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Ecosystem Philosophy
 
-Because Ally Care is an **asset-light coordination platform**, its reliability, clinical integrity, and unit economics depend on the quality of its partner ecosystem. Every counterparty is managed through documented agreements, objective onboarding gates, least-privilege technical access, and non-exclusive commercial terms that avoid single-vendor lock-in or outcome-based conflicts of interest.
+Because AP Care is an **asset-light coordination platform**, its reliability, clinical integrity, and unit economics depend on the quality of its partner ecosystem. Every counterparty is managed through documented agreements, objective onboarding gates, least-privilege technical access, and non-exclusive commercial terms that avoid single-vendor lock-in or outcome-based conflicts of interest.
 
 > [!NOTE]
 > No partner relationship below implies any government endorsement, NDLEA mandate, or active commercial agreement today. Unless explicitly marked as a verified market fact, all partner categories represent **planned ecosystem roles (`PROPOSED`)**.
@@ -25,7 +25,7 @@ Because Ally Care is an **asset-light coordination platform**, its reliability, 
 
 ```mermaid
 flowchart TD
-    ALLY["Ally Care Platform (12 Core Domain Modules)"]
+    ALLY["AP Care Platform (12 Core Domain Modules)"]
 
     subgraph DEMAND["Demand & Governance Partners"]
         UNI["Tertiary Institutions (NUC / NBTE / NCCE)"]
@@ -72,7 +72,7 @@ flowchart TD
 | 5 | **SMS / Email Notification Providers** | Transactional OTPs, booking reminders, check-in codes, "new status available" alerts (no clinical payload) | Reliable Nigerian carrier deliverability (MTN, Airtel, Glo, 9mobile); DND-route support for transactional SMS; sender ID registration; TLS/DMARC/DKIM email hygiene; pricing transparency | SMS delivery failures causing missed appointments; accidental PHI leakage. Mitigate with dual-channel email+SMS fallback and strict template allowlisting (no result values in notifications). | **Phase 1 (Launch)** |
 | 6 | **Cloud Hosting, DB & Security Vendors** | Managed compute, PostgreSQL database, encrypted object storage, backups, monitoring, KMS/secrets | Strong encryption at rest/in transit; regional latency acceptable for Nigerian users; automated backup/PITR; clear data-residency disclosure for NDPA 2023 compliance; low fixed baseline cost suited to bootstrapping | Vendor lock-in, cross-border data transfer compliance gaps, runaway egress costs. Mitigate with containerised portable architecture, documented NDPA transfer assessment, and cost alerts. | **Phase 1 (Launch)** |
 | 7 | **Legal, Privacy (DPCO) & Tax Advisers** | CAC/trademark clearance (`DEC-001`), NDPA 2023 / GAID compliance, DPIA review, DPA & commercial contracts, VAT/WHT advisory | Qualified Nigerian bar practice / NDPC-licensed Data Protection Compliance Organisation (DPCO) / ICAN-recognised tax practitioner | Proceeding live without formal sign-off (`RSK-003`). Mitigate by treating legal/DPCO sign-off as a hard pre-live gate. | **Phase 1 (Mandatory Gate)** |
-| 8 | **Clinical Governance & Medical Advisers** | Review screening SOPs, presumptive-vs-confirmatory policy, consent/notice language, appeals & welfare protocols | Licensed Nigerian physician / clinical pathologist / MLS fellow with campus or toxicology governance experience; independent of Ally Care equity/outcome bonuses | Reputational harm or unsafe clinical copy. Mitigate by requiring written sign-off before pilot launch. | **Phase 1 (Mandatory Gate)** |
+| 8 | **Clinical Governance & Medical Advisers** | Review screening SOPs, presumptive-vs-confirmatory policy, consent/notice language, appeals & welfare protocols | Licensed Nigerian physician / clinical pathologist / MLS fellow with campus or toxicology governance experience; independent of AP Care equity/outcome bonuses | Reputational harm or unsafe clinical copy. Mitigate by requiring written sign-off before pilot launch. | **Phase 1 (Mandatory Gate)** |
 | 9 | **HMOs / TISHIP Administrators** | Potential future payer/benefit integration for eligible enrolled students under Tertiary Institution Social Health Insurance Programme | NHIA accreditation; formal benefit-coverage alignment; privacy-compliant billing interface (no raw screening exposure to insurers without lawful basis) | Regulatory scope creep, name confusion with **ALLY Healthcare Limited** (NHIA-accredited HMO — see `RSK-001`!). Only pursue after brand clearance and product-market validation. | **DEFERRED (Phase 3+)** |
 | 10 | **Campus Health Centres & Counselling Units** | On-campus liaison, non-punitive student welfare, referral to voluntary support/rehabilitation resources | Institution-appointed focal lead; strict role-based separation from disciplinary offices | Conflating clinical support with punishment. Mitigate via explicit role separation and MOU clauses. | **Phase 1 (Institutional Stakeholder)** |
 | 11 | **Regulatory / Standards Interfaces** (e.g., MLSCN public registers, NDPC filings, optional future health-authority reporting) | Compliance alignment, verification lookups, lawful reporting obligations only if legally mandated | Verified statutory basis only; never claim partnership, endorsement, or live portal integration without signed official instrument | Misrepresenting policy statements as mandates (`RSK-002`). Enforce strict marketing claims review. | **Compliance Only (No API Integration Assumed)** |
@@ -84,7 +84,7 @@ flowchart TD
 1. **No Outcome-Based Rebates:** Partner lab SLAs must prohibit rebates, volume bonuses, or fee adjustments contingent on positive or confirmatory detection rates.
 2. **Non-Exclusive Referral Pathways:** Institutions may approve multiple verified partner laboratories for choice, redundancy, and surge capacity.
 3. **Independent Confirmatory Separation:** Where practicable, confirmatory reference testing should be routed to an independent accredited reference facility (or a separately accredited confirmatory division under strict blind/chain-of-custody SOPs) rather than relying solely on the same technician who ran the preliminary immunoassay.
-4. **No Kickbacks for Treatment Referrals:** If a student voluntarily seeks counselling or specialist care following a confirmed result, Ally Care receives zero referral fees from clinics, rehabilitation centres, or insurers.
+4. **No Kickbacks for Treatment Referrals:** If a student voluntarily seeks counselling or specialist care following a confirmed result, AP Care receives zero referral fees from clinics, rehabilitation centres, or insurers.
 5. **Trademark & Brand Boundary:** Avoid co-branding or partnerships that increase confusion with existing Nigerian health brands (`ALLYCare` / BAS Group or `ALLY Healthcare Limited`) while `DEC-001` remains open.
 
 ---

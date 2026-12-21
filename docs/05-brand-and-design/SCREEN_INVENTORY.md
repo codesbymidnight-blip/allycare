@@ -1,4 +1,4 @@
-# Ally Care — Complete MVP Screen Inventory (50 Screens)
+# AP Care — Complete MVP Screen Inventory (50 Screens)
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Inventory Overview & Route Architecture
 
-This document defines the complete **50-screen MVP inventory** spanning public/authentication pages and all **5 Ally Care workspaces**. Every route enforces **server-side tenancy, RBAC/ABAC permission checks, and state-transition validation** (`SRC-001` Rule #14).
+This document defines the complete **50-screen MVP inventory** spanning public/authentication pages and all **5 AP Care workspaces**. Every route enforces **server-side tenancy, RBAC/ABAC permission checks, and state-transition validation** (`SRC-001` Rule #14).
 
 | Prefix | Workspace / Area | Screen Count | Route Base | Shell |
 |---|---|---:|---|---|
@@ -22,7 +22,7 @@ This document defines the complete **50-screen MVP inventory** spanning public/a
 | `SCR-STU-01..10` | 1. Student Portal | `10` | `/student/*` | `AC-SHELL-STU` (Mobile Bottom Nav) |
 | `SCR-LAB-01..09` | 2. Laboratory Portal | `9` | `/lab/*` | `AC-SHELL-WORK` (`#272968` Rail) |
 | `SCR-UNI-01..08` | 3. University Dashboard | `8` | `/institution/*` | `AC-SHELL-UNI` (Executive Light + Tenant Bar) |
-| `SCR-OPS-01..10` | 4. Ally Care Operations Console | `10` | `/ops/*` | `AC-SHELL-WORK` (`#272968` Full Tower) |
+| `SCR-OPS-01..10` | 4. AP Care Operations Console | `10` | `/ops/*` | `AC-SHELL-WORK` (`#272968` Full Tower) |
 | `SCR-QA-01..07` | 5. Quality & Audit Workspace | `7` | `/qa/*` | `AC-SHELL-WORK` (Neutral Evidence Rail) |
 | **Total** | **All Workspaces** | **`50`** | — | — |
 
@@ -32,7 +32,7 @@ flowchart TD
     Pub -->|"Student Role"| Stu["Student Portal (SCR-STU-01..10)"]
     Pub -->|"Partner Lab / MLS Role"| Lab["Laboratory Portal (SCR-LAB-01..09)"]
     Pub -->|"Institution Admin / Health Role"| Uni["University Dashboard (SCR-UNI-01..08)"]
-    Pub -->|"Internal Ally Care Ops Role"| Ops["Operations Console (SCR-OPS-01..10)"]
+    Pub -->|"Internal AP Care Ops Role"| Ops["Operations Console (SCR-OPS-01..10)"]
     Pub -->|"QA / Compliance / Auditor Role"| QA["Quality & Audit Workspace (SCR-QA-01..07)"]
 ```
 
@@ -46,8 +46,8 @@ flowchart TD
 - **Name:** Platform Landing & Coordination Overview
 - **Route:** `/`
 - **User Role:** Public / Unauthenticated visitor (prospective institution, student, lab partner)
-- **Purpose:** Communicate Ally Care's healthcare coordination mission clearly without claiming lab ownership, diagnostic authority, or government endorsement.
-- **Key Information:** Hero value prop (`Coordinated Campus Healthcare`), explicit `"What Ally Care Is / Is Not"` boundary section, 3-party workflow overview (Student, Institution, Independent Lab), privacy & confirmatory-testing principles, pilot enquiry CTA.
+- **Purpose:** Communicate AP Care's healthcare coordination mission clearly without claiming lab ownership, diagnostic authority, or government endorsement.
+- **Key Information:** Hero value prop (`Coordinated Campus Healthcare`), explicit `"What AP Care Is / Is Not"` boundary section, 3-party workflow overview (Student, Institution, Independent Lab), privacy & confirmatory-testing principles, pilot enquiry CTA.
 - **Primary Actions:** `Sign In` → `/auth/sign-in`, `Request Institutional Briefing` → `/partners/request`.
 - **Secondary Actions:** View Privacy & Consent Explainer, jump to FAQ / Support, Lab Partner Info.
 - **Components:** Public header, Hero banner block (vector ribbons + subtle grid), 3-column coordination cards, `AC-ALERT` boundary note, footer with legal links.
@@ -308,7 +308,7 @@ flowchart TD
 ### `SCR-LAB-02` — Student Check-In & Specimen Intake
 - **Name:** Check-In & Specimen Intake
 - **Route:** `/lab/intake`
-- **User Role:** Partner Lab Reception / Phlebotomy / Intake Staff *(independent lab personnel — NOT Ally Care)*
+- **User Role:** Partner Lab Reception / Phlebotomy / Intake Staff *(independent lab personnel — NOT AP Care)*
 - **Purpose:** Verify student booking pass, record arrival timestamp, link partner-assigned specimen barcode/ID, and confirm chain-of-custody intake notes.
 - **Key Information:** Lookup field (booking code / QR scan fallback), verified student identity match fields (name + programme + slot window only), specimen ID input (`--font-mono`), intake checklist (container seal intact, ID verified, collection time `WAT`).
 - **Primary Actions:** `Confirm Intake & Log Specimen ID`.
@@ -455,7 +455,7 @@ flowchart TD
 - **Components:** `AC-TABLE`, `AC-BADGE`, `AC-STEPPER`, milestone cards.
 - **Permissions:** Institution admin/lead read & draft; live activation requires documented governance sign-off.
 - **Loading State:** Card/table skeletons.
-- **Empty State:** `"No programmes configured yet — contact Ally Care onboarding to launch your approved cycle."`
+- **Empty State:** `"No programmes configured yet — contact AP Care onboarding to launch your approved cycle."`
 - **Error State:** Retry card with support link.
 - **Mobile Behaviour:** Stacked programme summary cards (`name`, `status`, `window`, `completion %`).
 
@@ -551,12 +551,12 @@ flowchart TD
 
 ---
 
-## 6. Workspace 4 — Ally Care Operations Console (`SCR-OPS-01..10` — 10 Screens)
+## 6. Workspace 4 — AP Care Operations Console (`SCR-OPS-01..10` — 10 Screens)
 
 ### `SCR-OPS-01` — Operations Control Tower
 - **Name:** Global Operations Overview
 - **Route:** `/ops/dashboard`
-- **User Role:** Internal Ally Care Operations / Support Lead
+- **User Role:** Internal AP Care Operations / Support Lead
 - **Purpose:** Multi-tenant operational health tower tracking live onboarding status, lab SLA queues, payment gateway health, webhook backlogs, and open incidents — **with zero blanket clinical results**.
 - **Key Information:** Active tenants count, active programmes, SLA warnings (`>target turnaround`), webhook failure count, open support/reconciliation tickets, `AC-CHART-CARD` operational volume (non-clinical!), system health strip, `last_updated_at` (`WAT`).
 - **Primary Actions:** `Triage Priority Exceptions` / `Switch Tenant Context`.
@@ -571,7 +571,7 @@ flowchart TD
 ### `SCR-OPS-02` — Tenant & Institution Onboarding
 - **Name:** Institutions & Tenants
 - **Route:** `/ops/tenants`
-- **User Role:** Ally Care Onboarding / Ops Admin
+- **User Role:** AP Care Onboarding / Ops Admin
 - **Purpose:** Provision, verify, configure, and suspend tertiary institution tenants while keeping strict multi-tenant data isolation.
 - **Key Information:** Institution name, type (`University`, `Polytechnic`, `College of Education`), legal/DPA sign-off gate status, status (`Onboarding`, `Pilot Active`, `Active`, `Suspended`), active programmes count, admin contacts, `k`-suppression parameter.
 - **Primary Actions:** `Create Tenant (Wizard)` / `Open Tenant Config`.
@@ -586,7 +586,7 @@ flowchart TD
 ### `SCR-OPS-03` — Partner Laboratory Network Management
 - **Name:** Partner Laboratories
 - **Route:** `/ops/labs`
-- **User Role:** Ally Care Provider Network Ops / Compliance Liaison
+- **User Role:** AP Care Provider Network Ops / Compliance Liaison
 - **Purpose:** Manage onboarding, verification status, MLSCN licence document references/expiry dates, confirmatory capabilities (`GC-MS / LC-MS/MS`), and service-area assignments of independent partner labs.
 - **Key Information:** Lab legal name, MLSCN verification reference & expiry date (**never fabricated**), service flags (`Immunoassay`, `Confirmatory GC-MS/LC-MS/MS`), SLA target, assigned institutions, status (`Pending Review`, `Verified`, `Expiry Warning`, `Suspended`).
 - **Primary Actions:** `Onboard Partner Lab` / `Review Credential Renewal`.
@@ -601,7 +601,7 @@ flowchart TD
 ### `SCR-OPS-04` — Programme Configuration & Fee Schedules
 - **Name:** Programme & Fee Configuration
 - **Route:** `/ops/programmes`
-- **User Role:** Ally Care Ops / Commercial Config Admin
+- **User Role:** AP Care Ops / Commercial Config Admin
 - **Purpose:** Configure institution-specific screening programmes, consent versions, booking rules, confirmatory routing, and **dynamic fee schedules & splits** (strictly zero hardcoded `₦30,000` or `30/70` defaults!).
 - **Key Information:** Tenant + Programme, screening type (`Drug Screening`, `Wellness`, `Infectious`, `Occupational`), payment mode (`Student`, `Institution`, `Hybrid`), configured fee breakdown & settlement split %, confirmatory pathway link, outcome-independence attestation checkbox.
 - **Primary Actions:** `Create / Edit Programme Config` / `Submit for Approval`.
@@ -616,7 +616,7 @@ flowchart TD
 ### `SCR-OPS-05` — Scheduling Capacity & SLA Exception Queue
 - **Name:** Scheduling & SLA Monitor
 - **Route:** `/ops/scheduling`
-- **User Role:** Ally Care Operations
+- **User Role:** AP Care Operations
 - **Purpose:** Monitor slot utilisation across partner labs, handle booking disruptions (lab outage, equipment maintenance), and coordinate student rescheduling safely.
 - **Key Information:** Partner lab utilisation %, overbooked/cancelled slots, missed check-ins count, SLA breach warnings, affected booking reference list (IDs only — zero clinical outcomes).
 - **Primary Actions:** `Coordinate Reschedule Notice` / `Adjust Buffer Capacity`.
@@ -631,7 +631,7 @@ flowchart TD
 ### `SCR-OPS-06` — Payment Transactions & Reconciliation Ledger
 - **Name:** Finance & Reconciliation Console
 - **Route:** `/ops/finance`
-- **User Role:** Ally Care Finance / Reconciliation Ops
+- **User Role:** AP Care Finance / Reconciliation Ops
 - **Purpose:** Track append-only double-entry ledger entries, gateway webhook matches, variances, refunds, and partner/institution settlement payouts (`NGN ₦` + kobo precision).
 - **Key Information:** Ledger Ref / Idempotency Key (`--font-mono`), Tenant, Gross Amount, Gateway Fee, Configurable Split Entries, Gateway Status vs Ledger Status, Variance flag (`Matched`, `Pending`, `Variance`), settlement batch ID.
 - **Primary Actions:** `Run Reconciliation Check` / `Initiate Authorised Refund` (dual-control approval).
@@ -646,7 +646,7 @@ flowchart TD
 ### `SCR-OPS-07` — Integrations & Webhook Delivery Monitor
 - **Name:** Integrations & Webhooks
 - **Route:** `/ops/integrations`
-- **User Role:** Ally Care Ops Engineering / Support
+- **User Role:** AP Care Ops Engineering / Support
 - **Purpose:** Monitor payment gateways, SMS/Email providers, and outbound queue workers; safely inspect redacted payloads and trigger **idempotent replays**.
 - **Key Information:** Integration status cards, webhook event list (`event_id`, provider, type, HTTP code, retry count, signature verified?), redacted JSON inspector (strips PII/secrets), dead-letter queue counter.
 - **Primary Actions:** `Replay Failed Event (Idempotent)` / `Pause Integration Retry`.
@@ -661,7 +661,7 @@ flowchart TD
 ### `SCR-OPS-08` — Support Tickets & Break-Glass Access Requests
 - **Name:** Support Desk & Escalations
 - **Route:** `/ops/support`
-- **User Role:** Ally Care Support Ops
+- **User Role:** AP Care Support Ops
 - **Purpose:** Manage operational, billing, booking, and lab coordination tickets across tenants without exposing clinical results; route clinical appeals to QA/Lab and log privileged break-glass access requests separately.
 - **Key Information:** Ticket ID (`--font-mono`), Tenant, Role of requester, Category, SLA countdown, Assigned Agent, Status, Split list/detail pane, dedicated **`AC-PURPOSE-GATE`** trigger only for approved break-glass clinical escalation.
 - **Primary Actions:** `Respond to Ticket` / `Escalate to Partner Lab / QA`.
@@ -676,7 +676,7 @@ flowchart TD
 ### `SCR-OPS-09` — Notification Templates & Policy Guard
 - **Name:** Messaging Templates
 - **Route:** `/ops/templates`
-- **User Role:** Ally Care Comms / Product Ops
+- **User Role:** AP Care Comms / Product Ops
 - **Purpose:** Centrally manage Email/SMS/WhatsApp templates ensuring **zero PHI leakage in previews**, non-punitive wording, accurate disclaimers, and version history.
 - **Key Information:** Template key (`booking_confirmed`, `result_updated_neutral`, `payment_receipt`, `confirmatory_available`), channel, version status (`Draft`, `Approved`, `Archived`), placeholder validator (`blocks {{result_value}}` in SMS previews!), live mobile preview.
 - **Primary Actions:** `Save Template Draft` / `Submit for Legal/Clinical Review`.
@@ -692,7 +692,7 @@ flowchart TD
 - **Name:** Ops Access & Platform Settings
 - **Route:** `/ops/settings`
 - **User Role:** Super Admin / Platform Security Owner
-- **Purpose:** Administer internal Ally Care staff roles (strict separation of Finance, Support, Onboarding, Tech, QA), enforce MFA, review active sessions, and manage safe feature flags.
+- **Purpose:** Administer internal AP Care staff roles (strict separation of Finance, Support, Onboarding, Tech, QA), enforce MFA, review active sessions, and manage safe feature flags.
 - **Key Information:** Staff list with role badges & MFA enforcement state, last login (`WAT`), active session revoke controls, environment indicator (`DEMO` / `STAGING` / `PROD`), feature flags (e.g., maintenance banner, pilot lab toggle).
 - **Primary Actions:** `Invite Staff` / `Toggle Safe Feature Flag` (logged with reason).
 - **Secondary Actions:** `Revoke Active Sessions`, `Export Staff Access Review CSV`.
@@ -822,7 +822,7 @@ flowchart TD
 | Student Portal | `SCR-STU-01` .. `SCR-STU-10` | `10` |
 | Laboratory Portal | `SCR-LAB-01` .. `SCR-LAB-09` | `9` |
 | University Dashboard | `SCR-UNI-01` .. `SCR-UNI-08` | `8` |
-| Ally Care Operations Console | `SCR-OPS-01` .. `SCR-OPS-10` | `10` |
+| AP Care Operations Console | `SCR-OPS-01` .. `SCR-OPS-10` | `10` |
 | Quality & Audit Workspace | `SCR-QA-01` .. `SCR-QA-07` | `7` |
 | **Total MVP Screens** | — | **`50`** |
 

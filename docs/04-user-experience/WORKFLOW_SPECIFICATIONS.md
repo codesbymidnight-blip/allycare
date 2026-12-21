@@ -1,4 +1,4 @@
-# Ally Care — Workflow Specifications & State Machines
+# AP Care — Workflow Specifications & State Machines
 
 | Field | Value |
 |---|---|
@@ -163,7 +163,7 @@ flowchart TD
 sequenceDiagram
     autonumber
     actor S as Student (STU)
-    participant API as Ally Care API
+    participant API as AP Care API
     participant DB as PostgreSQL Ledger
     participant PSP as Licensed Nigerian PSP
     participant W as Async Worker / Recon
@@ -182,7 +182,7 @@ sequenceDiagram
         API->>API: Verify HMAC Signature & Replay Window
         API->>DB: Check Idempotency / Event ID (skip if duplicate)
         API->>DB: Atomic Tx: Mark Paid + Post Balanced Journal (Dr = Cr)
-        Note over DB: Separate entries: Gross, Tax, Gateway Fee,<br/>Lab Payable, Ally Care Fee, Institution Allocation
+        Note over DB: Separate entries: Gross, Tax, Gateway Fee,<br/>Lab Payable, AP Care Fee, Institution Allocation
         API-->>PSP: HTTP 200 OK
     and Fallback Server-to-Server Verify Path
         W->>PSP: Query Transaction Status (if webhook delayed)
@@ -211,7 +211,7 @@ sequenceDiagram
     autonumber
     actor A as Student A
     actor B as Student B
-    participant API as Ally Care API
+    participant API as AP Care API
     participant DB as PostgreSQL (Tx + Row Lock)
 
     Note over DB: Slot X: capacity = 1, booked_count = 0
@@ -333,7 +333,7 @@ flowchart TD
     APPEAL["Result Dispute / Clinical Appeal<br/>(Flagged confidential)"]
     SEC["Privacy / Security / Break-Glass Event<br/>(Immediate High-Priority Alert)"]
 
-    OPS["Ally Care Ops Triage<br/>(Non-clinical metadata only)"]
+    OPS["AP Care Ops Triage<br/>(Non-clinical metadata only)"]
     FIN["Finance Checker / Recon<br/>(Refund/adjustment if warranted)"]
     MLS["Assigned Lab Clinical Lead / MLS<br/>(Verifies custody, assay, correction need)"]
     QA["Quality & Audit Lead<br/>(CAPA / Incident / Legal Escalation)"]

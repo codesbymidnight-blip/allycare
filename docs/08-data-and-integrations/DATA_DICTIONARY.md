@@ -1,4 +1,4 @@
-# Ally Care — Data Dictionary (`DAT-003`)
+# AP Care — Data Dictionary (`DAT-003`)
 
 | Field | Value |
 |---|---|
@@ -10,7 +10,7 @@
 | **Source References** | `SRC-001` (Sections 3, 6–10, 14) |
 | **Dependencies** | [`DATABASE_DESIGN.md`](DATABASE_DESIGN.md), [`ENTITY_RELATIONSHIP_DIAGRAM.md`](ENTITY_RELATIONSHIP_DIAGRAM.md) |
 
-> **Security & Privacy Invariant:** Zero columns anywhere in Ally Care store raw payment cardholder data (**PAN, CVV, PIN, expiry, magnetic stripe**), plaintext passwords, plaintext TOTP seeds, plaintext API keys, or unredacted national ID numbers. Any sensitive credential references a cloud KMS/Vault handle (`SECRET_REF`). Non-production databases hold **synthetic data only** (`WNT-006`).
+> **Security & Privacy Invariant:** Zero columns anywhere in AP Care store raw payment cardholder data (**PAN, CVV, PIN, expiry, magnetic stripe**), plaintext passwords, plaintext TOTP seeds, plaintext API keys, or unredacted national ID numbers. Any sensitive credential references a cloud KMS/Vault handle (`SECRET_REF`). Non-production databases hold **synthetic data only** (`WNT-006`).
 
 ---
 

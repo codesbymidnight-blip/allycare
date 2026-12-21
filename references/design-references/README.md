@@ -1,4 +1,4 @@
-# Ally Care — Design References Catalogue
+# AP Care — Design References Catalogue
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-This directory tracks **verified visual, accessibility, healthcare-UX, and typographic design references** informing the Ally Care brand and design system. No third-party mockups, copyrighted screenshots, or unverified design inspiration galleries are stored here.
+This directory tracks **verified visual, accessibility, healthcare-UX, and typographic design references** informing the AP Care brand and design system. No third-party mockups, copyrighted screenshots, or unverified design inspiration galleries are stored here.
 
 ---
 
@@ -36,9 +36,9 @@ All extracted originals remain preserved untouched in [`../../source-materials/b
 
 ## 3. Public Design, Accessibility & Healthcare-UX Reference Standards
 
-These widely recognised **public standards and open design principles** inform Ally Care's specification decisions (referenced conceptually as design benchmarks — **not** endorsements, certifications, or affiliated products):
+These widely recognised **public standards and open design principles** inform AP Care's specification decisions (referenced conceptually as design benchmarks — **not** endorsements, certifications, or affiliated products):
 
-| Reference | Scope Applied to Ally Care | Application Docs |
+| Reference | Scope Applied to AP Care | Application Docs |
 |---|---|---|
 | **W3C WCAG 2.2 (Level AA)** | Contrast formulas (`4.5:1` / `3.0:1`), non-colour cues (1.4.1), focus-not-obscured (2.4.11), target size (2.5.8), accessible auth (3.3.8), reflow (1.4.10) | [`ACCESSIBILITY_GUIDELINES.md`](../../docs/05-brand-and-design/ACCESSIBILITY_GUIDELINES.md), [`DESIGN_TOKENS.md`](../../docs/05-brand-and-design/DESIGN_TOKENS.md) |
 | **W3C Design Tokens Format (Conceptual 3-Tier Pattern)** | Primitive → Semantic → Component token layering for maintainable multi-workspace theming | [`DESIGN_SYSTEM.md`](../../docs/05-brand-and-design/DESIGN_SYSTEM.md), [`DESIGN_TOKENS.md`](../../docs/05-brand-and-design/DESIGN_TOKENS.md) |
@@ -66,6 +66,6 @@ Once `DEC-001` (naming/trademark clearance) and pre-development gates close, org
 
 - **Law-Enforcement / Punitive Testing Dashboards:** Red sirens, mugshot-style cards, "Offenders / Violators" lists, or automatic-suspension scoreboards.
 - **Consumer Wellness Hype Apps:** Neon gradients, gamified streak badges, confetti animations on screening results, or dark-pattern upsells.
-- **Diagnostic EHR Clutter:** Dense hospital-ward vital-signs monitors implying Ally Care diagnoses or treats patients.
+- **Diagnostic EHR Clutter:** Dense hospital-ward vital-signs monitors implying AP Care diagnoses or treats patients.
 - **Crypto / Fintech "Hype" Dashboards:** Speculative gauges, ticker animations, or outcome-linked revenue incentives.
 - **Unverified Trust Badges:** Copying "NDLEA Partner", "HIPAA Compliant", or fake ISO/SOC seals onto mockups.

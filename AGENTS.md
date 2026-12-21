@@ -1,6 +1,6 @@
-# Ally Care — Repository Agent Instructions (`AGENTS.md`)
+# AP Care — Repository Agent Instructions (`AGENTS.md`)
 
-> **Status:** `DRAFT — PENDING REVIEW` | **Version:** `1.0.0` | **Last Updated:** `2026-12-21`
+> **Status:** `DRAFT — PENDING REVIEW` | **Version:** `1.1.0` | **Last Updated:** `2026-12-21`
 > **Applies to:** All AI coding, design, research, security, QA, and documentation agents operating in this workspace.
 > **Antigravity Companion:** [`GEMINI.md`](GEMINI.md) · [`ally-care-core-constraints.md`](.agents/rules/ally-care-core-constraints.md) · [`.agents/skills/`](.agents/skills/)
 
@@ -9,8 +9,8 @@
 ## 1. Identity & Business Purpose
 
 - **Parent Organisation:** Ally Partners.
-- **Product (Working Name):** **Ally Care** — subject to CAC, Nigerian Trademarks Registry, and IP counsel clearance (`DEC-001` is **`BLOCKED`**; active Nigerian conflict: `ALLYCare` / `ALLY Healthcare Limited`, BAS Group — see [`NAME_AND_TRADEMARK_RISK.md`](docs/01-market-research/NAME_AND_TRADEMARK_RISK.md)).
-- **Proposed Operating Entity:** Ally Care Health Technologies Limited *(proposed, unverified — never state as incorporated or cleared)*.
+- **Product (Working Name):** **AP Care** *(endorsed as `AP Care — an Ally Partners platform`; adopted 2026-12-21 superseding legacy `SRC-001` name `Ally Care` due to `ALLYCare` / BAS Group conflict; rejected `ap Care - App` and `Ally Partner Care`)* — pending formal CAC & Trademarks Registry clearance (`DEC-001` = `PROPOSED`, [`NAME_AND_TRADEMARK_RISK.md`](docs/01-market-research/NAME_AND_TRADEMARK_RISK.md)). **Never abbreviate to standalone `APC`** (Nigerian political acronym).
+- **Proposed Operating Entity:** AP Care Health Technologies Limited *(proposed, unverified — never state as incorporated or cleared)*.
 - **Target Market:** Recognised Nigerian tertiary institutions (NUC universities, NBTE polytechnics, NCCE colleges of education), starting with **one approved pilot institution** before scaling.
 - **Business Posture:** Bootstrapped **multi-tenant digital healthcare coordination platform** connecting tertiary institutions, students, and independently operated, MLSCN-verified partner laboratories.
 
@@ -41,7 +41,7 @@ Resolve conflicts strictly in this precedence order (full register: [`source-reg
 
 Enforce across every doc, screen, API, schema, test, and future line of code:
 
-- **Coordinator only:** Ally Care does **not** own/operate labs, collect/process specimens, run tests, or interpret/validate/authorise results.
+- **Coordinator only:** AP Care does **not** own/operate labs, collect/process specimens, run tests, or interpret/validate/authorise results.
 - **Lab accountability:** Independent, MLSCN-verified partner labs and authorised practitioners retain testing, validation, correction, and release responsibility.
 - **Presumptive ≠ Definitive:** Preliminary immunoassay positives are **`presumptive_positive`** only (never diagnosis/`positive`/`failed_test`). Programmes MUST attach a confirmatory **GC-MS / LC-MS/MS** referral pathway (`FR-012`, `FR-033`).
 - **Zero automated adverse actions:** Results MUST NEVER trigger automatic expulsion, admission denial, registration block, or disciplinary action (`FR-039`).
@@ -61,7 +61,7 @@ Full details: [`CLINICAL_GOVERNANCE_REQUIREMENTS.md`](docs/09-security-and-compl
 - **Never trust client-supplied `tenant_id`** in headers, body, query, or path; derive active tenant context strictly from server-verified session membership (mismatch → `HTTP 403` + audit event).
 - Enforce 5-layer isolation: (1) Edge/Session, (2) typed `TenantContext` policy checks, (3) explicit `WHERE tenant_id` + composite FKs, (4) PostgreSQL **RLS (`FORCE ROW LEVEL SECURITY`, `NOBYPASSRLS`, `SET LOCAL`)** failing closed when unset, (5) scoped Redis keys, BullMQ payloads, private S3 prefixes, and **live authZ re-check at export download**.
 - **Partner labs** are independent entities (`M05`) scoped strictly to active `(provider_id, tenant_id, programme_id, service_scope)` assignment grants.
-- **Ally Care Ops** has **zero blanket clinical-record access** — emergency inspection requires dual-controlled, time-bound, audited break-glass (`FR-055`).
+- **AP Care Ops** has **zero blanket clinical-record access** — emergency inspection requires dual-controlled, time-bound, audited break-glass (`FR-055`).
 
 Full details: [`MULTI_TENANCY_ARCHITECTURE.md`](docs/07-system-architecture/MULTI_TENANCY_ARCHITECTURE.md) · [`ROLE_PERMISSION_MATRIX.md`](docs/09-security-and-compliance/ROLE_PERMISSION_MATRIX.md).
 
@@ -79,7 +79,7 @@ Full details: [`MULTI_TENANCY_ARCHITECTURE.md`](docs/07-system-architecture/MULT
 
 ## 7. Design System & 5-Workspace Rules
 
-- **Five exact workspaces** (do not collapse into one): (1) Student Portal, (2) Laboratory Portal, (3) University Dashboard, (4) Ally Care Operations Console, (5) Quality & Audit Workspace.
+- **Five exact workspaces** (do not collapse into one): (1) Student Portal, (2) Laboratory Portal, (3) University Dashboard, (4) AP Care Operations Console, (5) Quality & Audit Workspace.
 - **Twelve exact domain modules:** Identity & Membership, Tenant & Institution, Programme Management, Student Onboarding, Provider Network, Scheduling, Screening Coordination, Results, Finance, Communications, Dashboards & Reports, Quality, Support & Audit.
 - **Untouched `SRC-002` palette:** `#3B3E95` (Primary), `#54C1C9` (Secondary), `#7A6FB8` (Supporting), `#272968` (Deep Surface), `#333333` (Neutral Text), `#F4F7FB` (Light Canvas).
 - **Mandatory contrast rule (`DEC-008`):** Raw `#54C1C9` achieves only `2.13:1` on `#FFFFFF` / `1.98:1` on `#F4F7FB` — **do NOT use for light-surface text/links/badges**. Reserve for graphics, accents, or `#272968` dark surfaces; use `PROPOSED` `#1D6F77` (teal text) and `#5E5399` (lavender text) on light canvases. Target **WCAG 2.2 AA**.
@@ -103,7 +103,7 @@ Full details: [`BRAND_GUIDELINES.md`](docs/05-brand-and-design/BRAND_GUIDELINES.
 - **Never** hardcode historic AE-FUNAI `₦30,000` pricing or `30/70` revenue split as defaults (`DEC-004`).
 - **Never** claim NDLEA, Federal Ministry of Education, or government mandate, endorsement, partnership, or portal integration.
 - **Never** invent market figures, competitor metrics (mark `"Not publicly disclosed"`), vendor quotes, URLs, or legal/regulatory approvals.
-- **Never** clear `DEC-001` (`Ally Care` name/CAC/trademark) without qualified Nigerian IP counsel.
+- **Never** clear `DEC-001` (`AP Care` name/CAC/trademark) without qualified Nigerian IP counsel, and **never** abbreviate `AP Care` to standalone `APC` or revert to `Ally Care` / `Ally Partner Care` / `ap Care - App`.
 - **Never** substitute AI output for qualified medical, toxicology, legal, privacy, or tax advice.
 
 ---

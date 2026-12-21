@@ -1,4 +1,4 @@
-# Ally Care — Market Opportunity & Policy Context
+# AP Care — Market Opportunity & Policy Context
 
 | Field | Value |
 |---|---|
@@ -24,7 +24,7 @@ Nigeria operates one of Africa's largest tertiary education ecosystems (~750+ re
 
 *All figures below are **approximate, publicly reported statutory-regulator counts** (`EXT-015`–`EXT-017`). Actual addressable pilot cohort sizes must be validated directly with each target institution's Registry, Academic Planning, and Bursary offices prior to commercial forecasting.*
 
-| Sub-Sector | Regulator | Approximate Institution Count | Sub-Sector Breakdown / Structural Notes | Key Implication for Ally Care |
+| Sub-Sector | Regulator | Approximate Institution Count | Sub-Sector Breakdown / Structural Notes | Key Implication for AP Care |
 |---|---|---:|---|---|
 | **Universities** | **NUC** (`EXT-015`) | **~355** | ~77 federal, ~69 state, ~209 private; reported admission capacity **>1.5M slots**; total historical enrolment **>2.1M students** across full-time, part-time, and distance learning (incl. NOUN). | Primary Phase 1 beachhead. Private and state universities typically have faster procurement cycles than federal universities, though cohort sizes vary widely. |
 | **Polytechnics & TVET** | **NBTE** (`EXT-016`) | **~194–207** | Accredited polytechnics, plus broader Technical & Vocational Education and Training (TVET) monotechnics, colleges of agriculture, and colleges of health sciences/technology. | Strong Phase 2 expansion segment; technical/health-technology programmes often manage structured clinical/practical screening requirements. |
@@ -43,7 +43,7 @@ Nigeria operates one of Africa's largest tertiary education ecosystems (~750+ re
 ## 3. July 2025 NDLEA / Federal Ministry of Education Policy Context
 
 > [!IMPORTANT]
-> **Strict Non-Endorsement Notice:** The policy events below are documented **strictly as external public context**. Ally Care does **NOT** claim NDLEA or Federal Ministry of Education partnership, endorsement, regulatory approval, preferred-vendor status, guaranteed mandate demand, or any federal portal/API integration.
+> **Strict Non-Endorsement Notice:** The policy events below are documented **strictly as external public context**. AP Care does **NOT** claim NDLEA or Federal Ministry of Education partnership, endorsement, regulatory approval, preferred-vendor status, guaranteed mandate demand, or any federal portal/API integration.
 
 ### 3.1 Summary of Publicly Reported Proposal (`EXT-018`)
 
@@ -62,17 +62,17 @@ In **July 2025**, a high-level meeting took place in Abuja between **NDLEA Chair
 
 ### 3.3 Stakeholder Reactions & Risk Signals (`EXT-020`)
 
-| Stakeholder | Publicly Reported Position | Direct Product & Governance Implication for Ally Care |
+| Stakeholder | Publicly Reported Position | Direct Product & Governance Implication for AP Care |
 |---|---|---|
 | **NANS** (National Association of Nigerian Students) | Protested **student fee burdens**, citing concerns around reported mandatory testing levies (e.g., reported ₦10,000 fee concerns). | Pricing must be **transparent, configurable, institution-negotiated**, and never depend on hidden markups. Platform must support institutional/sponsor/TISHIP-adjacent subsidisation models alongside student-paid options — with **zero** hardcoded defaults. |
-| **ASUU** (Academic Staff Union of Universities) | Opposed **mandatory punitive testing** as unscientific and harmful when divorced from counselling, rehabilitation, and clinical safeguards. | Directly validates Ally Care's **non-punitive clinical boundary**: zero automatic expulsion/admission denial, presumptive-vs-confirmatory separation (GC-MS / LC-MS/MS pathway), and supportive counselling referral visibility. |
-| **CVC** (Committee of Vice-Chancellors) | Highlighted **underfunded campus health centres and counselling units**, limiting institutions' ability to administer large-scale programmes safely. | Ally Care must be **low-overhead, asset-light, and externally lab-coordinated** — reducing administrative burden on campus health centres without replacing clinicians or demanding heavy capex. |
+| **ASUU** (Academic Staff Union of Universities) | Opposed **mandatory punitive testing** as unscientific and harmful when divorced from counselling, rehabilitation, and clinical safeguards. | Directly validates AP Care's **non-punitive clinical boundary**: zero automatic expulsion/admission denial, presumptive-vs-confirmatory separation (GC-MS / LC-MS/MS pathway), and supportive counselling referral visibility. |
+| **CVC** (Committee of Vice-Chancellors) | Highlighted **underfunded campus health centres and counselling units**, limiting institutions' ability to administer large-scale programmes safely. | AP Care must be **low-overhead, asset-light, and externally lab-coordinated** — reducing administrative burden on campus health centres without replacing clinicians or demanding heavy capex. |
 
 ### 3.4 Strategic Takeaway: Build for Resilience, Not Headlines
 
-Ally Care's business model must **remain viable even if federal drug-testing proposals stall, change scope, or remain voluntary**:
+AP Care's business model must **remain viable even if federal drug-testing proposals stall, change scope, or remain voluntary**:
 1. **Multi-programme architecture from Day 1:** Drug-screening coordination is merely the initial *programme type*. The `Programme Management` domain module must accommodate **general wellness, infectious-disease screening, occupational health, and pre-employment screening** without architectural rework (`SRC-001` Section 2).
-2. **Governance as a trust advantage:** When campus Senates, Vice-Chancellors, unions, and student bodies evaluate any vendor, Ally Care's explicit commitment to privacy, independent accredited labs, non-punitive welfare guardrails, and outcome-neutral pricing differentiates it from opportunistic, punitive fee-collection vendors.
+2. **Governance as a trust advantage:** When campus Senates, Vice-Chancellors, unions, and student bodies evaluate any vendor, AP Care's explicit commitment to privacy, independent accredited labs, non-punitive welfare guardrails, and outcome-neutral pricing differentiates it from opportunistic, punitive fee-collection vendors.
 
 ---
 
@@ -83,7 +83,7 @@ Detailed legal, statutory, and compliance specifications are maintained in [`doc
 | Framework / Gate | Market Impact | Primary Source |
 |---|---|---|
 | **MLSCN Act, 2003 (Sections 4(h), 19(d)) & MLSCN-AS (ISO 15189)** | Partner laboratories must hold valid Nigerian regulatory standing/registration; ISO 15189 accreditation via MLSCN-AS is a strong quality marker for high-integrity and confirmatory testing partners. | `EXT-021` |
-| **NHIA & TISHIP** | Campus health centres deliver primary care and coordinate referrals via accredited HMOs under TISHIP. Ally Care complements — rather than replaces — TISHIP coverage and must confirm referral alignment per campus. | `EXT-022` |
+| **NHIA & TISHIP** | Campus health centres deliver primary care and coordinate referrals via accredited HMOs under TISHIP. AP Care complements — rather than replaces — TISHIP coverage and must confirm referral alignment per campus. | `EXT-022` |
 | **NDPA 2023 & NDPC GAID** | Student health/drug-screening data constitutes sensitive personal data requiring lawful basis, Data Protection Impact Assessment (DPIA), strict purpose limitation, data-subject rights handling, and qualified Nigerian privacy counsel sign-off before live processing. | `EXT-023` |
 | **Institutional Governance & Public Procurement** | Federal universities must comply with the **Public Procurement Act, 2007** and multi-stakeholder approvals (**Senate / Governing Council, Vice-Chancellor, Bursary, Directorate of Health Services, Legal**). State universities, polytechnics (**Rector**), and colleges of education (**Provost**) follow distinct statutory/internal approval gates. | `EXT-024` |
 

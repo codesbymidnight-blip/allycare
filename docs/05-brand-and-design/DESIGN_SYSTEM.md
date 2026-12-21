@@ -1,4 +1,4 @@
-# Ally Care — Design System Overview
+# AP Care — Design System Overview
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Purpose & Design-First Mandate
 
-The **Ally Care Design System** provides a single coherent visual, interaction, and clinical-copy foundation shared across **all 5 workspaces** of the platform — while intentionally adapting **layout density, navigation shell, visual hierarchy, and signature components** to match each user role's real task context.
+The **AP Care Design System** provides a single coherent visual, interaction, and clinical-copy foundation shared across **all 5 workspaces** of the platform — while intentionally adapting **layout density, navigation shell, visual hierarchy, and signature components** to match each user role's real task context.
 
 **Stage Boundary:** This documentation defines specifications only. No component code, CSS files, Tailwind configs, or Storybook repositories are created until pre-development approval gates close.
 
@@ -27,7 +27,7 @@ The **Ally Care Design System** provides a single coherent visual, interaction, 
 3. **One Token Spine, Five Distinct Ergonomics** — All 5 workspaces share identical primitive/semantic tokens, typography, and interaction rules so engineering stays maintainable and bootstrapped — yet a Student booking on a 360px phone never feels like they are using an Ops Control Tower.
 4. **Honest Data & Explicit Provenance** — Every figure, badge, chart, and ledger row communicates **who validated it**, **when it was updated**, **what denominator it covers**, and **whether it is real or `SYNTHETIC DEMO DATA`**.
 5. **Accessible & Low-Bandwidth Native** — Built for WCAG 2.2 AA compliance (including strict teal/lavender remediation) and fast rendering on mid-range Nigerian Android smartphones over unstable 3G/4G connections.
-6. **Zero Misleading Authority** — UI never presents Ally Care as the testing lab, specimen collector, diagnostic clinician, or government/NDLEA portal.
+6. **Zero Misleading Authority** — UI never presents AP Care as the testing lab, specimen collector, diagnostic clinician, or government/NDLEA portal.
 
 ---
 
@@ -61,9 +61,9 @@ All concrete token values are specified in [`DESIGN_TOKENS.md`](DESIGN_TOKENS.md
 
 Per `SRC-001` Sections 4 and 15, each workspace must have a **recognisable task-oriented layout**, distinct navigation shell, and explicit access boundary cue:
 
-| Dimension | 1. Student Portal | 2. Laboratory Portal | 3. University Dashboard | 4. Ally Care Operations Console | 5. Quality & Audit Workspace |
+| Dimension | 1. Student Portal | 2. Laboratory Portal | 3. University Dashboard | 4. AP Care Operations Console | 5. Quality & Audit Workspace |
 |---|---|---|---|---|---|
-| **Primary User** | Enrolled / admitted students | Credentialed partner lab staff & authorised MLS professionals | Institution admins, programme leads, authorised health/counselling staff | Internal Ally Care ops, onboarding, finance & support staff | Authorised QA, compliance & audit reviewers |
+| **Primary User** | Enrolled / admitted students | Credentialed partner lab staff & authorised MLS professionals | Institution admins, programme leads, authorised health/counselling staff | Internal AP Care ops, onboarding, finance & support staff | Authorised QA, compliance & audit reviewers |
 | **Access Scope Cue** | Personal identity card (`Own records only`) | Active partner lab name + role badge (`Clinical actions credential-gated`) | Active institution tenant badge (`Aggregate Default — k-Suppression Active`) | Global ops mode badge (`No blanket clinical access`) | Read/oversight banner (`Audit & QA Remit Only`) |
 | **Primary Viewport** | **Mobile-first** (`360–430px` portrait), scaling to `768px` tablet & clean `1200px` max desktop | **Desktop-first** (`1280–1920px`), usable on `1024px` tablet at bench; compact mobile check-in fallback | **Desktop & tablet** (`1024–1440px`), responsive executive summary stack on mobile | **Desktop-first** (`1280–1920px`), responsive drawer fallback on mobile | **Desktop-first** (`1280–1920px`), printable/exportable evidence views |
 | **Layout Density** | **Comfortable** (`48px` touch targets, `20–24px` card padding, single-column focus) | **Compact / High-Density** (`36–40px` table rows, tight `12–16px` gutter, multi-column queue) | **Balanced / Spacious** (`24px` card padding, crisp KPI grid + 2-column chart rhythm) | **Compact / Structured** (`36–40px` rows, split list/detail panes, SLA chips) | **Structured / Tabular** (`40px` rows, monospace IDs/hashes, side-by-side diff panes) |
@@ -90,7 +90,7 @@ Regardless of workspace, every authenticated screen implements:
 
 ## 6. Charting & Data Visualisation Rules
 
-Every chart in Ally Care (especially `SCR-UNI-01`, `SCR-UNI-04`, `SCR-OPS-01`, `SCR-QA-01`) must satisfy:
+Every chart in AP Care (especially `SCR-UNI-01`, `SCR-UNI-04`, `SCR-OPS-01`, `SCR-QA-01`) must satisfy:
 
 - **Real API Source Only:** Charts bind exclusively to backend aggregate endpoints. Hardcoded static arrays are prohibited outside explicitly badged mock previews.
 - **Required Chart Frame:**

@@ -1,4 +1,4 @@
-# Ally Care — Programme Operations (`OPS-004`)
+# AP Care — Programme Operations (`OPS-004`)
 
 | Field | Value |
 |---|---|
@@ -16,7 +16,7 @@
 
 Once an institution and its partner laboratories are live, **Programme Operations** governs the end-to-end execution of each screening cohort — from launch readiness through daily capacity balancing, campus check-in logistics, exception handling, SLA tracking, and formal close-out.
 
-This playbook enforces the platform's core clinical boundary: **Ally Care orchestrates timing, capacity, eligibility, tracking, and quality — partner laboratories own specimens, testing, validation, and release.**
+This playbook enforces the platform's core clinical boundary: **AP Care orchestrates timing, capacity, eligibility, tracking, and quality — partner laboratories own specimens, testing, validation, and release.**
 
 ---
 
@@ -47,8 +47,8 @@ This playbook enforces the platform's core clinical boundary: **Ally Care orches
 - **Reserved Buffer Slots:** Maintain **~10% daily buffer capacity** exclusively for recollections, accessibility needs, late-arriving transfers, and rescheduled students.
 
 ### 3.2 Campus / Partner-Site Check-In Ergonomics
-- Ally Care staff (if on campus for launch support) act strictly as **queue/digital-guidance facilitators** — **never** touching specimen cups, checking IDs for clinical chain of custody, or discussing results.
-- Partner lab front-desk verifies: (1) student identity document per approved institutional SOP, (2) valid Ally Care check-in token (status shows `CLEARED`, **never** revealing payment vs. waiver source), (3) appointment window.
+- AP Care staff (if on campus for launch support) act strictly as **queue/digital-guidance facilitators** — **never** touching specimen cups, checking IDs for clinical chain of custody, or discussing results.
+- Partner lab front-desk verifies: (1) student identity document per approved institutional SOP, (2) valid AP Care check-in token (status shows `CLEARED`, **never** revealing payment vs. waiver source), (3) appointment window.
 - Physical privacy standard: private booth/room for collection, quiet check-in desk, no calling out screening statuses or names with sensitive labels aloud.
 
 ---
@@ -60,7 +60,7 @@ This playbook enforces the platform's core clinical boundary: **Ally Care orches
 | **1. No-Show (Missed Slot)** | Auto-mark `NO_SHOW` after lab grace window closes (e.g., configurable end-of-session). Student receives neutral reschedule prompt with link to book open buffer slot (up to institution's max reschedule count). | No extra charge for allowed reschedule; refund rules follow signed Fee Schedule Exhibit if withdrawn entirely. | Zero disciplinary notification to university officials on missed slot alone — operational reminder only. |
 | **2. Rejected / Compromised Specimen** (e.g., insufficient volume, leaking seal, temperature/adulteration flag per lab SOP) | Lab records `SPECIMEN_REJECTED` with standardised non-stigmatising reason code in Portal. Platform notifies student *"Action required — please log in to view instructions"* (zero reason detail in SMS!) and unlocks recollection booking slot. | **Lab-fault rejection** (broken seal, handling error, expired kit): lab absorbs cost, student pays `₦0`. **Policy-defined repeat recollection** follows clinical adviser & contract rule (never surprise punitive fee). | Original rejection event stays immutable in chain-of-custody log. |
 | **3. Recollection / Invalid Assay** | Same priority buffer-slot unlock as above; link recollection record to original screening case ID (never orphan the history). | Same rule as above — lab error is lab-borne. | Partner lab MLS authorises invalid/inconclusive call; student is never told an invalid test is "positive." |
-| **4. Presumptive-Positive Screening Result** | Lab MLS releases `PRESUMPTIVE_POSITIVE` (strictly *never* labelled "definitive"). Platform automatically opens **Confirmatory Referral State** (`CONFIRMATORY_PENDING`), provides clear, calm, plain-language guidance inside Student Portal, and tracks chain-of-custody handoff to the contracted reference lab (GC-MS / LC-MS/MS). | Governed by contracted confirmatory funding option (Option A pooled / B institution-funded / C participant pass-through + waiver — zero Ally Care extra margin!). | **ZERO automatic expulsion, admission block, or security alert.** Ops Console does NOT view student identity/result; QA tracks referral *SLA timeliness* only. |
+| **4. Presumptive-Positive Screening Result** | Lab MLS releases `PRESUMPTIVE_POSITIVE` (strictly *never* labelled "definitive"). Platform automatically opens **Confirmatory Referral State** (`CONFIRMATORY_PENDING`), provides clear, calm, plain-language guidance inside Student Portal, and tracks chain-of-custody handoff to the contracted reference lab (GC-MS / LC-MS/MS). | Governed by contracted confirmatory funding option (Option A pooled / B institution-funded / C participant pass-through + waiver — zero AP Care extra margin!). | **ZERO automatic expulsion, admission block, or security alert.** Ops Console does NOT view student identity/result; QA tracks referral *SLA timeliness* only. |
 | **5. Lab-Initiated Result Correction** | Partner lab MLS submits amendment citing mandatory correction reason + authorising MLS ID. Platform preserves **v1 unchanged**, appends **v2**, recalculates aggregate dashboard counts safely, and alerts affected student privately *"An updated record is available in your portal."* | Never adjusts `ALLY_CARE_FEE` or `LAB_PAYABLE` based on outcome change. | Triggers automatic audit entry in Workspace 5; material error spike triggers `SEV-2` CAPA review ([`INCIDENT_MANAGEMENT.md`](INCIDENT_MANAGEMENT.md)). |
 | **6. Duplicate / Unmatched Payment** | System flags payment mismatch in **Ops Finance Exception Queue**. Student is cleared only once verified; duplicate payment routed for **dual-control refund** (never left silently retained). | Linked reversing ledger entry — variance returns to `₦0.00`. | Escalate unresolved >24h gateway mismatch per [`FINANCIAL_CONTROLS_AND_GOVERNANCE.md`](../12-business-and-finance/FINANCIAL_CONTROLS_AND_GOVERNANCE.md). |
 | **7. Student Contest / Appeal Request** | Student files appeal/complaint via Support Workspace using neutral category (`RESULT_DISPUTE_APPEAL`). Ops routes **blindly** to designated clinical/lab review channel & institution welfare liaison without copying result content into ticket threads. | Per contract appeal/retest rule. | Preserves student rights & due process throughout review. |
@@ -87,7 +87,7 @@ Track live in Ops Console (Workspace 4) and QA Workspace (Workspace 5) — **out
 
 At cohort completion (`Cohort Status → CLOSED`):
 1. Resolve all pending exceptions (`NO_SHOW` extensions, open recollections, in-flight confirmatory referrals — **never close a cohort with unresolved confirmatory cases**).
-2. Reconcile gross collections, waivers, refunds, gateway fees, taxes, lab payables, institutional allocations, and Ally Care fees to **`₦0.00` ledger variance**.
+2. Reconcile gross collections, waivers, refunds, gateway fees, taxes, lab payables, institutional allocations, and AP Care fees to **`₦0.00` ledger variance**.
 3. Execute final approved settlement payouts under dual control and distribute Bursary & Lab settlement statements.
 4. Deliver **anonymised aggregate close-out report** to Institution Leadership (completion %, SLA adherence, operational lessons, student UX satisfaction — **no identifiable data; small-group suppression intact**).
 5. Hold 45-minute retrospective across Ally Ops, Health Services, Bursary, and Partner Lab(s); log improvement items and any CAPA actions.

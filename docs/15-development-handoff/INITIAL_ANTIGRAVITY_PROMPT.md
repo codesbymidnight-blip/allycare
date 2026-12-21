@@ -1,4 +1,4 @@
-# Ally Care — Initial Antigravity Implementation Prompt
+# AP Care — Initial Antigravity Implementation Prompt
 
 | Field | Value |
 |---|---|
@@ -28,7 +28,7 @@ Before pasting the prompt below into an Antigravity agent session:
 ## 2. Copy-Ready Antigravity Master Prompt
 
 ```text
-You are operating inside the Ally Care workspace (parent organisation: Ally Partners; proposed entity: Ally Care Health Technologies Limited — subject to DEC-001 CAC/trademark clearance; initial market: Nigerian tertiary institutions).
+You are operating inside the AP Care workspace (parent organisation: Ally Partners; proposed entity: AP Care Health Technologies Limited — subject to DEC-001 CAC/trademark clearance; initial market: Nigerian tertiary institutions).
 
 MANDATORY STARTUP PROTOCOL (EXECUTE BEFORE ANY EDIT OR CODE GENERATION):
 1. Read GEMINI.md, AGENTS.md, and .agents/rules/ally-care-core-constraints.md in full.
@@ -54,7 +54,7 @@ MANDATORY STARTUP PROTOCOL (EXECUTE BEFORE ANY EDIT OR CODE GENERATION):
 HARD PRE-CODE GATE (STOP IF NOT CLEARED):
 - DO NOT create package.json, tsconfig.json, source code (.ts/.tsx/.js/.py), SQL migrations, Dockerfiles, or install dependencies until I explicitly approve implementation after reviewing your Readiness Audit.
 - Surface every open/proposed/blocked decision clearly — especially:
-  * DEC-001 (BLOCKED — ALLYCare / BAS Group naming & CAC/trademark conflict; keep "Ally Care" strictly as internal working name)
+  * DEC-001 (PROPOSED — AP Care adopted after superseding legacy Ally Care / BAS Group conflict; keep brand name configurable pending live CAC & Trademarks Registry clearance; never abbreviate to standalone APC)
   * DEC-008 (WCAG 2.2 AA #1D6F77/#5E5399 accessible text tokens; raw #54C1C9 is 2.13:1 on white)
   * DEC-011 (Plus Jakarta Sans/Inter + JetBrains Mono + Lucide icons)
   * DEC-012 (mobile-first responsive web + selective PWA, ADR-004)
@@ -66,13 +66,13 @@ HARD PRE-CODE GATE (STOP IF NOT CLEARED):
 
 NON-NEGOTIABLE GUARDRAILS (ENFORCE EVERYWHERE):
 - 15 clinical/business rules: coordination platform only (never lab/collector/diagnostician); partner labs retain testing/validation/release accountability; preliminary immunoassay positive is strictly `presumptive_positive` with mandatory GC-MS/LC-MS/MS confirmatory pathway; ZERO automatic expulsion/admission-denial/disciplinary actions; University default aggregate + small-group suppression (`k`) with audited purpose-declared FR-050 student-level access; outcome-independent fees; immutable versioned result amendments; server-side enforcement of tenancy, permissions, pricing, and workflow transitions; qualified legal/clinical sign-off required before live student data.
-- 5 exact workspaces: (1) Student Portal, (2) Laboratory Portal, (3) University Dashboard, (4) Ally Care Operations Console, (5) Quality & Audit Workspace.
+- 5 exact workspaces: (1) Student Portal, (2) Laboratory Portal, (3) University Dashboard, (4) AP Care Operations Console, (5) Quality & Audit Workspace.
 - 12 exact domain modules (modular monolith, ADR-001; NO microservices, Kubernetes, Kafka, or data warehouse per ADR-012): Identity & Membership, Tenant & Institution, Programme Management, Student Onboarding, Provider Network, Scheduling, Screening Coordination, Results, Finance, Communications, Dashboards & Reports, Quality, Support & Audit.
 - Multi-tenancy & DB: PostgreSQL 16, 44 canonical tables, UUIDv7 PKs, UTC timestamptz, composite (tenant_id, id) FKs, FORCE RLS with fail-closed transaction-scoped SET LOCAL, least-privilege `ally_app_rw` (NOBYPASSRLS), separate `ally_migrator` expand-and-contract migrations. Never trust browser-supplied tenant_id.
 - Security & privacy: RBAC+ABAC across 13 canonical roles, Argon2id, mandatory TOTP MFA for privileged roles, step-up re-auth, SoD enforcement, private encrypted S3 + ClamAV quarantine + post-AuthZ signed URLs, Break-Glass FR-055 for internal Ops/QA (no blanket clinical access), redacted Pino logs separate from append-only `audit_events`, zero PHI/tokens/results in URLs, logs, or SMS/email alerts.
 - Finance: Integer BIGINT kobo (`NGN`, zero floats), balanced immutable double-entry ledger (DEBIT == CREDIT deferred trigger; reversals only), configurable fee schedules (10,000 bps; ZERO hardcoded AE-FUNAI NGN 30,000 or 30/70 defaults), hosted PSP checkout behind vendor-neutral adapters (Paystack/Monnify/Flutterwave/Remita; zero PAN/CVV), HMAC webhook verify + S2S verify + idempotency (browser redirect NEVER proves payment), dual-control Maker/Checker refunds.
 - API: /api/v1 OpenAPI 3.1 contract-first, 5 workspace bootstrap endpoints, opaque cursor pagination (max 100), RFC 9457-style error envelope (ERR_*), 404 anti-enumeration for cross-tenant/peer lookups vs 403 for role-restricted routes, Idempotency-Key & expectedVersion concurrency.
-- Brand & WCAG 2.2 AA: Untouched SRC-002 palette (#3B3E95, #54C1C9, #7A6FB8, #272968, #333333, #F4F7FB). Never place raw #54C1C9 text/links/badges on light backgrounds (#FFFFFF/#F4F7FB). Use approved #1D6F77/#5E5399 tokens. Calm Lavender/Plum styling for presumptive positives (never alarm red). Mobile-first 360px/3G. Persistent `SYNTHETIC DEMO DATA` banner on non-prod shells. No superseded initial_concepts/ assets, no fake NDLEA/Ministry/MLSCN seals, no NDLEA/FME integration claims.
+- Brand & WCAG 2.2 AA: Untouched SRC-002 palette (#3B3E95, #54C1C9, #7A6FB8, #272968, #333333, #F4F7FB). Never place raw #54C1C9 text/links/badges on light backgrounds (#FFFFFF/#F4F7FB). Use approved #1D6F77/#5E5399 tokens. Always render product name as `AP Care` (never standalone `APC`). Calm Lavender/Plum styling for presumptive positives (never alarm red). Mobile-first 360px/3G. Persistent `SYNTHETIC DEMO DATA` banner on non-prod shells. No superseded initial_concepts/ assets, no fake NDLEA/Ministry/MLSCN seals, no NDLEA/FME integration claims.
 - Synthetic data ONLY in dev, staging, tests, demos, screenshots, and AI prompts. Zero secrets committed to git.
 
 PHASED EXECUTION WITH MANDATORY STOP-AND-CONFIRM CHECKPOINTS:

@@ -1,13 +1,13 @@
 ---
 name: ally-healthcare-domain
-description: "Applies Ally Care's clinical governance boundaries, two-step screening workflow (presumptive vs confirmatory GC-MS/LC-MS/MS), chain of custody, MRO review concept, stigma-free wording, and MLSCN lab verification rules."
+description: "Applies AP Care's clinical governance boundaries, two-step screening workflow (presumptive vs confirmatory GC-MS/LC-MS/MS), chain of custody, MRO review concept, stigma-free wording, and MLSCN lab verification rules."
 ---
 
-# Ally Care — Healthcare Domain & Clinical Governance Skill
+# AP Care — Healthcare Domain & Clinical Governance Skill
 
 ## Purpose
 
-Safeguard clinical integrity, student dignity, laboratory accountability, and medico-legal defensibility across all Ally Care specifications, workflows, APIs, copy, and audits.
+Safeguard clinical integrity, student dignity, laboratory accountability, and medico-legal defensibility across all AP Care specifications, workflows, APIs, copy, and audits.
 
 > **CRITICAL AI SAFETY BOUNDARY:** **NEVER substitute AI-generated clinical judgement, toxicology interpretation, medical diagnosis, cutoff recommendations, or legal/regulatory conclusions for qualified professional decisions.** All clinical SOPs, analytical cutoffs, specimen-collection protocols, MRO procedures, consent wording, and appeals timelines **must** be authored and signed off by a qualified Nigerian medical practitioner, clinical toxicologist, and MLSCN-licensed laboratory governance adviser before live student processing (Gate B).
 
@@ -30,7 +30,7 @@ Safeguard clinical integrity, student dignity, laboratory accountability, and me
 
 ## Step-by-Step Procedure
 
-1. **Enforce accountability separation:** Verify Ally Care acts **strictly as coordinator** (workflow, eligibility, booking, routing, audit), partner MLSCN-verified labs retain **100%** of specimen collection, testing, cutoffs, QC, validation, correction, and release authority, and institutions retain student-welfare/counselling duties.
+1. **Enforce accountability separation:** Verify AP Care acts **strictly as coordinator** (workflow, eligibility, booking, routing, audit), partner MLSCN-verified labs retain **100%** of specimen collection, testing, cutoffs, QC, validation, correction, and release authority, and institutions retain student-welfare/counselling duties.
 2. **Enforce two-step screening integrity (`FR-012`, `FR-033`, `FR-035`):**
    - Confirm no drug-screening programme can publish without an attached verified confirmatory pathway (**GC-MS** or **LC-MS/MS**).
    - Restrict preliminary outcome taxonomy strictly to: `negative`, `presumptive_positive`, `invalid`, `inconclusive`. Reject `positive`, `confirmed_positive`, `failed_test`, `drug_user`, or `addicted` on preliminary entries.

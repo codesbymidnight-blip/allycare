@@ -1,9 +1,9 @@
 ---
 name: ally-market-research
-description: "Conducts verifiable Nigerian healthcare, tertiary-education, competitor, regulatory-context, payment-rail, and trademark/naming research for Ally Care with strict source hygiene and zero fabricated metrics."
+description: "Conducts verifiable Nigerian healthcare, tertiary-education, competitor, regulatory-context, payment-rail, and trademark/naming research for AP Care with strict source hygiene and zero fabricated metrics."
 ---
 
-# Ally Care — Market Research Skill
+# AP Care — Market Research Skill
 
 ## Purpose
 
@@ -32,14 +32,14 @@ Maintain accurate, auditable, decision-grade market intelligence covering Nigeri
 4. **Mark unknowns explicitly:** Where competitor pricing, revenue, active campus count, lab count, or SLA is unavailable, write **`"Not publicly disclosed"`** — never estimate or invent proxy numbers silently.
 5. **Cross-check policy volatility:** For NDLEA / Ministry statements, always record stakeholder reactions (e.g., CVC, ASUU, NANS, civil society) and distinguish **policy announcement / circular** from **enacted enforceable law**.
 6. **Check naming & trademark exposure (`DEC-001`):** For any proposed alternative name, screen web presence, Google Play/App Store, `.ng`/`.com` patterns, and Nigerian healthcare entities — **flag clearly as preliminary desk research, NOT CAC/Trademarks Registry legal clearance**.
-7. **Synthesise implications:** Translate findings into concrete Ally Care impacts (pricing flexibility, adapter integrations, differentiation, risk severity `RSK-xxx`).
+7. **Synthesise implications:** Translate findings into concrete AP Care impacts (pricing flexibility, adapter integrations, differentiation, risk severity `RSK-xxx`).
 
 ## Hard Guardrails / Prohibitions
 
 - **Never** fabricate URLs, citations, statistics, market-size TAM/SAM/SOM figures, competitor reviews, pricing, or government endorsements.
 - **Never** present vendor marketing claims as independently verified facts without qualification.
 - **Never** claim NDLEA, Federal Ministry of Education, NUC, or MLSCN endorsement, partnership, accreditation, or portal integration.
-- **Never** declare `Ally Care` (or any candidate name) legally cleared without formal CAC + Nigerian Trademarks Registry search by qualified Nigerian IP counsel (`DEC-001`).
+- **Never** declare `AP Care` (or any candidate name) legally cleared without formal CAC + Nigerian Trademarks Registry search by qualified Nigerian IP counsel (`DEC-001`).
 - **Never** present regulatory research as legal advice.
 
 ## Expected Outputs

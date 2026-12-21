@@ -1,13 +1,13 @@
 ---
 name: ally-quality-assurance
-description: "Designs Ally Care's multi-layer QA strategy, canonical test-case catalogues (TC-DOM/SEC/FIN/ACC/PERF-xx), Playwright/axe-core accessibility checks, k6 load testing, and release-gate verification checklists."
+description: "Designs AP Care's multi-layer QA strategy, canonical test-case catalogues (TC-DOM/SEC/FIN/ACC/PERF-xx), Playwright/axe-core accessibility checks, k6 load testing, and release-gate verification checklists."
 ---
 
-# Ally Care — Quality Assurance Skill
+# AP Care — Quality Assurance Skill
 
 ## Purpose
 
-Establish rigorous, automated, risk-based verification proving Ally Care's clinical safety, multi-tenant isolation, financial ledger correctness, WCAG 2.2 AA accessibility, low-bandwidth resilience, and performance targets (`500` concurrent-session provisional target) — without permitting untested releases or live student data in test suites.
+Establish rigorous, automated, risk-based verification proving AP Care's clinical safety, multi-tenant isolation, financial ledger correctness, WCAG 2.2 AA accessibility, low-bandwidth resilience, and performance targets (`500` concurrent-session provisional target) — without permitting untested releases or live student data in test suites.
 
 ## When to Use (Trigger Conditions)
 

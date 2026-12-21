@@ -1,4 +1,4 @@
-# Ally Care — Three-Way Financial Reconciliation Specification
+# AP Care — Three-Way Financial Reconciliation Specification
 
 | Field | Value |
 |---|---|
@@ -14,13 +14,13 @@
 
 ## 1. Purpose & Three-Way Reconciliation Model
 
-Ally Care executes **automated daily + formal monthly (`BD+5`) three-way reconciliation** confirming that **zero kobo** goes missing, double-counted, or mis-allocated across:
+AP Care executes **automated daily + formal monthly (`BD+5`) three-way reconciliation** confirming that **zero kobo** goes missing, double-counted, or mis-allocated across:
 
 1. **Leg A — Internal Double-Entry Ledger:** `payment_transactions`, `ledger_journals`, and `ledger_entries` (PostgreSQL source of truth).
 2. **Leg B — Gateway Statement & Webhook Log:** `webhook_events` + downloaded/API-fetched official PSP transaction/settlement reports (Paystack / Monnify / Flutterwave / Remita).
 3. **Leg C — Bank Settlement Statement:** Actual bank credit/debit statement for the **Ring-Fenced Settlement Account (`1010`)**.
 
-> **Hard Release Gate:** A `settlement_batches` payout batch (to a partner laboratory, institution, or Ally Care operating sweep) **cannot** move to `approved_payout` while **`variance_kobo != 0`** or any `critical`/`high` `reconciliation_exceptions` item linked to that batch remains open (`ERR_RECON_VARIANCE_UNRESOLVED`).
+> **Hard Release Gate:** A `settlement_batches` payout batch (to a partner laboratory, institution, or AP Care operating sweep) **cannot** move to `approved_payout` while **`variance_kobo != 0`** or any `critical`/`high` `reconciliation_exceptions` item linked to that batch remains open (`ERR_RECON_VARIANCE_UNRESOLVED`).
 
 ---
 

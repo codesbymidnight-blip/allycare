@@ -1,4 +1,4 @@
-# Ally Care — Observability Architecture & Audit Separation
+# AP Care — Observability Architecture & Audit Separation
 
 | Field | Value |
 |---|---|

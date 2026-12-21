@@ -1,4 +1,4 @@
-# Ally Care — Mobile Application Strategy & Platform Delivery Decision
+# AP Care — Mobile Application Strategy & Platform Delivery Decision
 
 | Field | Value |
 |---|---|
@@ -16,15 +16,15 @@
 
 ## 1. Executive Decision Summary (`DEC-012`)
 
-**Recommended Path (`PROPOSED`):** Build **Ally Care** as a **Mobile-First Responsive Web Platform with Selective Progressive Web App (PWA) Enhancements** (Option 2), sharing one versioned REST API (`/api/v1`) and one TypeScript codebase across all **5 workspaces**:
+**Recommended Path (`PROPOSED`):** Build **AP Care** as a **Mobile-First Responsive Web Platform with Selective Progressive Web App (PWA) Enhancements** (Option 2), sharing one versioned REST API (`/api/v1`) and one TypeScript codebase across all **5 workspaces**:
 
 1. **Student Portal** — Mobile-first (`360px` baseline), fast low-bandwidth web UI with optional *"Add to Home Screen"* shortcut and offline-resilient read caching of **non-sensitive** static assets and appointment pass metadata only.
 2. **Laboratory Portal** — Desktop/tablet-first responsive web workbench with optional camera-API barcode/QR lookup on tablets where supported.
 3. **University Dashboard** — Desktop/tablet responsive web executive reporting suite (aggregate + `k`-suppressed).
-4. **Ally Care Operations Console** — Desktop-first responsive control tower.
+4. **AP Care Operations Console** — Desktop-first responsive control tower.
 5. **Quality & Audit Workspace** — Desktop-first read/oversight evidence ledger with printable views.
 
-**Why NOT Native or Cross-Platform Apps at Launch:** Students interact with Ally Care *episodically* (typically 1–4 screening coordination sessions per academic year), operate predominantly on mid-range/entry-level Android phones with limited storage and metered data, and face strong friction against downloading a single-purpose app store binary. Building, signing, reviewing, and maintaining Android + iOS apps triples release overhead for a bootstrapped team while adding zero clinical safety or operational advantage over a hardened responsive web platform.
+**Why NOT Native or Cross-Platform Apps at Launch:** Students interact with AP Care *episodically* (typically 1–4 screening coordination sessions per academic year), operate predominantly on mid-range/entry-level Android phones with limited storage and metered data, and face strong friction against downloading a single-purpose app store binary. Building, signing, reviewing, and maintaining Android + iOS apps triples release overhead for a bootstrapped team while adding zero clinical safety or operational advantage over a hardened responsive web platform.
 
 ---
 
@@ -56,7 +56,7 @@
 - **Implication:** Exclusively desktop/laptop and occasional tablet use. Zero appetite for installing third-party mobile apps on university IT hardware.
 
 ### 3.4 Provider Field Operations
-- **Reality:** Independent partner labs operate at fixed accredited collection sites or approved campus pop-up desks. Ally Care itself **does not** run mobile phlebotomy fleets or specimen collection crews (`SRC-001` §3).
+- **Reality:** Independent partner labs operate at fixed accredited collection sites or approved campus pop-up desks. AP Care itself **does not** run mobile phlebotomy fleets or specimen collection crews (`SRC-001` §3).
 - **Implication:** Check-in staff at a pop-up campus desk can operate smoothly on a standard Android tablet or phone browser with HTTPS, MFA, and camera/manual code entry.
 
 ### 3.5 Offline Access & Unstable Connectivity (`NFR-015`)
@@ -65,7 +65,7 @@
 - **How Option 2 Handles It:** Service worker caches *only* static app shell assets (JS/CSS/icons/fonts/prep guide) and renders crisp offline/reconnecting banners + safe retry cues. Idempotency keys (`FR-041`, `FR-025`) prevent duplicate charges or bookings when connectivity flaps.
 
 ### 3.6 Push Notifications (`FR-045`, `NFR-004`)
-- **Reality:** Privacy-safe alerts (*"An update is available in your Ally Care portal"*) must reach students reliably across budget Android devices and iPhones.
+- **Reality:** Privacy-safe alerts (*"An update is available in your AP Care portal"*) must reach students reliably across budget Android devices and iPhones.
 - **Evaluation:** Native APNs/FCM push is slightly more reliable on iOS than Web Push, **but** Web Push requires zero app download and works on modern Android Chrome and iOS 16.4+ when installed to Home Screen. Regardless, **SMS + email** remain mandatory primary channels in Nigeria for critical appointment/payment/result-available notices because students frequently restrict data or silence app notifications.
 
 ### 3.7 Device Capabilities
@@ -77,7 +77,7 @@
 - **Implication:** Zero client-side background execution is needed or safe for clinical/financial workflows.
 
 ### 3.9 GPS / Geolocation Requirements
-- **Reality:** Students select a **partner lab location from a server-supplied institutional directory** with static addresses, directions, and operating hours. Ally Care performs **zero continuous location tracking** (tracking students to clinics would violate data-minimisation principles under NDPA 2023 / `NFR-004`).
+- **Reality:** Students select a **partner lab location from a server-supplied institutional directory** with static addresses, directions, and operating hours. AP Care performs **zero continuous location tracking** (tracking students to clinics would violate data-minimisation principles under NDPA 2023 / `NFR-004`).
 - **Implication:** Simple optional deep links to standard map coordinates (`geo:` / Maps URL) cover student wayfinding without runtime GPS permissions.
 
 ### 3.10 Installation Barriers (Nigerian Tertiary Context)
@@ -119,7 +119,7 @@ Scale: **1** (Poor fit) to **5** (Excellent fit). Weights sum strictly to **100%
 
 ## 5. Strict PWA Caching & Privacy Rules (`NFR-004`, `NFR-015`)
 
-Because Ally Care processes sensitive health-screening data and students may use **shared phones or campus cybercafé computers**, the service worker MUST enforce a strict **deny-by-default caching policy**:
+Because AP Care processes sensitive health-screening data and students may use **shared phones or campus cybercafé computers**, the service worker MUST enforce a strict **deny-by-default caching policy**:
 
 | Asset / Endpoint Class | Service Worker Policy | Rationale |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Ally Care — Accessibility Guidelines (WCAG 2.2 AA)
+# AP Care — Accessibility Guidelines (WCAG 2.2 AA)
 
 | Field | Value |
 |---|---|
@@ -89,7 +89,7 @@ Never rely on colour alone to differentiate status, required fields, chart serie
 ## 5. Screen Reader & Semantic HTML Standards
 
 - **Landmarks:** Every page uses `<header>`, `<nav aria-label="...">`, `<main id="main">`, `<aside>` (where applicable), and `<footer>`.
-- **Heading Hierarchy:** Exactly one `<h1>` per screen matching document `<title>` (e.g., `"My Screening Results — Ally Care"` — **never** include clinical result text inside `<title>` to protect privacy in browser history/tabs!). Strict sequential order (`h1 → h2 → h3`).
+- **Heading Hierarchy:** Exactly one `<h1>` per screen matching document `<title>` (e.g., `"My Screening Results — AP Care"` — **never** include clinical result text inside `<title>` to protect privacy in browser history/tabs!). Strict sequential order (`h1 → h2 → h3`).
 - **Tables:** Use native `<table>`, `<caption>` (sr-only acceptable), `<thead>`, `<th scope="col|row">`, and `aria-sort` on sortable headers.
 - **Live Regions:**
   - Queue updates / filter counts / save confirmations → `aria-live="polite"`.
@@ -102,7 +102,7 @@ Never rely on colour alone to differentiate status, required fields, chart serie
 
 ## 6. Target Size, Dragging, Auth & Reflow (WCAG 2.2 Additions)
 
-| Criterion | Requirement | Ally Care Standard |
+| Criterion | Requirement | AP Care Standard |
 |---|---|---|
 | **SC 2.5.8 Target Size** | Minimum `24×24px` (with spacing exceptions) | **Minimum `44×44px`** mobile / **`36×36px`** compact desktop (`48px` Student primary CTAs) |
 | **SC 2.5.7 Dragging Movements** | Provide single-pointer alternative to drag | No drag-only interactions (e.g., slot calendars, table columns, file uploads use click/keyboard controls) |

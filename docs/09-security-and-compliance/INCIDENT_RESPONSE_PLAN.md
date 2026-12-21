@@ -1,4 +1,4 @@
-# Ally Care — Security, Privacy & Clinical-Confidentiality Incident Response Plan
+# AP Care — Security, Privacy & Clinical-Confidentiality Incident Response Plan
 
 | Field | Value |
 |---|---|
@@ -16,7 +16,7 @@
 
 ## 1. Incident Response Team (IRT) Roles
 
-*Note: In Ally Care's bootstrapped launch phase, one qualified individual may hold multiple roles temporarily — except **Legal/DPCO** independence and mandatory **Maker/Checker** escalation rules.*
+*Note: In AP Care's bootstrapped launch phase, one qualified individual may hold multiple roles temporarily — except **Legal/DPCO** independence and mandatory **Maker/Checker** escalation rules.*
 
 | Role | Primary Responsibility | Backup / Escalation |
 |---|---|---|
@@ -87,7 +87,7 @@ flowchart LR
 | Hour Window (From Awareness — `PROPOSED` Target) | Required Action | Owner |
 |---|---|---|
 | **`T + 0–4 h`** | Confirm whether **personal/sensitive health data** was accessed, exfiltrated, altered, or lost (distinguish *actual exposure* vs. *blocked probe*). Start internal Breach Log. | IC + Security Lead + DPO |
-| **`T + 4–12 h`** | Quantify affected tenants, approximate record count, categories (metadata vs. result/ID), and whether encrypted/pseudonymised. If Ally Care acts as **Processor**, send initial holding notice to affected **Controller** (University / Partner Lab) without undue delay! | DPO + Founder + Legal |
+| **`T + 4–12 h`** | Quantify affected tenants, approximate record count, categories (metadata vs. result/ID), and whether encrypted/pseudonymised. If AP Care acts as **Processor**, send initial holding notice to affected **Controller** (University / Partner Lab) without undue delay! | DPO + Founder + Legal |
 | **`T + 12–48 h`** | Legal + DPCO formal risk determination: *(a) Notify NDPC? (b) Notify affected students directly? (c) Phased notification needed while forensics continue?* Draft plain-English notices. | Legal + DPCO + Founder |
 | **`T + 48–72 h`** | Submit initial/phased **NDPC Breach Notification** (where threshold met — noting exact known facts, root cause, DPO contact, likely consequences, containment & remediation steps taken). Update Controllers. | Founder + DPO/Legal |
 | **Post-72 h (Ongoing)** | Dispatch approved **student notification** (if high-risk threshold met), submit follow-up NDPC forensic update, close actions only with DPO sign-off. | Founder + DPO |
@@ -111,7 +111,7 @@ flowchart LR
 > `[SEV-1] INC-YYYY-NNN | Suspected <category: e.g., auth anomaly / export misconfig> | Scope: <tenant code or count ONLY — NO names/results> | Containment: <action taken> | IC: <name> | Next update: <HH:MM WAT> | War-room: <private channel>`
 
 ### 5.2 Affected Student Notice (*Requires Founder + DPO/Legal + Clinical Approval Before Sending!*)
-> **Subject:** Important security and privacy notice regarding your Ally Care account  
+> **Subject:** Important security and privacy notice regarding your AP Care account  
 > We are writing to inform you of an issue identified on `<date>` involving `<plain-English summary — e.g., unauthorised viewing of scheduling/account records>`. **We take full responsibility for investigating and fixing this.**  
 > **What was / was not affected:** `<clear factual bullets — never speculate or disclose other students' info>`.  
 > **What we have done:** `<containment steps, e.g., secured the issue, reset affected sessions>`.  

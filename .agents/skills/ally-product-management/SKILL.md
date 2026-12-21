@@ -1,13 +1,13 @@
 ---
 name: ally-product-management
-description: "Defines and maintains Ally Care PRDs, MVP scope boundaries, feature catalogues, user stories, functional requirements (FR-xxx), success metrics, and prioritisation across all 5 workspaces and 12 domain modules."
+description: "Defines and maintains AP Care PRDs, MVP scope boundaries, feature catalogues, user stories, functional requirements (FR-xxx), success metrics, and prioritisation across all 5 workspaces and 12 domain modules."
 ---
 
-# Ally Care — Product Management Skill
+# AP Care — Product Management Skill
 
 ## Purpose
 
-Maintain crisp, traceable, scope-disciplined product specifications connecting Ally Care's mission (`FND-002`) to testable requirements (`FR-xxx`, `NFR-xxx`), user stories (`US-STU/LAB/UNI/OPS/QA-xx`), acceptance criteria, and measurable outcomes across the **5 exact workspaces** and **12 exact domain modules**.
+Maintain crisp, traceable, scope-disciplined product specifications connecting AP Care's mission (`FND-002`) to testable requirements (`FR-xxx`, `NFR-xxx`), user stories (`US-STU/LAB/UNI/OPS/QA-xx`), acceptance criteria, and measurable outcomes across the **5 exact workspaces** and **12 exact domain modules**.
 
 ## When to Use (Trigger Conditions)
 

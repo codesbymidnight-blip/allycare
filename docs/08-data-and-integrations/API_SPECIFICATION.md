@@ -1,4 +1,4 @@
-# Ally Care — REST API Specification (`/api/v1`)
+# AP Care — REST API Specification (`/api/v1`)
 
 | Field | Value |
 |---|---|
@@ -80,7 +80,7 @@ Each of the **5 workspaces** loads its initial view in **one typed bootstrap req
 
 ## 4. Complete `/api/v1` Endpoint Catalogue (All 12 Domain Modules)
 
-*Role shorthand: `PUB` Public · `STU` Student · `LAB_*` Partner Lab roles (`CHK` Check-in, `TECH` Technician, `MLS` Authorised MLS, `ADM` Lab Admin) · `UNI_*` Institution roles (`ADM` Admin, `APP` Programme Approver, `BUR` Bursary, `CLN` Authorised Clinical/Counselling) · `OPS_*` Ally Care Internal (`ADM`, `SUP`, `FIN`) · `QA` Quality & Audit / Security Lead.*
+*Role shorthand: `PUB` Public · `STU` Student · `LAB_*` Partner Lab roles (`CHK` Check-in, `TECH` Technician, `MLS` Authorised MLS, `ADM` Lab Admin) · `UNI_*` Institution roles (`ADM` Admin, `APP` Programme Approver, `BUR` Bursary, `CLN` Authorised Clinical/Counselling) · `OPS_*` AP Care Internal (`ADM`, `SUP`, `FIN`) · `QA` Quality & Audit / Security Lead.*
 
 ### 4.1 M01 — Identity & Membership
 | Method | Path | Auth / Role | Tenant Scope | Idemp? | DTO Summary | `FR` |

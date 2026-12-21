@@ -1,4 +1,4 @@
-# Ally Care — Unit Economics and Cost Assumptions (`FIN-002`)
+# AP Care — Unit Economics and Cost Assumptions (`FIN-002`)
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Purpose & Anti-Fabrication Rule
 
-This document is a **decision-ready unit-economics framework and cost-driver worksheet** for Ally Care's bootstrapped launch.
+This document is a **decision-ready unit-economics framework and cost-driver worksheet** for AP Care's bootstrapped launch.
 
 > [!IMPORTANT]
 > **No Fabricated Forecasts:** Rather than inventing speculative 3-year revenue projections, assumed market-capture percentages, or historic AE-FUNAI prices (`DEC-004`), unknown inputs are explicitly marked **`[TO BE POPULATED]`**. Populate them only with **signed vendor quotes, actual pilot lab pricing, and verified operating invoices**.
@@ -32,7 +32,7 @@ This document is a **decision-ready unit-economics framework and cost-driver wor
 | **Flutterwave** | `2.0%` *(verify current Nigerian local card/transfer tier)* | Verify contractual cap with provider | `+ 7.5% VAT` on fee | Confirm payout/split fee schedule | Useful secondary adapter option; check updated local fee schedule before launch |
 | **Remita** | **Custom quote** (negotiated institutional/collection pricing) | Custom / per agreement | `+ 7.5% VAT` on fee (confirm exemption/rules) | Confirm TSA/public-sector settlement mechanics | Strongly consider where **federal/public tertiary institutions** require TSA / Remita RRR collection |
 
-*Note: Exact fee borne by student vs. Ally Care vs. institution is configured per contract — never hidden ([`PRICING_FRAMEWORK.md`](../02-business-strategy/PRICING_FRAMEWORK.md)).*
+*Note: Exact fee borne by student vs. AP Care vs. institution is configured per contract — never hidden ([`PRICING_FRAMEWORK.md`](../02-business-strategy/PRICING_FRAMEWORK.md)).*
 
 ### 2.1 Gateway Fee Formula Check (Example Math Helper — Algebraic Only)
 
@@ -53,7 +53,7 @@ Complete one copy per institution/programme contract before approving a Fee Sche
 | Line Item | Variable Symbol | Unit Basis | Value (NGN) | Source / Evidence Required |
 |---|---|---|---:|---|
 | **Partner Lab Screening Cost** | `C_LAB_SCR` | Per completed screen | `[TO BE POPULATED]` | Signed screening-lab quote (outcome-independent) |
-| **Confirmatory Pool Allocation** *(if Option A)* | `C_CONF_POOL` | Per participant (ring-fenced neutral reserve) | `[TO BE POPULATED]` | Reference-lab quote × clinically advised reserve factor (`₦0` Ally Care profit!) |
+| **Confirmatory Pool Allocation** *(if Option A)* | `C_CONF_POOL` | Per participant (ring-fenced neutral reserve) | `[TO BE POPULATED]` | Reference-lab quote × clinically advised reserve factor (`₦0` AP Care profit!) |
 | **Payment Gateway Fee (incl. 7.5% VAT)** | `C_GW` | Per paid transaction (`₦0` if bulk Bursary invoice) | `[TO BE POPULATED]` | Selected gateway contract formula (check payer-borne vs. absorbed) |
 | **SMS Transactional Notifications** | `C_SMS` | Per participant (OTP + booking + reminders + alert — estimate N msgs × unit rate) | `[TO BE POPULATED]` | Signed Nigerian SMS aggregator tariff (DND transactional route) |
 | **Email Notifications** | `C_EMAIL` | Per participant | `[TO BE POPULATED]` | Email provider plan (typically negligible at pilot volume) |
@@ -61,7 +61,7 @@ Complete one copy per institution/programme contract before approving a Fee Sche
 | **Variable Support & Campus Launch Ops** | `C_OPS_VAR` | Per participant (part-time support / launch day logistics) | `[TO BE POPULATED]` | Pilot staffing & transport estimate |
 | **Recollection / Exception Contingency** | `C_EXC` | Per participant (non-lab-fault buffer if platform-funded) | `[TO BE POPULATED]` | Contract exception policy |
 | **Total Variable Direct Cost** | `C_VAR_TOTAL` | Sum of applicable items above | **`[CALCULATED]`** | — |
-| **Ally Care Coordination Fee (Net of Taxes)** | `R_ALLY` | Per participant (outcome-independent) | `[TO BE POPULATED]` | Approved Fee Schedule Exhibit (`DEC-004`) |
+| **AP Care Coordination Fee (Net of Taxes)** | `R_ALLY` | Per participant (outcome-independent) | `[TO BE POPULATED]` | Approved Fee Schedule Exhibit (`DEC-004`) |
 | **Applicable Output Tax on `R_ALLY`** | `T_OUT` | Per participant (if VATable — confirm!) | `[TO BE POPULATED]` | Written Nigerian tax counsel opinion |
 | **Contribution Margin per Participant** | **`CM_UNIT`** | **`R_ALLY − Platform-Borne Variable Costs`** | **`[CALCULATED]`** | Must be `> 0` outside approved Pilot #1 concession |
 

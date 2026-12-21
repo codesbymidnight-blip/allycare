@@ -1,4 +1,4 @@
-# Ally Care — Release Readiness & Go/No-Go Checklist
+# AP Care — Release Readiness & Go/No-Go Checklist
 
 | Field | Value |
 |---|---|
@@ -10,7 +10,7 @@
 | **Source References** | `SRC-001` (Sections 1–3, 12, 14, 16–18), `SRC-002` |
 | **Dependencies** | [`../00-foundation/PROJECT_CHARTER.md`](../00-foundation/PROJECT_CHARTER.md), [`../01-market-research/NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md), [`QA_STRATEGY.md`](QA_STRATEGY.md), [`SECURITY_TEST_CASES.md`](SECURITY_TEST_CASES.md), [`ACCESSIBILITY_TESTING.md`](ACCESSIBILITY_TESTING.md), [`PERFORMANCE_AND_LOAD_TEST_STRATEGY.md`](PERFORMANCE_AND_LOAD_TEST_STRATEGY.md) |
 
-> **Two-Gate Rule:** Ally Care separates **(A) Staging / Synthetic Release** (no live student data allowed!) from **(B) Production Pilot Readiness Gate** (strict prerequisite before processing **a single real student's** health or screening record). **NO checkbox may be bypassed silently.** If any Gate B item is unchecked, status is **`NO-GO`** for live processing.
+> **Two-Gate Rule:** AP Care separates **(A) Staging / Synthetic Release** (no live student data allowed!) from **(B) Production Pilot Readiness Gate** (strict prerequisite before processing **a single real student's** health or screening record). **NO checkbox may be bypassed silently.** If any Gate B item is unchecked, status is **`NO-GO`** for live processing.
 
 ---
 
@@ -24,7 +24,7 @@
 - [ ] Exported CSV/PDF files embed `SYNTHETIC` watermark & UTC timestamp.
 - [ ] All external provider keys point strictly to **sandbox/mock** accounts (PSP test keys, mock SMS sink; zero real emails/SMS sent to real phone numbers).
 - [ ] Feature flags for unapproved external/government/NDLEA/SIS integrations default strictly to **`false`** (`NFR-019`, `WNT-004`).
-- [ ] Zero UI copy claims government endorsement, laboratory ownership, specimen collection by Ally Care, or diagnostic authority.
+- [ ] Zero UI copy claims government endorsement, laboratory ownership, specimen collection by AP Care, or diagnostic authority.
 
 ### A.2 Automated CI, Functional & Invariant Verification
 - [ ] CI pipeline green on release Git SHA (`lint`, `typecheck`, architecture module-boundary check, secrets scan `gitleaks`, SAST `Semgrep`, container/dep scan).

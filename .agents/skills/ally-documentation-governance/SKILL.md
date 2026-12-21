@@ -1,13 +1,13 @@
 ---
 name: ally-documentation-governance
-description: "Maintains Ally Care's source-of-truth hierarchy, metadata headers, canonical ID namespaces, relative Markdown links, Mermaid syntax hygiene, discrepancy tracking, and DEC/ADR lifecycle integrity."
+description: "Maintains AP Care's source-of-truth hierarchy, metadata headers, canonical ID namespaces, relative Markdown links, Mermaid syntax hygiene, discrepancy tracking, and DEC/ADR lifecycle integrity."
 ---
 
-# Ally Care — Documentation Governance Skill
+# AP Care — Documentation Governance Skill
 
 ## Purpose
 
-Keep the entire Ally Care pre-development documentation suite **internally consistent, fully traceable, honestly labelled, properly linked, and ready for founder, legal, clinical, design, and engineering handoff** — with zero silent contradictions, orphan IDs, broken links, or fabricated authority.
+Keep the entire AP Care pre-development documentation suite **internally consistent, fully traceable, honestly labelled, properly linked, and ready for founder, legal, clinical, design, and engineering handoff** — with zero silent contradictions, orphan IDs, broken links, or fabricated authority.
 
 ## When to Use (Trigger Conditions)
 
@@ -39,7 +39,7 @@ Keep the entire Ally Care pre-development documentation suite **internally consi
 3. **Preserve exact naming:** Always use the **5 exact workspaces** and **12 exact domain modules** verbatim; never invent aliases that confuse downstream engineers.
 4. **Apply epistemic & status labels consistently:**
    - Distinguish **`VERIFIED FACT`**, **`PROPOSED`**, and **`OPEN DECISION`** explicitly.
-   - Keep `DEC-001` (`Ally Care` name/CAC/trademark) visibly **`BLOCKED`** until cleared by Nigerian IP counsel.
+   - Keep `DEC-001` (`AP Care` name/CAC/trademark) visibly **`PROPOSED`** until cleared by Nigerian IP counsel (never abbreviate to standalone `APC`).
    - Update downstream docs when a `DEC-xxx` or `ADR-xxx` changes state — log superseded ADRs with a new numbered entry rather than rewriting history.
 5. **Verify relative Markdown links & Mermaid hygiene:**
    - Use relative links only — double-check directory depth (from `.agents/skills/<name>/` to `docs/` is `../../../docs/`; from root is `docs/`).

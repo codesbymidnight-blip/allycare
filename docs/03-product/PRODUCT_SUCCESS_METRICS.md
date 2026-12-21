@@ -1,4 +1,4 @@
-# Ally Care — Product Success Metrics & Anti-Metrics
+# AP Care — Product Success Metrics & Anti-Metrics
 
 | Field | Value |
 |---|---|
@@ -23,7 +23,7 @@ Per `SRC-001` §3 (Rule 11 & Rule 8), the following metrics must **never** be us
 | **Positive Test Rate / Detection Rate** | Creates a perverse incentive to over-flag students, skew cutoffs, or celebrate adverse personal outcomes. | Conflict of interest, clinical distortion, stigma. |
 | **Number of Presumptive Positives or Confirmed Positives** | Screening outcome volume is a neutral clinical fact, never a platform performance target. | Outcome-linked revenue/incentive bias (`SRC-001` §3). |
 | **Revenue Per Positive Case / Confirmatory Upsell Conversion** | Financially rewarding positive screens violates ethical healthcare coordination principles. | Predatory referral pressure and loss of institutional trust. |
-| **Number of Expulsions, Suspensions, or Admission Denials** | Ally Care explicitly forbids automated or incentivised adverse disciplinary decisions. | Harm to student welfare, unfair due process, legal liability. |
+| **Number of Expulsions, Suspensions, or Admission Denials** | AP Care explicitly forbids automated or incentivised adverse disciplinary decisions. | Harm to student welfare, unfair due process, legal liability. |
 | **Fastest Time-to-Negative-Release Ignoring Dual Control** | Optimising raw speed at the expense of credentialed verification compromises clinical safety. | Misattributed or erroneous results. |
 | **Student-Level Dashboard Drill-Down Frequency as "Engagement"** | High individual record browsing inside a University Dashboard signals privacy creep, not healthy adoption. | Unnecessary disclosure of sensitive personal data. |
 
@@ -66,7 +66,7 @@ Per `SRC-001` §3 (Rule 11 & Rule 8), the following metrics must **never** be us
 | Small-Group Suppression Enforcement | % of aggregate queries/exports correctly suppressing buckets below privacy floor `k`. | `100%` (hard gate) | Automated security test + runtime audit |
 | Unauthorised Student-Level Attempt Rate | Count of denied attempts to open `SCR-UNI-06` without role/purpose (used to refine training & RBAC). | Tracked; `0` unauthorised successes | Security audit log |
 
-### 3.4 Ally Care Operations Console (`OPS`)
+### 3.4 AP Care Operations Console (`OPS`)
 | KPI | Definition | Initial Pilot Target (`PROPOSED`) | Data Source |
 |---|---|---|---|
 | Booking Fill Rate | % of published lab appointment slots booked during peak campus weeks (capacity efficiency). | `75% – 90%` (avoid >95% crunch) | Scheduling read model |
@@ -103,5 +103,5 @@ Per `SRC-001` §3 (Rule 11 & Rule 8), the following metrics must **never** be us
 ## 5. Measurement Guardrails
 
 1. **Zero Sensitive Data in Product Analytics:** Browser analytics/telemetry (if enabled) must never capture student names, matric numbers, emails, phone numbers, URL tokens, or screening outcomes (`SRC-001` §14).
-2. **Denominators & Time Windows Displayed:** Every KPI chart/card rendered inside Ally Care must expose its definition, denominator, time window, and `last_updated_at` timestamp (`SRC-001` §15).
+2. **Denominators & Time Windows Displayed:** Every KPI chart/card rendered inside AP Care must expose its definition, denominator, time window, and `last_updated_at` timestamp (`SRC-001` §15).
 3. **Synthetic Banner Separation:** Pilot readiness demos run on synthetic data visibly tagged `SYNTHETIC`; test metrics never mix into live operational reporting.

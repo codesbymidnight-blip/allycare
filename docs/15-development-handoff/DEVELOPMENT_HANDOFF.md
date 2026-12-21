@@ -1,4 +1,4 @@
-# Ally Care — Master Development Handoff Specification
+# AP Care — Master Development Handoff Specification
 
 | Field | Value |
 |---|---|
@@ -19,13 +19,13 @@
 
 ## 1. Product Summary
 
-**Ally Care** *(working name — see `DEC-001` blocker in Section 5)* is a secure, scalable, multi-tenant **digital healthcare coordination platform** for recognised Nigerian tertiary educational institutions (universities, polytechnics, and colleges of education). It connects three independent parties inside one auditable digital workflow:
+**AP Care** *(working name — see `DEC-001` blocker in Section 5)* is a secure, scalable, multi-tenant **digital healthcare coordination platform** for recognised Nigerian tertiary educational institutions (universities, polytechnics, and colleges of education). It connects three independent parties inside one auditable digital workflow:
 
 1. **Tertiary institutions** — define approved programmes, upload eligible cohorts, review aggregate outcomes (with small-group suppression), and authorise clinical follow-up strictly through designated roles.
 2. **Students** — verify cohort identity, review plain-English notices and record consent/authorisation, complete outcome-independent payment (or waiver), book partner-lab slots, and privately view released results with plain-language confirmatory guidance.
 3. **Independently operated, verified partner laboratories** — perform physical check-in, assign pseudonymised specimen IDs, manage chain-of-custody, enter draft results, provide credentialed MLS authorisation, execute confirmatory referrals (`GC-MS` / `LC-MS/MS`), and issue immutable amendments.
 
-**Positioning Baseline (`VERIFIED` from `SRC-001` §§2–3):** Ally Care is strictly a **coordination platform** launching with institution-approved drug-screening coordination and architected for future expansion into general wellness, infectious disease, occupational, and pre-employment screening programmes. Ally Care is **not** a laboratory, specimen collector, diagnostic authority, law-enforcement portal, or government agency system.
+**Positioning Baseline (`VERIFIED` from `SRC-001` §§2–3):** AP Care is strictly a **coordination platform** launching with institution-approved drug-screening coordination and architected for future expansion into general wellness, infectious disease, occupational, and pre-employment screening programmes. AP Care is **not** a laboratory, specimen collector, diagnostic authority, law-enforcement portal, or government agency system.
 
 ---
 
@@ -34,10 +34,10 @@
 | Dimension | Baseline Context | Source / Status |
 |---|---|---|
 | **Parent Organisation** | Ally Partners | `VERIFIED` (`SRC-001` §1) |
-| **Proposed Operating Entity** | Ally Care Health Technologies Limited *(subject to CAC search, reservation & IP clearance — never assert as incorporated or cleared)* | `OPEN DECISION` (`DEC-001`) |
+| **Proposed Operating Entity** | AP Care Health Technologies Limited *(subject to CAC search, reservation & IP clearance — never assert as incorporated or cleared)* | `OPEN DECISION` (`DEC-001`) |
 | **Target Market** | Recognised Nigerian tertiary institutions — NUC universities, NBTE polytechnics/technical institutions, NCCE colleges of education — starting with **one approved pilot institution** before scaling | `VERIFIED` (`SRC-001` §2) |
 | **Financing Posture** | **Bootstrapped** — optimise for security, clinical correctness, maintainability, Nigerian engineering hiring fit, and low operational overhead rather than premature enterprise tooling | `VERIFIED` (`SRC-001` §1) |
-| **Policy & Market Posture** | Publicly reported NDLEA / Federal Ministry of Education policy announcements (July 2025) face institutional and stakeholder debate; Ally Care must **never** depend on an assumed federal mandate or claim NDLEA/FME endorsement, partnership, or portal integration | `VERIFIED` (`SRC-001` §2; `RSK-002`) |
+| **Policy & Market Posture** | Publicly reported NDLEA / Federal Ministry of Education policy announcements (July 2025) face institutional and stakeholder debate; AP Care must **never** depend on an assumed federal mandate or claim NDLEA/FME endorsement, partnership, or portal integration | `VERIFIED` (`SRC-001` §2; `RSK-002`) |
 | **Commercial Pricing Rule** | Pricing, waivers, and multi-party fee splits are **per-institution and per-programme configurable**. Historic AE-FUNAI `₦30,000` / `30/70` references are **explicitly forbidden** as hardcoded defaults (`DEC-004`, `WNT-003`) | `VERIFIED` (`SRC-001` §§2, 9) |
 | **Expansion Strategy** | Multi-programme generic schema supporting Phase 1 drug-screening coordination and later wellness, infectious disease, occupational, and pre-employment screening without core rewrites | `VERIFIED` (`SRC-001` §§2, 7) |
 
@@ -98,7 +98,7 @@ All items below are **`PROPOSED`** recommendations beyond the strict minimum `Mu
 
 | Decision ID | Topic | Current Status | Impact / Blocking Gate |
 |---|---|---|---|
-| **`DEC-001`** | **Naming & Trademark Conflict (`ALLYCare` / `ALLY Healthcare Limited`, BAS Group)** | **`BLOCKED`** | **CRITICAL BLOCKER.** Active Nigerian digital health platform (`ALLYCare`) + NHIA-accredited HMO (`allyhealthcare.ng`). Keep `Ally Care` strictly as an **internal working name** until CAC search, Nigerian Trademarks Registry search (Classes 35, 36, 42, 44), and IP counsel clearance conclude ([`NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md)). Do **not** register final domains, incorporate, file trademarks, print signage, or publish app listings. |
+| **`DEC-001`** | **Brand & Legal Entity Name (`AP Care` / `AP Care Health Technologies Ltd` — superseding legacy `Ally Care` & rejecting `ap Care - App` / `Ally Partner Care`)** | **`PROPOSED`** | Adopted after comparative desk research (`4.60/5.00`; eliminates direct `ALLYCare` / BAS Group conflict; fits 11-char Nigerian SMS Sender ID limit). **Never abbreviate to standalone `APC`.** Pending formal CAC & Nigerian Trademarks Registry search (Classes 35, 36, 42, 44) before final incorporation, domain purchase, print, or app listings ([`NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md)). |
 | **`DEC-004`** | **Configurable Fee Schedules (No AE-FUNAI Defaults)** | `BASELINE RULE` | Never hardcode historic `₦30,000` or `30/70` splits. Final pilot fee schedule & split percentages await pilot institution contract. |
 | **`DEC-008`** | **Accessible UI Contrast Tokens (`#1D6F77`, `#5E5399`)** | `PROPOSED` | **Blocks UI token freeze.** Raw `#54C1C9` fails WCAG 2.2 AA (`2.13:1` on white). Confirm darkened light-surface text/link extensions before building component library. |
 | **`DEC-009`** | **Vector Logo Masters & Asset Remediation (`SRC-002`)** | `OPEN DECISION` | **Blocks public web/print launch.** Commission clean SVG vector masters, resolve 3 divergent cross geometries, re-export true transparent PNGs/WebP (5 of 8 `.png` files in `SRC-002` carry JPEG payloads), standardise two-tone vs solid Indigo wordmark. |
@@ -180,7 +180,7 @@ Do **not** collapse these into one generic admin dashboard (`SRC-001` §4). Each
 | **1** | **Student Portal** | Enrolled / admitted students | `AC-SHELL-STU` — Mobile-first comfortable stack, `5`-tab bottom nav (`360–412px`) | **Own records only** (`student_id == auth.subject`) | `SCR-STU-01..10` |
 | **2** | **Laboratory Portal** | Credentialed partner lab staff & authorised MLS | `AC-SHELL-WORK` — Compact clinical workbench, `#272968` rail | **Assigned `(tenant, programme, service_scope)` work only**; clinical auth gated by valid MLSCN licence + MFA | `SCR-LAB-01..09` |
 | **3** | **University Dashboard** | Institution admins, programme leads, bursary, authorised medical/counselling staff | `AC-SHELL-UNI` — Balanced executive light shell + tenant bar | Tenant-scoped; **aggregate + `k`-suppression by default**; student-level requires `UNI_CLINICAL_AUTH_VIEWER` + MFA + documented purpose (`FR-050`) | `SCR-UNI-01..08` |
-| **4** | **Ally Care Operations Console** | Internal Ally Care ops, onboarding, finance & support | `AC-SHELL-WORK` — Compact control tower, `#272968` rail | **NO blanket clinical-record access**; privileged clinical inspection requires dual-approved expiring Break-Glass (`FR-055`) | `SCR-OPS-01..10` |
+| **4** | **AP Care Operations Console** | Internal AP Care ops, onboarding, finance & support | `AC-SHELL-WORK` — Compact control tower, `#272968` rail | **NO blanket clinical-record access**; privileged clinical inspection requires dual-approved expiring Break-Glass (`FR-055`) | `SCR-OPS-01..10` |
 | **5** | **Quality & Audit Workspace** | Authorised QA, compliance & audit personnel | `AC-SHELL-WORK` — High-readability evidence ledger | Read/oversight strictly constrained to QA, credentials, CAPA, audit & compliance remit (raw result values require ticketed purpose/BG) | `SCR-QA-01..07` |
 
 *(Plus shared Public & Auth shell `SCR-PUB-01..06` and `/account/security` MFA/session management.)*
@@ -327,10 +327,10 @@ Full controls: [`SECURITY_ARCHITECTURE.md`](../09-security-and-compliance/SECURI
 
 Derived from `SRC-001` §3 and [`PROJECT_CHARTER.md`](../00-foundation/PROJECT_CHARTER.md) §4 — mandatory across every UI screen, API handler, schema constraint, worker, and automated test:
 
-1. Ally Care does **not** own or operate laboratories at launch.
-2. Ally Care does **not** collect or process specimens.
-3. Ally Care does **not** perform laboratory tests.
-4. Ally Care does **not** independently interpret, validate, or authorise laboratory results.
+1. AP Care does **not** own or operate laboratories at launch.
+2. AP Care does **not** collect or process specimens.
+3. AP Care does **not** perform laboratory tests.
+4. AP Care does **not** independently interpret, validate, or authorise laboratory results.
 5. Independent partner labs and authorised practitioners retain specimen integrity, testing, professional validation, correction, and release responsibility.
 6. A preliminary immunoassay positive is **`presumptive`** — **not** a definitive diagnosis.
 7. Confirmatory testing (`GC-MS` / `LC-MS/MS` via verified referral lab) **must** be supported; preliminary positives are never labelled definitive.
@@ -419,7 +419,7 @@ flowchart LR
 
 | Risk Ref | Risk Summary | Severity | Mitigation / Owner |
 |---|---|---|---|
-| `RSK-001` | **`ALLYCare` / BAS Group naming & trademark conflict (`DEC-001`)** — CAC rejection, IP dispute, wasted domains/branding | **CRITICAL** | Keep internal working name only; engage Nigerian IP counsel before any public brand commitment; prepare alternate names. |
+| `RSK-001` | **Residual trademark, CAC & acronym risk (`AP Care` — post-`Ally Care` pivot, `DEC-001`)** — pending registry clearance; `APC` political acronym collision | **MEDIUM** | Keep brand name configurable in code; prohibit standalone `APC`; obtain CAC/Trademarks Registry clearance (Classes 35, 36, 42, 44) prior to public launch. |
 | `RSK-002` | **Policy volatility (NDLEA/FME)** — uneven institutional adoption or policy reversal | **HIGH** | Market on voluntary institutional governance; keep multi-programme schema (`M03`) ready for wellness/occupational pivot. |
 | `RSK-003` | **Clinical, privacy, or legal liability** — mislabelling presumptive positives, weak consent, unlawful disclosure | **CRITICAL** | Non-negotiable 15 rules enforced in schema/API/tests; Gate B legal/NDPA/clinical sign-off mandatory before live student data. |
 | `RSK-DEV-01` | **Cross-tenant data leak via pooled RLS bug or bad cache key** | **CRITICAL** | `SET LOCAL` + `FORCE RLS` + `NOBYPASSRLS` + composite FKs + scoped Redis keys + `TC-PERF-07` load tamper gate. |

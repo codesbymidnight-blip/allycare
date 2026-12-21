@@ -1,4 +1,4 @@
-# Ally Care — Financial Controls and Governance (`FIN-001`)
+# AP Care — Financial Controls and Governance (`FIN-001`)
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-Ally Care handles **multi-party healthcare coordination funds** flowing between students, sponsors, tertiary institutions, payment gateways, tax authorities, and independently operated partner laboratories. Even a small reconciliation error, unauthorised refund, delayed lab payout, or tax mistake can destroy institutional trust overnight.
+AP Care handles **multi-party healthcare coordination funds** flowing between students, sponsors, tertiary institutions, payment gateways, tax authorities, and independently operated partner laboratories. Even a small reconciliation error, unauthorised refund, delayed lab payout, or tax mistake can destroy institutional trust overnight.
 
 This document establishes **internal financial controls, segregation of duties, dual-control approvals, monthly reconciliation sign-off, Nigerian tax/VAT handling guardrails, and audit-readiness standards** — designed to remain practical for a bootstrapped launch while scaling cleanly to institutional audits.
 
@@ -41,7 +41,7 @@ Even in a lean bootstrapped team (2–3 core operators), **incompatible function
 |---|---|---|---|
 | **Fee Schedule Creation / Version Update** | Finance / Partnerships Lead | Founder + Bursary Exhibit Match | Effective-dated; cannot retroactively alter settled transactions |
 | **Hardship Waiver / Subsidy Approval** | Authorised Institution Nominator | Institution Programme/Finance Signatory (logged in platform) | Reason code + funding source required; hidden from Lab front-desk |
-| **Bank Account Add / Change** *(Lab / Institution / Ally Care)* | Ops / Finance Lead | Founder **after independent out-of-band callback verification** | Email-only change requests **rejected automatically**; 24h cooling/alert flag |
+| **Bank Account Add / Change** *(Lab / Institution / AP Care)* | Ops / Finance Lead | Founder **after independent out-of-band callback verification** | Email-only change requests **rejected automatically**; 24h cooling/alert flag |
 | **Refund / Fee Reversal** | Finance / Support Tier 2 Lead | Founder / Independent Co-Signatory | Original payment ref mandatory; cannot exceed original gross amount; reason code required |
 | **Manual Ledger Adjustment / Write-Off** | Finance Lead | Founder (or External Accountant above threshold) | Dual approval + supporting memo uploaded; zero direct SQL edits |
 | **Settlement Payout Batch** *(to Labs / Institutions)* | Finance Lead (reconciles batch to `₦0.00` variance) | Founder / Bank Co-Signatory (authorises transfer) | Separate online-banking/gateway tokens; maker cannot self-release payout |
@@ -78,13 +78,13 @@ Target completion: **By Business Day 5 (BD+5)** following month-end (and at the 
 | Step | BD Target | Activity | Evidence Artefact |
 |---|---|---|---|
 | **1. Gateway Extract** | BD+1 | Download raw settlement/transaction statements from Payment Gateway (Paystack/Monnify/Flutterwave/Remita) + bank account statements. | Immutable CSV/PDF exports hashed & stored |
-| **2. Three-Way Match** | BD+2 | Reconcile **(a) Gateway Gross Receipts** ↔ **(b) Ally Care Double-Entry Ledger** ↔ **(c) Actual Bank Credits** (including exact gateway fees + 7.5% gateway VAT deducted). | Three-way reconciliation worksheet (`Variance = ₦0.00` target) |
+| **2. Three-Way Match** | BD+2 | Reconcile **(a) Gateway Gross Receipts** ↔ **(b) AP Care Double-Entry Ledger** ↔ **(c) Actual Bank Credits** (including exact gateway fees + 7.5% gateway VAT deducted). | Three-way reconciliation worksheet (`Variance = ₦0.00` target) |
 | **3. Exception Resolution** | BD+3 | Classify any timing differences (in-transit T+1/T+2 payouts), failed webhooks, chargebacks, or duplicate charges. Post approved reversing entries under dual control. | Exception log with owner & closure ref |
-| **4. Payables & Accruals Check** | BD+4 | Confirm all `LAB_PAYABLE`, `INSTITUTION_ALLOCATION`, confirmatory-pool balances, and `REFUND_LIABILITY` match contract schedules. Check **client/pass-through funds remain segregated** from Ally Care operating cash! | Segregated trust/settlement balance check |
+| **4. Payables & Accruals Check** | BD+4 | Confirm all `LAB_PAYABLE`, `INSTITUTION_ALLOCATION`, confirmatory-pool balances, and `REFUND_LIABILITY` match contract schedules. Check **client/pass-through funds remain segregated** from AP Care operating cash! | Segregated trust/settlement balance check |
 | **5. Formal Sign-Off & Statements** | BD+5 | Finance Lead signs as Preparer; Founder (and External Accountant quarterly) signs as Reviewer. Issue PDF/CSV **Settlement Statements** to Partner Labs & Bursaries; release approved payouts. | Signed close-out pack archived |
 
 > [!CAUTION]
-> **Ring-Fencing Rule — Never Commingle Pass-Through Funds:** Funds held pending settlement to Partner Laboratories, Tertiary Institutions, or Confirmatory Pools **are not Ally Care operating cash**. Maintain a dedicated **Settlement / Collections Account** separate from Ally Care's **Operating Expense Account**, transferring only reconciled, earned `ALLY_CARE_FEE` amounts to Operations after settlement close-out.
+> **Ring-Fencing Rule — Never Commingle Pass-Through Funds:** Funds held pending settlement to Partner Laboratories, Tertiary Institutions, or Confirmatory Pools **are not AP Care operating cash**. Maintain a dedicated **Settlement / Collections Account** separate from AP Care's **Operating Expense Account**, transferring only reconciled, earned `ALLY_CARE_FEE` amounts to Operations after settlement close-out.
 
 ---
 
@@ -95,7 +95,7 @@ Target completion: **By Business Day 5 (BD+5)** following month-end (and at the 
 | Tax / Statutory Item | Known Context / Observation | Required Professional Confirmation |
 |---|---|---|
 | **VAT on Payment Gateway Fees** | Standard Nigerian **7.5% VAT** applies to payment processor service fees (noted in verified gateway disclosures — see [`UNIT_ECONOMICS_AND_COST_ASSUMPTIONS.md`](UNIT_ECONOMICS_AND_COST_ASSUMPTIONS.md)). Track `GATEWAY_FEE` and `GATEWAY_VAT` cleanly in ledger. | Confirm input-VAT recoverability & gateway tax-invoice format. |
-| **VAT on `ALLY_CARE_FEE` vs. Medical Testing** | Software/coordination platform services may attract VAT where statutory thresholds/rules apply, whereas qualifying medical/diagnostic laboratory services may qualify for specific exemptions under Nigerian VAT law. | Obtain written Nigerian tax opinion classifying Ally Care as **agent/coordinator** vs. **principal** and confirming VAT treatment of *every* fee line item! |
+| **VAT on `ALLY_CARE_FEE` vs. Medical Testing** | Software/coordination platform services may attract VAT where statutory thresholds/rules apply, whereas qualifying medical/diagnostic laboratory services may qualify for specific exemptions under Nigerian VAT law. | Obtain written Nigerian tax opinion classifying AP Care as **agent/coordinator** vs. **principal** and confirming VAT treatment of *every* fee line item! |
 | **Withholding Tax (WHT)** | Nigerian institutional buyers (especially public universities/Bursaries) and corporate payers frequently deduct WHT on qualifying service payments and remit WHT credit notes. Partner lab payouts may also trigger WHT analysis depending on entity type. | Confirm applicable WHT rate(s), exemption rules, and gross-up vs. net-deduction contract clauses in [`CONTRACT_AND_SETTLEMENT_TEMPLATES.md`](CONTRACT_AND_SETTLEMENT_TEMPLATES.md). |
 | **Electronic Money Transfer Levy (EMTL) / Stamp Duties** | Applicable statutory bank/transfer levies may affect bank settlements or electronic receipts depending on transfer amount and prevailing Finance Act rules. | Confirm whether EMTL/stamp duty applies to collection or payout legs and who bears it. |
 | **Annual Returns & Corporate Income Tax** | CAC annual returns, FIRS registrations, and statutory financial statements once operating entity is incorporated (`DEC-001`). | Retain qualified Nigerian accounting firm from pre-live stage. |

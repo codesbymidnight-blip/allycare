@@ -1,4 +1,4 @@
-# Ally Care — Visual Identity Specification
+# AP Care — Visual Identity Specification
 
 | Field | Value |
 |---|---|
@@ -106,7 +106,7 @@ Inspected from [`ally_care_motif_pattern_sheet_rebrand.png`](../../source-materi
 ### 5.2 Indoor Signage Mockup ([`ally_care_indoor_signage_mockup.png`](../../source-materials/brand-assets/signage/ally_care_indoor_signage_mockup.png))
 - Acrylic/brushed-metal wall sign mounted on timber slat backing showing solid Deep Indigo `Ally Care` beside a 4-loop interwoven cross mark.
 - Free-standing `#3B3E95` / Deep Indigo directional totem reading **`Check-In & Coordination`** with white arrow and reversed white wordmark.
-- **Governance note:** Illustrative physical moodboard only. Do **not** fabricate signage for real campuses prior to `DEC-001` naming clearance and master SVG lock (`DEC-009`), and remember Ally Care does not operate specimen-collection rooms directly.
+- **Governance note:** Illustrative physical moodboard only. Do **not** fabricate signage for real campuses prior to `DEC-001` naming clearance and master SVG lock (`DEC-009`), and remember AP Care does not operate specimen-collection rooms directly.
 
 ---
 

@@ -1,4 +1,4 @@
-# Ally Care — Feature Catalog
+# AP Care — Feature Catalog
 
 | Field | Value |
 |---|---|
@@ -10,7 +10,7 @@
 | **Source References** | `SRC-001` (Sections 4, 7–11, 13–15) |
 | **Dependencies** | [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md), [`PRODUCT_SCOPE.md`](PRODUCT_SCOPE.md), [`MVP_DEFINITION.md`](MVP_DEFINITION.md), [`../05-brand-and-design/SCREEN_INVENTORY.md`](../05-brand-and-design/SCREEN_INVENTORY.md) |
 
-> **Workspace Key:** `PUB` = Public / Auth Shell · `STU` = Student Portal · `LAB` = Laboratory Portal · `UNI` = University Dashboard · `OPS` = Ally Care Operations Console · `QA` = Quality & Audit Workspace.
+> **Workspace Key:** `PUB` = Public / Auth Shell · `STU` = Student Portal · `LAB` = Laboratory Portal · `UNI` = University Dashboard · `OPS` = AP Care Operations Console · `QA` = Quality & Audit Workspace.
 
 ---
 
@@ -93,7 +93,7 @@
 ### Module 9: Finance
 | Feature ID | Feature Name | Description | Workspaces | Phase | `FR` Mapping |
 |---|---|---|---|---|---|
-| `FEAT-FIN-01` | Configurable Fee Schedules | Versioned per-contract splits (gross, tax, gateway fee, lab payable, Ally Care fee, institution allocation). Outcome-neutral. Zero hardcoded defaults. | `OPS` | **MVP** | `FR-040` |
+| `FEAT-FIN-01` | Configurable Fee Schedules | Versioned per-contract splits (gross, tax, gateway fee, lab payable, AP Care fee, institution allocation). Outcome-neutral. Zero hardcoded defaults. | `OPS` | **MVP** | `FR-040` |
 | `FEAT-FIN-02` | Invoicing, Waivers & Checkout | Server-side invoices, waiver/exemption credits, idempotent hosted PSP checkout initiation, privacy-safe receipts. | `STU`, `OPS`, `UNI` | **MVP** | `FR-041` |
 | `FEAT-FIN-03` | Signed Webhook & S2S Verification | Verify PSP payments strictly server-side with HMAC signature checks, replay protection, and idempotency keys. | `OPS` (System) | **MVP** | `FR-042` |
 | `FEAT-FIN-04` | Immutable Balanced Ledger | Double-entry/sub-ledger journal posting separate accounts for all fee components; append-only adjustments. | `OPS` | **MVP** | `FR-043` |

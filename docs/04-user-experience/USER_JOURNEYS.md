@@ -1,4 +1,4 @@
-# Ally Care — End-to-End User Journeys
+# AP Care — End-to-End User Journeys
 
 | Field | Value |
 |---|---|
@@ -112,10 +112,10 @@
 ---
 
 ### Journey 7 — Payment & Webhook Verification *(Incl. Failed / Delayed / Duplicate)*
-- **Primary Actors:** Student (`PER-STU-01`), Licensed PSP, Ally Care API/Worker, Ops Finance (`PER-OPS-02`)
+- **Primary Actors:** Student (`PER-STU-01`), Licensed PSP, AP Care API/Worker, Ops Finance (`PER-OPS-02`)
 - **Screens & `FR`s:** `SCR-STU-05`, `SCR-STU-06`, `SCR-OPS-07` | `FR-040`–`FR-043`, `NFR-011`
 - **Entry Trigger:** Eligibility verified and required authorisation recorded.
-- **Primary Flow:** Server creates pinned invoice (`fee_schedule_version_id`, minor-unit kobo breakdown) → student confirms summary and taps *Pay Now* (idempotency key generated) → redirected to hosted PSP checkout (zero card data touches Ally Care) → PSP sends HMAC-signed webhook → API verifies signature & replay window, checks idempotency, marks invoice `verified_payment`, and posts balanced double-entry journal (gross, tax, gateway fee, lab payable, Ally Care fee, institution allocation) → outbox sends privacy-safe receipt email/SMS → student sees verified receipt (`SCR-STU-06`) and *Booking* unlocks.
+- **Primary Flow:** Server creates pinned invoice (`fee_schedule_version_id`, minor-unit kobo breakdown) → student confirms summary and taps *Pay Now* (idempotency key generated) → redirected to hosted PSP checkout (zero card data touches AP Care) → PSP sends HMAC-signed webhook → API verifies signature & replay window, checks idempotency, marks invoice `verified_payment`, and posts balanced double-entry journal (gross, tax, gateway fee, lab payable, AP Care fee, institution allocation) → outbox sends privacy-safe receipt email/SMS → student sees verified receipt (`SCR-STU-06`) and *Booking* unlocks.
 - **Alternative Path:** Student has an authorised full **waiver/exemption** (`₦0` net payable); invoice records waiver reference/approver, skips PSP checkout, and unlocks *Booking* directly. Partial sponsorship collects student's remaining share only.
 - **Failure / Recovery Paths:**
   - *Card/transfer declined (`payment_failed`):* Clear failure notice explaining no booking was charged; student can retry cleanly with fresh idempotency key.
@@ -155,7 +155,7 @@
 - **Primary Actors:** Lab Technician (`PER-LAB-01` / processing role), Ops (`PER-OPS-01`)
 - **Screens & `FR`s:** `SCR-LAB-02`, `SCR-LAB-05` | `FR-032`, `FR-034`, `FR-035`
 - **Entry Trigger:** `specimen_collected` and custody accepted at assigned processing lab.
-- **Primary Flow:** Lab technician scans/locates pseudonymised specimen ID inside assigned work queue → marks `laboratory_processing` → runs assay outside Ally Care (partner lab retains full clinical/LIS responsibility) → enters draft preliminary outcome (`negative`, `presumptive positive`, `invalid`, or `inconclusive`), test method, run/batch ref, and optional internal lab note → submits to `result_pending_authorisation`.
+- **Primary Flow:** Lab technician scans/locates pseudonymised specimen ID inside assigned work queue → marks `laboratory_processing` → runs assay outside AP Care (partner lab retains full clinical/LIS responsibility) → enters draft preliminary outcome (`negative`, `presumptive positive`, `invalid`, or `inconclusive`), test method, run/batch ref, and optional internal lab note → submits to `result_pending_authorisation`.
 - **Alternative Path:** Specimen forwarded to another verified facility inside same partner network; intermediate custody transfer recorded.
 - **Failure / Recovery Paths:**
   - *Attempt to enter invalid outcome label (e.g., "definitive positive" on preliminary method):* Rejected server-side (`FR-035`).
@@ -196,7 +196,7 @@
 - **Primary Actors:** System, Student (`PER-STU-01`), Authorised Campus Medical/Counselling Lead (`PER-UNI-03`), General Uni Admin (`PER-UNI-01`)
 - **Screens & `FR`s:** `SCR-STU-09`, `SCR-UNI-05`, `SCR-UNI-06` | `FR-039`, `FR-045`, `FR-049`, `FR-050`, `FR-052`
 - **Entry Trigger:** Final authorised result (`negative` or `confirmatory_authorised`) meets policy release rules.
-- **Primary Flow:** System releases result strictly to permitted recipients (student first) → sends privacy-safe alert (*"Your Ally Care update is ready — sign in to view"*, zero outcome text in SMS/email) → Student signs in securely and reads plain-English result view + optional voluntary wellness/support contact → University aggregate read model refreshes asynchronously with `last_updated_at` and small-group suppression (`< k` hidden).
+- **Primary Flow:** System releases result strictly to permitted recipients (student first) → sends privacy-safe alert (*"Your AP Care update is ready — sign in to view"*, zero outcome text in SMS/email) → Student signs in securely and reads plain-English result view + optional voluntary wellness/support contact → University aggregate read model refreshes asynchronously with `last_updated_at` and small-group suppression (`< k` hidden).
 - **Alternative Path (Authorised Welfare Follow-Up):** Specifically authorised Campus Medical/Counselling Lead (`PER-UNI-03`, MFA active) navigates to `SCR-UNI-06`, fills mandatory **Purpose of Access** form, unlocks specific permitted student view for short expiring session, and logs immutable audit row.
 - **Failure / Recovery Paths:**
   - *General Uni Admin / Ops staff attempts direct URL/API access:* Blocked HTTP 403, zero existence leaked, security audit entry written.
@@ -210,7 +210,7 @@
 - **Screens & `FR`s:** `SCR-OPS-07`, `SCR-OPS-08`, `SCR-UNI-07`, `SCR-STU-06` | `FR-043`, `FR-044`
 - **Entry Trigger:** Scheduled PSP settlement report import OR approved refund/dispute case.
 - **Primary Flow (Reconciliation):** Recon job ingests PSP payout statement → auto-matches gateway reference, currency (`NGN`), and kobo amount against immutable ledger → marks matched batches ready for settlement summary (`SCR-UNI-07` updates institution allocation view).
-- **Primary Flow (Refund):** Eligible student (e.g., cancelled before collection / duplicate payment) or Ops requests refund → Finance Maker enters full or partial amount + structured reason code → distinct Finance Checker reviews split reversal preview & approves (dual-control) → API calls PSP refund endpoint with idempotency key → immutable compensating reversal journal unwinds provider payable, Ally Care fee, and institution allocation proportionally → student notified & receipt updated.
+- **Primary Flow (Refund):** Eligible student (e.g., cancelled before collection / duplicate payment) or Ops requests refund → Finance Maker enters full or partial amount + structured reason code → distinct Finance Checker reviews split reversal preview & approves (dual-control) → API calls PSP refund endpoint with idempotency key → immutable compensating reversal journal unwinds provider payable, AP Care fee, and institution allocation proportionally → student notified & receipt updated.
 - **Alternative Path:** Small-value duplicate-payment reversal below approved contract threshold follows streamlined single-checker verification rule (threshold = `OPEN DECISION` per contract).
 - **Failure / Recovery Paths:**
   - *Amount variance / missing webhook in settlement file:* Quarantined into discrepancy exception queue (`SCR-OPS-07`); never silently written off or overwritten.

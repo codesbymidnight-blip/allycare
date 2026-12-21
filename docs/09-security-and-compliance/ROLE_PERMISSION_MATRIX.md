@@ -1,4 +1,4 @@
-# Ally Care — Role & Permission Matrix (RBAC + ABAC)
+# AP Care — Role & Permission Matrix (RBAC + ABAC)
 
 | Field | Value |
 |---|---|

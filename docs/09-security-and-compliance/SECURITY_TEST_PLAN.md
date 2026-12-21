@@ -1,4 +1,4 @@
-# Ally Care — Security Test Plan
+# AP Care — Security Test Plan
 
 | Field | Value |
 |---|---|
@@ -55,7 +55,7 @@ Every test ID maps directly back to a threat in [`THREAT_MODEL.md`](THREAT_MODEL
 
 ## 3. Pre-Pilot Independent Penetration Test Scope (`PROPOSED` — Gate B Prerequisite)
 
-Before onboarding the first live tertiary institution cohort, Ally Care proposes commissioning an **independent qualified penetration tester** covering:
+Before onboarding the first live tertiary institution cohort, AP Care proposes commissioning an **independent qualified penetration tester** covering:
 
 - **In Scope:**
   - All 5 authenticated web workspaces (`Student`, `Laboratory`, `University`, `Ops`, `QA`) using multi-tenant synthetic accounts spanning 2 test universities & 3 test labs;

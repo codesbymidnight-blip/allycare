@@ -1,9 +1,9 @@
-# Ally Care — Antigravity Workspace Instructions (`GEMINI.md`)
+# AP Care — Antigravity Workspace Instructions (`GEMINI.md`)
 
-> **Status:** `DRAFT — PENDING REVIEW` | **Version:** `1.0.0` | **Last Updated:** `2026-12-21`
+> **Status:** `DRAFT — PENDING REVIEW` | **Version:** `1.1.0` | **Last Updated:** `2026-12-21`
 > **Canonical Policy Companion:** [`AGENTS.md`](AGENTS.md) · [`ally-care-core-constraints.md`](.agents/rules/ally-care-core-constraints.md)
 
-This file configures Antigravity agents working inside the **Ally Care** workspace (parent: Ally Partners; proposed entity: Ally Care Health Technologies Limited — subject to `DEC-001` CAC/trademark clearance; market: Nigerian tertiary institutions).
+This file configures Antigravity agents working inside the **AP Care** workspace (parent: Ally Partners; working product name: `AP Care`, superseding legacy `Ally Care` — **never abbreviate to standalone `APC`**; proposed entity: AP Care Health Technologies Limited — pending `DEC-001` CAC/trademark clearance; market: Nigerian tertiary institutions).
 
 ---
 
@@ -22,7 +22,7 @@ This file configures Antigravity agents working inside the **Ally Care** workspa
 - **Privacy & tenancy (`ADR-006`):** `tenant_id` isolated server-side across session, policy, composite FKs, PostgreSQL RLS (`FORCE`, `SET LOCAL`), Redis, BullMQ, S3, and exports. Never trust browser-supplied `tenant_id`. Ops has **no blanket clinical access** (`FR-055`). University dashboards default to aggregate + small-group suppression. **Synthetic data only** in dev/demo/AI prompts; zero PHI in URLs, logs, or notifications.
 - **Financial integrity (`ADR-008`):** Integer `amount_kobo` only; balanced immutable double-entry ledger; reversal journals for corrections; outcome-independent fees. Never default historic AE-FUNAI `₦30,000` or `30/70` split (`DEC-004`).
 - **Brand & UX (`SRC-002`):** Preserve 5 exact workspaces and 12 exact modules. Untouched hexes: `#3B3E95`, `#54C1C9`, `#7A6FB8`, `#272968`, `#333333`, `#F4F7FB`. Never use raw `#54C1C9` for light-surface text (`2.13:1` fails WCAG 2.2 AA) — use `#1D6F77` (`DEC-008`). No fake government/NDLEA/MLSCN seals.
-- **Epistemic honesty:** Distinguish **VERIFIED FACT**, **`PROPOSED`**, and **`OPEN DECISION`**. Never fabricate citations, prices, endorsements, or clear `DEC-001` without Nigerian IP counsel. Never claim NDLEA/Ministry mandate, partnership, or integration.
+- **Epistemic honesty:** Distinguish **VERIFIED FACT**, **`PROPOSED`**, and **`OPEN DECISION`**. Never fabricate citations, prices, endorsements, or clear `DEC-001` (`AP Care`) without Nigerian IP counsel. Never claim NDLEA/Ministry mandate, partnership, or integration. Never abbreviate `AP Care` to standalone `APC`.
 - **Architecture discipline (`ADR-001`, `ADR-012`):** Modular monolith, PG16, Redis/BullMQ, private S3 + ClamAV, adapter-based integrations (`ADR-009`). No premature K8s, microservices, Kafka, or data warehouse.
 
 ---

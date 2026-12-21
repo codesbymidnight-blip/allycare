@@ -1,4 +1,4 @@
-# Ally Care — Product Roadmap
+# AP Care — Product Roadmap
 
 | Field | Value |
 |---|---|
@@ -10,7 +10,7 @@
 | **Source References** | `SRC-001` (Sections 1–3, 7, 12, 16–18), `SRC-002` |
 | **Dependencies** | [`../00-foundation/PROJECT_CHARTER.md`](../00-foundation/PROJECT_CHARTER.md), [`../03-product/MVP_DEFINITION.md`](../03-product/MVP_DEFINITION.md), [`../03-product/PRODUCT_REQUIREMENTS.md`](../03-product/PRODUCT_REQUIREMENTS.md), [`../14-governance/DECISION_REGISTER.md`](../14-governance/DECISION_REGISTER.md) |
 
-> **Planning Posture:** This roadmap preserves the **Phase 0 → Phase 8** baseline sequence from `SRC-001` §17 (**VERIFIED FROM SOURCE**) and extends it with **Phase 9+** multi-programme expansion (**PROPOSED**). Because Ally Care is bootstrapped and depends on external legal, clinical, MLSCN, and institutional approvals, phasing is **milestone- and gate-driven rather than hard-coded calendar promises**. Zero live student data may be processed before **Gate B** closes.
+> **Planning Posture:** This roadmap preserves the **Phase 0 → Phase 8** baseline sequence from `SRC-001` §17 (**VERIFIED FROM SOURCE**) and extends it with **Phase 9+** multi-programme expansion (**PROPOSED**). Because AP Care is bootstrapped and depends on external legal, clinical, MLSCN, and institutional approvals, phasing is **milestone- and gate-driven rather than hard-coded calendar promises**. Zero live student data may be processed before **Gate B** closes.
 
 ---
 

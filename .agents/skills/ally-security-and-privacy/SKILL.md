@@ -1,13 +1,13 @@
 ---
 name: ally-security-and-privacy
-description: "Applies Ally Care's NDPA 2023/GAID privacy posture, STRIDE threat modelling, deny-by-default RBAC/ABAC, break-glass rules (FR-055), encryption, audit logging, PHI hygiene, incident response, and security test planning."
+description: "Applies AP Care's NDPA 2023/GAID privacy posture, STRIDE threat modelling, deny-by-default RBAC/ABAC, break-glass rules (FR-055), encryption, audit logging, PHI hygiene, incident response, and security test planning."
 ---
 
-# Ally Care — Security & Privacy Skill
+# AP Care — Security & Privacy Skill
 
 ## Purpose
 
-Embed security-by-design and privacy-by-design across every Ally Care workflow, API, schema, log, export, and operational procedure — protecting sensitive Nigerian student health data against cross-tenant leaks, privilege escalation, payment replay, phishing/account takeover, and unlawful disclosure.
+Embed security-by-design and privacy-by-design across every AP Care workflow, API, schema, log, export, and operational procedure — protecting sensitive Nigerian student health data against cross-tenant leaks, privilege escalation, payment replay, phishing/account takeover, and unlawful disclosure.
 
 ## When to Use (Trigger Conditions)
 
@@ -27,7 +27,7 @@ Embed security-by-design and privacy-by-design across every Ally Care workflow, 
 ## Step-by-Step Procedure
 
 1. **Apply deny-by-default RBAC + contextual ABAC (`ADR-007`):** Check actor identity, active session, verified `tenant_id` / `provider_id` assignment, record ownership, workflow state, documented purpose (for University student-level reads), and credential validity (for Lab authorisation).
-2. **Protect internal ops boundary (`FR-055`):** Confirm Ally Care Ops roles receive **zero blanket clinical access**. Verify break-glass requires: structured justification, specific `order_id`, **distinct approver** (no self-approval), short expiring TTL, immediate QA/Security alert, and mandatory post-event review in `SCR-QA-06`.
+2. **Protect internal ops boundary (`FR-055`):** Confirm AP Care Ops roles receive **zero blanket clinical access**. Verify break-glass requires: structured justification, specific `order_id`, **distinct approver** (no self-approval), short expiring TTL, immediate QA/Security alert, and mandatory post-event review in `SCR-QA-06`.
 3. **Audit authentication & session controls:** Argon2id password hashing; HTTP-only, `Secure`, `SameSite` session cookies (or short JWT + rotating opaque refresh); **mandatory TOTP MFA** for Lab, University, Ops, and QA privileged roles; step-up re-auth for high-risk actions (result release, amendment, payout approval, role grant, break-glass); rate-limiting & lockout; instant revocation on role/tenant change.
 4. **Scrub PHI from all non-clinical surfaces:**
    - Zero PHI/PII/analytes/outcomes in URL paths/queries, `Referer`, logs (Pino redaction allowlist), Sentry errors, metrics labels, analytics, cache keys without scope, or SMS/email/push alerts (`FR-045`).

@@ -1,4 +1,4 @@
-# Ally Care — Data Privacy Framework (NDPA 2023 & NDPC GAID)
+# AP Care — Data Privacy Framework (NDPA 2023 & NDPC GAID)
 
 | Field | Value |
 |---|---|
@@ -17,17 +17,17 @@
 
 ## 1. Data Controller vs. Data Processor Role Analysis
 
-> **OPEN LEGAL DECISION (`PRIV-OPEN-01`):** Under the NDPA 2023, statutory obligations differ sharply between a **Data Controller**, **Joint Controller**, and **Data Processor**. The matrix below outlines Ally Care's *working operational hypothesis* — **exact contractual allocation must be drafted and confirmed by Nigerian legal counsel** in the MSA, DPA, and tripartite agreements.
+> **OPEN LEGAL DECISION (`PRIV-OPEN-01`):** Under the NDPA 2023, statutory obligations differ sharply between a **Data Controller**, **Joint Controller**, and **Data Processor**. The matrix below outlines AP Care's *working operational hypothesis* — **exact contractual allocation must be drafted and confirmed by Nigerian legal counsel** in the MSA, DPA, and tripartite agreements.
 
-| Processing Activity | Tertiary Institution (University/Poly/CoE) | Partner Laboratory (MLSCN-Verified) | Ally Care Health Technologies Ltd (`Proposed`) | Legal Review Required |
+| Processing Activity | Tertiary Institution (University/Poly/CoE) | Partner Laboratory (MLSCN-Verified) | AP Care Health Technologies Ltd (`Proposed`) | Legal Review Required |
 |---|---|---|---|---|
-| **Determining screening programme mandate, eligible student cohorts, policy & institutional purpose** | **Likely Data Controller** | Not applicable | **Likely Data Processor** (acts on documented institutional instructions) | Confirm if Ally Care co-determines UX/platform analytics purposes. |
+| **Determining screening programme mandate, eligible student cohorts, policy & institutional purpose** | **Likely Data Controller** | Not applicable | **Likely Data Processor** (acts on documented institutional instructions) | Confirm if AP Care co-determines UX/platform analytics purposes. |
 | **Cohort roster import, scheduling, appointment & payment coordination, notifications** | **Likely Data Controller** | Receives assigned booking only (limited Processor/Independent Controller scope) | **Likely Data Processor** (for institution) | Verify sub-processor disclosures for PSP, SMS, email, and cloud hosts. |
 | **Specimen collection, clinical testing, MLS interpretation, validation, CoC & clinical record keeping** | Not clinical operator | **Likely Independent Data Controller** (statutory clinical/MLSCN obligations) | **Likely Data Processor / Routing Conduit** (never alters clinical output) | Confirm legal liability boundary & result-release authority. |
 | **Platform account security, audit logging, fraud prevention, product reliability metrics (de-identified)** | Recipient of compliance assurances | Recipient of compliance assurances | **Likely Independent Data Controller** (for core platform security/integrity) | Document strictly in Privacy Notice & DPA. |
 | **Aggregate anonymised institutional reporting** | Controller / Recipient | Not applicable | Processor executing suppression rules | Verify whether truly anonymised vs. pseudonymous under NDPA. |
 
-**Mandatory Pre-Pilot Deliverable:** Signed **Data Processing Agreements (DPAs)** between (a) Institution ↔ Ally Care and (b) Partner Lab ↔ Ally Care (or tripartite schedule), specifying sub-processors, breach notification clocks, audit rights, data return/deletion, and strict prohibition on secondary commercial reuse of student data.
+**Mandatory Pre-Pilot Deliverable:** Signed **Data Processing Agreements (DPAs)** between (a) Institution ↔ AP Care and (b) Partner Lab ↔ AP Care (or tripartite schedule), specifying sub-processors, breach notification clocks, audit rights, data return/deletion, and strict prohibition on secondary commercial reuse of student data.
 
 ---
 
@@ -59,7 +59,7 @@ The platform implements **versioned, immutable, auditable notice & authorisation
 
 ## 4. Core Privacy Principles Mapped to Controls
 
-| NDPA Principle | Ally Care Technical / Operational Control |
+| NDPA Principle | AP Care Technical / Operational Control |
 |---|---|
 | **Purpose Limitation** | Screening records processed strictly for coordinated screening, confirmatory follow-up, authorised welfare support, and quality audit. Automated disciplinary hooks prohibited (`FR-039`, `WNT-001`). |
 | **Data Minimisation** | No NIN/BVN, full home address, photo ID scans, or unrelated medical history collected unless counsel explicitly proves statutory necessity. Physical specimen labels use **pseudonymised non-PII barcodes** (`FR-030`). |
@@ -88,8 +88,8 @@ Requests enter via **Student Portal / Support (`FR-053`)** or DPO contact email,
 | Right | Operational Handling & Clinical/Legal Boundary |
 |---|---|
 | **Right of Access / Copy** | Students download their own authorised result summary, consent history, appointments, and payment receipts inside Student Portal. Extra-system requests fulfilled via verified secure channel. |
-| **Right to Rectification** | Profile typos (email/phone) self-corrected with re-verification; institutional matric errors routed to Uni Admin. **Clinical results cannot be edited by student or Ally Care** — disputed results trigger formal Partner Lab review/amendment preserving original version (`FR-038`). |
-| **Right to Erasure ("Right to be Forgotten")** | **Qualified Limit:** Erasure applies to optional/non-essential data, inactive accounts past retention, or marketing preferences. **Clinical result records, CoC logs, authorisation records, financial ledgers, and audit trails are subject to legal/clinical/tax retention obligations** — Ally Care explains exact legal basis for retention rather than silently deleting evidential history. |
+| **Right to Rectification** | Profile typos (email/phone) self-corrected with re-verification; institutional matric errors routed to Uni Admin. **Clinical results cannot be edited by student or AP Care** — disputed results trigger formal Partner Lab review/amendment preserving original version (`FR-038`). |
+| **Right to Erasure ("Right to be Forgotten")** | **Qualified Limit:** Erasure applies to optional/non-essential data, inactive accounts past retention, or marketing preferences. **Clinical result records, CoC logs, authorisation records, financial ledgers, and audit trails are subject to legal/clinical/tax retention obligations** — AP Care explains exact legal basis for retention rather than silently deleting evidential history. |
 | **Right to Restrict / Object** | Flag disputed records as `UNDER_DISPUTE` pending review; allow opt-out of non-mandatory announcements (`FR-046`). Mandatory security/result-update notices cannot be opted out while order is active. |
 | **Right to Data Portability** | Provide structured machine-readable export (JSON/CSV) of student-provided profile, booking, and released result records upon verified request. |
 | **Right to Complain to NDPC** | Privacy Notice clearly states the student's right to escalate unresolved privacy complaints directly to the **Nigeria Data Protection Commission (NDPC)**. |
@@ -117,11 +117,11 @@ Nigerian university entrants occasionally include students aged **16–17**. Pro
 
 ## 9. DPIA Trigger & Template Outline (NDPA 2023, Section 28)
 
-Because Ally Care conducts **large-scale systematic processing of sensitive health-adjacent personal data of vulnerable/dependent cohorts (students)**, a formal **Data Protection Impact Assessment (DPIA)** is **MANDATORY prior to live student data processing (Gate B)**.
+Because AP Care conducts **large-scale systematic processing of sensitive health-adjacent personal data of vulnerable/dependent cohorts (students)**, a formal **Data Protection Impact Assessment (DPIA)** is **MANDATORY prior to live student data processing (Gate B)**.
 
 | DPIA Section | Required Content |
 |---|---|
-| 1. **Processing Description** | Data flow diagram (`THREAT_MODEL.md`), data categories, roles (Student, Lab, Uni, Ally Care), volumes, retention summary. |
+| 1. **Processing Description** | Data flow diagram (`THREAT_MODEL.md`), data categories, roles (Student, Lab, Uni, AP Care), volumes, retention summary. |
 | 2. **Necessity & Proportionality** | Why each data field exists; minimisation proof; alternatives considered (e.g., pseudonymised specimen IDs, aggregate-by-default dashboards). |
 | 3. **Lawful Basis & Section 30 Analysis** | Counsel-confirmed basis per activity + minor/under-18 handling + consent validity assessment. |
 | 4. **Risks to Student Rights & Freedoms** | Re-identification, stigma, wrongful discipline, unauthorised disclosure, false presumptive positive harm, vendor breach. |
@@ -134,9 +134,9 @@ Because Ally Care conducts **large-scale systematic processing of sensitive heal
 
 Items below are **required to assess and execute prior to Gate B live operations** (confirm exact current NDPC thresholds, fees, and filing portals directly with Nigerian privacy counsel / licensed DPCO):
 
-- [ ] **Determine DCMI / DCPMI Classification:** Verify whether Ally Care meets NDPC's **Data Controller / Processor of Major Importance** thresholds (given sensitive health-data processing scale) and register with **NDPC** within statutory timelines.
+- [ ] **Determine DCMI / DCPMI Classification:** Verify whether AP Care meets NDPC's **Data Controller / Processor of Major Importance** thresholds (given sensitive health-data processing scale) and register with **NDPC** within statutory timelines.
 - [ ] **Appoint Designated / Certified DPO:** Designate a suitably qualified **Data Protection Officer** (internal or outsourced DPCO-supported model appropriate for bootstrapped launch), publish DPO contact channel inside Privacy Notice.
 - [ ] **Annual Compliance Audit Return (CAR):** Schedule annual NDPC Compliance Audit via a licensed **DPCO** (Data Protection Compliance Organisation) where threshold-applicable.
 - [ ] **Maintain RoPA (Record of Processing Activities):** Living inventory of every table, field category, purpose, recipient, sub-processor, transfer region, and retention window.
-- [ ] **Staff Privacy & Confidentiality Training:** Mandatory onboarding confidentiality undertaking + annual NDPA/stigma-free-handling refresher for all Ally Care staff and partner-lab portal users.
+- [ ] **Staff Privacy & Confidentiality Training:** Mandatory onboarding confidentiality undertaking + annual NDPA/stigma-free-handling refresher for all AP Care staff and partner-lab portal users.
 - [ ] **Breach Register & 72-Hour Assessment Ready:** Operationalise [`INCIDENT_RESPONSE_PLAN.md`](INCIDENT_RESPONSE_PLAN.md) before any student record enters production.

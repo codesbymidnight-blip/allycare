@@ -1,13 +1,13 @@
 ---
 name: ally-product-discovery
-description: "Guides structured product discovery, problem framing, pilot-institution validation, assumption mapping, and stakeholder alignment for Ally Care before building features or entering new screening programmes."
+description: "Guides structured product discovery, problem framing, pilot-institution validation, assumption mapping, and stakeholder alignment for AP Care before building features or entering new screening programmes."
 ---
 
-# Ally Care — Product Discovery Skill
+# AP Care — Product Discovery Skill
 
 ## Purpose
 
-Enable structured, evidence-based product discovery for **Ally Care** (parent: Ally Partners; working name subject to `DEC-001`) so every proposed feature, workflow, or new programme type solves a validated problem for Nigerian tertiary institutions, students, and independent MLSCN-verified partner laboratories — without violating Ally Care's coordinator-only boundaries.
+Enable structured, evidence-based product discovery for **AP Care** (parent: Ally Partners; working name subject to `DEC-001`) so every proposed feature, workflow, or new programme type solves a validated problem for Nigerian tertiary institutions, students, and independent MLSCN-verified partner laboratories — without violating AP Care's coordinator-only boundaries.
 
 ## When to Use (Trigger Conditions)
 
@@ -27,15 +27,15 @@ Enable structured, evidence-based product discovery for **Ally Care** (parent: A
 
 ## Step-by-Step Procedure
 
-1. **Frame the problem neutrally:** State the actor (Student, Partner Lab, University Admin/Medical Unit, Ally Care Ops, QA/Audit), context, current friction, and measurable harm of inaction. Separate symptoms from root causes.
-2. **Boundary check (`SRC-001` §3):** Confirm the opportunity keeps Ally Care strictly a **coordination platform** — never owning labs, collecting specimens, diagnosing, or triggering punitive institutional actions.
+1. **Frame the problem neutrally:** State the actor (Student, Partner Lab, University Admin/Medical Unit, AP Care Ops, QA/Audit), context, current friction, and measurable harm of inaction. Separate symptoms from root causes.
+2. **Boundary check (`SRC-001` §3):** Confirm the opportunity keeps AP Care strictly a **coordination platform** — never owning labs, collecting specimens, diagnosing, or triggering punitive institutional actions.
 3. **Classify evidence:** Tag every claim strictly as:
    - `VERIFIED FACT` (anchored to `SRC-001`, `SRC-002`, or `EXT-xxx`),
    - `ASSUMPTION / HYPOTHESIS` (requires pilot validation), or
    - `OPEN DECISION` (assigned a `DEC-xxx` entry).
 4. **Map stakeholder incentives & resistance:** Explicitly surface objections from students (privacy, stigma, cost, fairness), academic unions/associations (policy resistance, due process), partner labs (turnaround, payout trust, reagent cost, accreditation), and university management (reputation, procurement, data control).
 5. **Define minimal validation experiments:** Design low-cost, zero-code discovery tests (structured interviews, workflow walkthroughs, paper/prototype usability checks with **synthetic data**, MOUs/policy reviews) with clear pass/fail thresholds.
-6. **Check programme configurability:** Verify whether the discovery fits Ally Care's **12 domain modules** and multi-programme engine (`Programme Management`) rather than creating hard-coded, single-institution hacks.
+6. **Check programme configurability:** Verify whether the discovery fits AP Care's **12 domain modules** and multi-programme engine (`Programme Management`) rather than creating hard-coded, single-institution hacks.
 7. **Capture downstream outputs:** Record risks (`RSK-xxx`), open questions (`DEC-xxx`), and recommended MVP impact (`In`, `Deferred`, `Out`).
 
 ## Hard Guardrails / Prohibitions

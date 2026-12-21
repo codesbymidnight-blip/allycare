@@ -1,4 +1,4 @@
-# Ally Care — Performance & Load Testing Strategy
+# AP Care — Performance & Load Testing Strategy
 
 | Field | Value |
 |---|---|
@@ -18,7 +18,7 @@
 
 ## 1. Objectives
 
-1. Validate how Ally Care's modular monolith, PostgreSQL connection pool, Redis queues/cache, and async workers behave under realistic Nigerian tertiary-institution traffic spikes (e.g., matriculation week openings and result-available notification clicks).
+1. Validate how AP Care's modular monolith, PostgreSQL connection pool, Redis queues/cache, and async workers behave under realistic Nigerian tertiary-institution traffic spikes (e.g., matriculation week openings and result-available notification clicks).
 2. Prove **correctness under load** — not just raw speed: **zero appointment overbooking**, **zero duplicate payment credits/settlements**, and **zero cross-tenant data leakage** when caches, pools, and threads saturate.
 3. Identify slow SQL queries, missing composite indexes, lock contention, N+1 ORM patterns, memory leaks, and unbounded downloads *before* real students use the platform.
 4. Establish a reproducible baseline **Load Test Report** required for Production Pilot Gate B (`RELEASE_CHECKLIST.md`).
@@ -88,7 +88,7 @@ Every load test run collects telemetry from **both** the load generator (`k6`) *
 Copy this structure into `docs/10-quality-assurance/reports/` (or release dossier) for every executed pre-release / Gate B load test run:
 
 ```markdown
-# Ally Care — Load Test Execution Report
+# AP Care — Load Test Execution Report
 
 | Field | Value |
 |---|---|

@@ -1,4 +1,4 @@
-# Ally Care — Database Architecture (PostgreSQL 16)
+# AP Care — Database Architecture (PostgreSQL 16)
 
 | Field | Value |
 |---|---|

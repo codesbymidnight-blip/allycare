@@ -1,4 +1,4 @@
-# Ally Care — User Personas
+# AP Care — User Personas
 
 | Field | Value |
 |---|---|
@@ -25,8 +25,8 @@
 | `PER-UNI-01` | **Prof. Emeka Nnadi** (54, Dean / Programme Coordinator) | University Dashboard (`UNI`) | Institution Programme Lead (Aggregate Default) | Desktop/laptop + occasional tablet on campus Wi-Fi | Clean scannable aggregate charts, explicit denominators & freshness timestamps, zero jargon |
 | `PER-UNI-02` | **Bursar Funmi Adeyemi** (48, Deputy Bursar — Finance Observer) | University Dashboard (`UNI`) *(Secondary Stakeholder)* | Institutional Finance / Reconciliation Reviewer | Office desktop (1440px), exports reviewed in spreadsheets | Clear fee-allocation totals, waiver counts, export metadata & period filters |
 | `PER-UNI-03` | **Nurse / Counsellor Kemi Ogunleye** (39, Campus Health & Counselling Lead) | University Dashboard (`UNI`) *(Role-Gated Secondary Stakeholder)* | Authorised Student-Level Welfare Support | Secure office desktop, MFA-protected | Frictionless purpose-declaration modal, non-punitive referral context, strict session timeout |
-| `PER-OPS-01` | **Segun Adeola** (29, Ally Care Operations & Onboarding Specialist) | Operations Console (`OPS`) | Internal Ally Care Ops / Support Lead | Dual-monitor laptop (1440px), fibre + 4G failover | Triage queues, bulk error inspection, clear separation from raw clinical records |
-| `PER-OPS-02` | **Ngozi Ike** (35, Ally Care Finance & Reconciliation Officer) | Operations Console (`OPS`) | Internal Finance Maker / Checker | Secure desktop (1440px), MFA mandatory | Double-entry clarity, exact kobo formatting, dual-control refund confirmation modals |
+| `PER-OPS-01` | **Segun Adeola** (29, AP Care Operations & Onboarding Specialist) | Operations Console (`OPS`) | Internal AP Care Ops / Support Lead | Dual-monitor laptop (1440px), fibre + 4G failover | Triage queues, bulk error inspection, clear separation from raw clinical records |
+| `PER-OPS-02` | **Ngozi Ike** (35, AP Care Finance & Reconciliation Officer) | Operations Console (`OPS`) | Internal Finance Maker / Checker | Secure desktop (1440px), MFA mandatory | Double-entry clarity, exact kobo formatting, dual-control refund confirmation modals |
 | `PER-QA-01` | **Ibrahim Danjuma** (45, Quality Assurance & Compliance Auditor) | Quality & Audit Workspace (`QA`) | Independent QA / Compliance Reviewer | Laptop (1440px), read-only oversight posture | Filterable append-only audit logs, credential expiry alerts, downloadable compliance evidence |
 
 ---
@@ -40,7 +40,7 @@
 - **Goals:** Know clearly whether screening applies to her; verify her admission cohort quickly; understand *why* data is collected and *who* can see it; pay safely once without getting double-debited; book a slot close to campus that doesn't clash with registration; receive updates privately without embarrassing SMS popups.
 - **Pain Points:** Confusing university circulars; fear of losing money to failed transfers/gateway timeouts; standing in hot queues for hours; unclear difference between a preliminary screen and confirmed result.
 - **Trust & Privacy Anxieties:** Worried her classmates, lecturers, or family might glimpse a sensitive SMS or web screen over her shoulder. Distrusts systems that feel punitive or linked to automatic admission cancellation.
-- **UX Implications:** Step-by-step plain-English status timeline; transparent fee breakdown before checkout; *"Verifying payment…"* recovery state for flaky redirects; privacy-safe SMS (*"You have a new update on Ally Care"*); mobile-first 360px layout with small image/JS payload; clear plain-English explanation of presumptive positives & confirmatory testing.
+- **UX Implications:** Step-by-step plain-English status timeline; transparent fee breakdown before checkout; *"Verifying payment…"* recovery state for flaky redirects; privacy-safe SMS (*"You have a new update on AP Care"*); mobile-first 360px layout with small image/JS payload; clear plain-English explanation of presumptive positives & confirmatory testing.
 
 #### `PER-STU-02` — Tunde Bello *(Transfer / Accessibility Focus)*
 - **Context:** Direct-entry student who transferred institutions (manual eligibility edge case). Uses larger font scaling and screen-reader assistance on Android, occasionally borrowing a campus library desktop.
@@ -53,7 +53,7 @@
 ### 2.2 Laboratory Portal Personas (`LAB`)
 
 #### `PER-LAB-01` — Chidi Eze *(Lab Check-In & Collection Officer)*
-- **Context:** Front-desk and collection-room coordinator at an independent MLSCN-verified diagnostic laboratory handling campus batches alongside walk-in non-Ally Care patients. Works during busy 8am–2pm surges on a shared terminal.
+- **Context:** Front-desk and collection-room coordinator at an independent MLSCN-verified diagnostic laboratory handling campus batches alongside walk-in non-AP Care patients. Works during busy 8am–2pm surges on a shared terminal.
 - **Goals:** Quickly check in scheduled students, confirm identity accurately, assign a pseudonymised specimen ID (no student names on tubes!), flag rejected/insufficient specimens with clear reason codes, and keep queues moving fairly.
 - **Pain Points:** Students arriving without appointments; slow desktop tables loading 5,000 rows; accidentally mixing up two students with similar names; unclear recollection rules.
 - **Trust & Privacy Anxieties:** Wants clear separation between his check-in desk duties and clinical result entry/authorisation so he isn't blamed for medical sign-off errors.
@@ -63,7 +63,7 @@
 - **Context:** Senior Medical Laboratory Scientist holding verified practising credentials. Responsible for supervising preliminary assay runs, exercising dual-control sign-off, referring presumptive positives to a partner GC-MS / LC-MS/MS reference lab, and issuing traceable amendments if a transcription error occurs.
 - **Goals:** Protect professional licence and clinical accuracy; ensure no preliminary positive is ever miscommunicated as a definitive diagnosis; maintain clean chain-of-custody records and fast turnaround within SLA; review team QC metrics without spreadsheet chaos.
 - **Pain Points:** Pressure to rush results before confirmatory verification; systems that let junior staff overwrite signed results without history; missing practitioner licence tracking.
-- **Trust & Privacy Anxieties:** Deeply cautious about medical liability and platform overreach—must trust that Ally Care never modifies or releases unapproved results.
+- **Trust & Privacy Anxieties:** Deeply cautious about medical liability and platform overreach—must trust that AP Care never modifies or releases unapproved results.
 - **UX Implications:** Dedicated authorisation workbench clearly separated from entry queue; unmissable **Presumptive Positive → Confirmatory Referral Required** workflow badges; immutable correction modal capturing reason + original value diff; explicit credential currency indicator.
 
 ---
@@ -91,7 +91,7 @@
 
 ---
 
-### 2.4 Ally Care Operations Console Personas (`OPS`)
+### 2.4 AP Care Operations Console Personas (`OPS`)
 
 #### `PER-OPS-01` — Segun Adeola *(Operations & Onboarding Specialist)*
 - **Context:** Coordinates institution onboarding, partner lab verification, programme rule drafting, slot capacity adjustments, and stuck-workflow exceptions (e.g., mismatched rosters, stalled confirmatory referrals, SMS delivery failures).

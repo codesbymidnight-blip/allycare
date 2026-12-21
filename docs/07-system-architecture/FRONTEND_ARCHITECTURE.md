@@ -1,4 +1,4 @@
-# Ally Care — Frontend Architecture
+# AP Care — Frontend Architecture
 
 | Field | Value |
 |---|---|
@@ -44,7 +44,7 @@ apps/web/src/
 │   ├── (student)/student/           # 1. Student Portal (SCR-STU-01..10 — Mobile bottom nav)
 │   ├── (lab)/lab/                   # 2. Laboratory Portal (SCR-LAB-01..09 — #272968 sidebar)
 │   ├── (university)/university/     # 3. University Dashboard (SCR-UNI-01..08 — Light exec shell)
-│   ├── (ops)/ops/                   # 4. Ally Care Operations Console (SCR-OPS-01..10 — Tower shell)
+│   ├── (ops)/ops/                   # 4. AP Care Operations Console (SCR-OPS-01..10 — Tower shell)
 │   └── (qa)/qa/                     # 5. Quality & Audit Workspace (SCR-QA-01..07 — Neutral rail)
 ├── components/
 │   ├── ui/                          # Primitives: AC-BTN, AC-INPUT, AC-BADGE, AC-TABLE, AC-MODAL, AC-ALERT

@@ -1,151 +1,151 @@
-# Ally Care — Name & Trademark Conflict Risk Assessment
+# AP Care — Comparative Naming & Trademark Risk Assessment
 
 | Field | Value |
 |---|---|
 | **Document ID** | `MKT-005` |
-| **Status** | `DRAFT — PENDING REVIEW` (**CRITICAL BLOCKER: `DEC-001` = `BLOCKED`**) |
-| **Version** | `1.0.0` |
+| **Status** | `PROPOSED — PENDING CAC & TRADEMARK CLEARANCE` (`DEC-001` updated from legacy `Ally Care` `BLOCKED` status) |
+| **Version** | `2.0.0` |
 | **Last Updated** | `2026-12-21` |
 | **Owner** | Ally Partners — Founder / Legal & Brand Clearance |
-| **Source References** | `SRC-001` (Section 1), `SRC-002`, `EXT-025`–`EXT-029` |
-| **Dependencies** | [`RESEARCH_SOURCE_REGISTER.md`](RESEARCH_SOURCE_REGISTER.md), [`source-register.md`](../00-foundation/source-register.md) |
+| **Source References** | `SRC-001` (Section 1), `SRC-002`, `EXT-025`–`EXT-037` |
+| **Dependencies** | [`RESEARCH_SOURCE_REGISTER.md`](RESEARCH_SOURCE_REGISTER.md), [`source-register.md`](../00-foundation/source-register.md), [`DECISION_REGISTER.md`](../14-governance/DECISION_REGISTER.md) |
 
 > [!CAUTION]
-> **DO NOT FILE TRADEMARKS, INCORPORATE UNDER `Ally Care`, PURCHASE FINAL BRAND DOMAINS, PUBLISH APP-STORE LISTINGS, OR PRINT SIGNAGE** until formal Nigerian IP counsel completes live CAC and Nigerian Trademarks Registry searches and the founder resolves **`DEC-001`**. This assessment is **business/research risk analysis only — NOT legal advice**.
+> **DO NOT FILE FINAL TRADEMARKS, INCORPORATE, PURCHASE FINAL BRAND DOMAINS, PUBLISH APP-STORE LISTINGS, OR PRINT SIGNAGE** until formal Nigerian IP counsel completes live CAC and Nigerian Trademarks Registry searches (Nice Classes 35, 36, 42, 44) and the founder approves **`DEC-001`**. This assessment is **evidence-based business and desk-research risk analysis only — NOT legal advice**.
 
 ---
 
 ## 1. Executive Verdict
 
-- **Verified External Conflict:** Public sources confirm an active Nigerian digital health and financial-protection brand operating under **`ALLYCare`** (also styled **`ALLY Care`**), operated by **BAS Technologies Limited** (part of **BAS Group**, whose financial arm **BAS Financial Services Limited** is publicly referenced as a SEC-licensed Fund & Portfolio Manager) alongside **`ALLY Healthcare Limited`**, an **NHIA-accredited HMO** (`allyhealthcare.ng`) and Google Play Store listing **`ALLY: Save, Invest & Protect` / `AllyCare`** (`EXT-025`–`EXT-028`).
-- **Overall Conflict Severity:** **HIGH (`RSK-001`)**. Same country (Nigeria), overlapping healthcare/protection domain, identical core phonetic/visual string (`ALLY CARE` vs. `ALLYCare` / `ALLY Care`), and active mobile app + HMO footprint.
-- **Recommended Posture (`DEC-001` — `BLOCKED`):** **Retain "Ally Care" strictly as an INTERNAL WORKING NAME** during pre-development documentation, commission **urgent CAC + Nigerian Trademarks Registry + IP counsel clearance**, and prepare **criteria/pathways for a modified or distinct alternative brand name** if counsel confirms unacceptable infringement, passing-off, or confusion risk. **Never declare the name legally available.**
+Following external Nigerian and global naming research comparing the founder's three candidate conventions against the legacy `SRC-001` name (`Ally Care`), this assessment **recommends adopting `AP Care`** (endorsed as **`AP Care — an Ally Partners platform`**) as the canonical working product name, **pending formal CAC and Nigerian Trademarks Registry clearance**.
+
+| Candidate Name | Verdict | Key Reason |
+|---|---|---|
+| **`AP Care`** *(proposed entity: `AP Care Health Technologies Limited`)* | **`RECOMMENDED (PROPOSED)`** | Zero active Nigerian healthcare/diagnostics platforms found named `AP Care`. Eliminates the direct `ALLYCare` / `ALLY Healthcare` (BAS Group) conflict. 7 characters — fits Nigeria's **11-character SMS Sender ID limit**. Scales beyond campus screening. |
+| **`ap Care - App`** | **`REJECTED`** | Inconsistent mixed casing (`ap`), informal `- App` suffix contradicts the **mobile-first responsive web + selective PWA** architecture (`DEC-012`), and undermines credibility with Vice-Chancellors, Bursars, and MLSCN laboratories. |
+| **`Ally Partner Care`** *(or `Ally Partners Care`)* | **`REJECTED`** | Web searches for `"Ally Partner Care" healthcare Nigeria` **still route directly to BAS Group's `ALLYCare` / `ALLY Healthcare Limited`** (`allyhealthcare.ng`). High residual trademark, passing-off, and student confusion risk. 17–18 chars exceeds the 11-char SMS Sender ID limit. |
+| **`Ally Care`** *(legacy `SRC-001` working name)* | **`SUPERSEDED / REJECTED`** | Direct, high-risk conflict with active Nigerian brand **`ALLYCare` / `ALLY Care`** (BAS Technologies Limited / BAS Group) and **`ALLY Healthcare Limited`** (`allyhealthcare.ng`, NHIA-accredited HMO). |
 
 ---
 
-## 2. Side-by-Side Entity Comparison
+## 2. Background: Why Legacy `Ally Care` Was Superseded
 
-| Dimension | Proposed New Venture (`SRC-001`) | Verified Existing Nigerian Brand (`EXT-025`–`EXT-028`) | Overlap Level |
+Public research confirmed an active Nigerian digital health and financial-protection brand operating under **`ALLYCare`** (also styled **`ALLY Care`**), operated by **BAS Technologies Limited** (part of **BAS Group**, whose financial arm **BAS Financial Services Limited** is publicly referenced as a SEC-licensed Fund & Portfolio Manager) alongside **`ALLY Healthcare Limited`**, an **NHIA-accredited HMO** (`allyhealthcare.ng`) with a Google Play listing **`ALLY: Save, Invest & Protect` / `AllyCare`** (`EXT-025`–`EXT-028`).
+
+| Dimension | Legacy Working Name (`SRC-001`) | Existing Nigerian Brand (`EXT-025`–`EXT-028`) | Conflict Severity |
 |---|---|---|---|
-| **Brand Name** | `Ally Care` (working name) | `ALLYCare` / `ALLY Care` | **CRITICAL (Identical words / phonetics)** |
-| **Proposed / Active Legal Entity** | `Ally Care Health Technologies Limited` (proposed, unverified CAC) | `BAS Technologies Limited` (platform) & **`ALLY Healthcare Limited`** (NHIA-accredited HMO); affiliated with `BAS Financial Services Limited` (SEC-licensed Fund & Portfolio Manager) | **HIGH (`ALLY` + `Health/Care`)** |
-| **Parent Group** | Ally Partners | BAS Group | Distinct parent; shared consumer keyword |
-| **Jurisdiction** | Nigeria (tertiary institutions first) | Nigeria | **Identical market** |
-| **Core Offering** | Multi-tenant digital healthcare & screening coordination platform (students, labs, universities, split payments) | Digital savings, investment & healthcare protection platform; NHIA-accredited HMO services | **HIGH (Healthcare + digital payments/protection)** |
-| **Known Domain / App Presence** | Not yet registered/cleared | `allyhealthcare.ng` (HMO); Google Play app `ALLY: Save, Invest & Protect` / `AllyCare` | **HIGH (Direct search & store collision)** |
-| **Wordmark Style** | Two-tone Indigo `#3B3E95` + Teal `#54C1C9` | Active consumer-facing digital brand | Visual assets distinct, verbal mark identical |
+| **Brand Name** | `Ally Care` | `ALLYCare` / `ALLY Care` | **CRITICAL (Identical words / phonetics)** |
+| **Legal Entity** | `Ally Care Health Technologies Limited` (proposed) | `BAS Technologies Limited` & `ALLY Healthcare Limited` (NHIA HMO) | **HIGH (`ALLY` + `Health/Care`)** |
+| **Jurisdiction** | Nigeria | Nigeria | **Identical market** |
+| **Sector** | Multi-tenant digital healthcare & screening coordination | Digital savings, investment & healthcare protection / HMO | **HIGH (Healthcare + digital payments)** |
+| **Known Digital Presence** | Not yet registered | `allyhealthcare.ng`; Google Play `ALLY: Save, Invest & Protect` / `AllyCare` | **HIGH (Direct search & store collision)** |
+
+Using `Ally Care` or `Ally Partner Care` exposes the venture to **CAC name-reservation rejection, Nice Class 35/36/42/44 trademark opposition, passing-off risk, misdirected student health queries (NDPA risk), and app-store collisions**.
 
 ---
 
-## 3. Seven-Angle Risk Assessment
+## 3. Comparative Evaluation of the Three Candidate Conventions
 
-### 3.1 Trademark Risk (Nigeria Trademarks Registry — Nice Classes 35, 36, 42, 44)
-- **Risk Rating:** **CRITICAL**
-- **Analysis:** Relevant Nigerian Nice Classification classes for a multi-tenant healthcare coordination and payment platform span:
-  - **Class 35:** Business administration, marketplace coordination, online booking facilitation.
-  - **Class 36:** Financial/payment coordination and wallet/protection adjacent services *(especially sensitive given BAS Group's SEC-licensed financial arm and savings/protection offering)*.
-  - **Class 42:** Software as a Service (SaaS), cloud platform design, hosting, technology coordination.
-  - **Class 44:** Medical, health, diagnostic coordination, and healthcare services *(directly overlapping `ALLY Healthcare Limited`'s HMO/health positioning)*.
-- **Key Limitation:** **No live Nigerian Trademarks Registry search has been conducted** (`EXT-029`). Only qualified Nigerian IP counsel can pull pending/registered marks, opposition deadlines, and exact specifications across Classes 35, 36, 42, and 44 (and assess common-law **passing-off** exposure regardless of registration status).
+### 3.1 Weighted Scoring Matrix
 
-### 3.2 Corporate Affairs Commission (CAC) Name Availability
-- **Risk Rating:** **HIGH**
-- **Analysis:** The proposed entity **`Ally Care Health Technologies Limited`** shares the dominant prefix **`Ally Care`** / **`Ally`** with **`ALLY Healthcare Limited`**, raising material risk of CAC name-reservation rejection for similarity or misleading association with an existing NHIA-accredited healthcare company.
-- **Key Limitation:** **CAC availability cannot be declared cleared.** Only a live CAC Public Search and formal name-reservation filing via an accredited corporate lawyer/agent can confirm registrability — and note that CAC registration **never** confers trademark immunity against passing-off or Trademarks Act claims.
+Weights reflect AP Care's Nigerian tertiary-institution B2B2C context, bootstrapped posture, and web-first architecture (`DEC-012`). Scale: `1` (Poor / High Risk) to `5` (Strong / Low Risk).
 
-### 3.3 Domain Availability (`.ng`, `.com.ng`, `.com`)
-- **Risk Rating:** **HIGH**
-- **Analysis:** `allyhealthcare.ng` is already confirmed active (`EXT-026`). Even if exact variants like `allycare.ng`, `allycare.com.ng`, `allycarehealth.ng`, or `useallycare.com` appear unallocated or parked, **purchasing a domain closely mirroring an active Nigerian healthcare brand amplifies confusion and cybersquatting/UDRP/.ng dispute exposure**.
-- **Required Action:** Run formal registrar WHOIS/availability checks for both working-name diagnostics and **distinct alternative candidates** — do **not** invest in final primary domains or email infrastructure (`@allycare.ng`) before `DEC-001` clears.
-
-### 3.4 Social Media Naming
-- **Risk Rating:** **MEDIUM–HIGH**
-- **Analysis:** Consistent, unambiguous handles across LinkedIn, X (Twitter), Instagram, Facebook, and YouTube are essential for university trust and student support verification. Collisions with `@allycare`, `@allyhealthcare`, or similar handles expose students to impersonation/phishing risks — particularly dangerous when students submit personal details or screening payments.
-
-### 3.5 Customer Confusion (Students, Parents, Universities & Partner Labs)
-- **Risk Rating:** **CRITICAL**
-- **Analysis:** Imagine a Nigerian university student or parent searching Google for *"Ally Care Nigeria"*, *"Ally Care health login"*, or *"Ally Care HMO"*:
-  - Parents and university bursars may mistakenly believe Ally Care is backed by **BAS Group** / **ALLY Healthcare Limited** (NHIA HMO) — or assume student screening fees are covered under an ALLY HMO plan.
-  - Conversely, students encountering a drug-screening notice from "Ally Care" may contact **ALLY Healthcare Limited's** support desk or submit sensitive health questions to the wrong organisation — creating **NDPA data-breach/misdirected-complaint risk**.
-  - Institutional procurement officers conducting due diligence will immediately discover the existing `ALLYCare` / `ALLY Healthcare` footprint and question legal standing.
-
-### 3.6 App-Store Naming Collision
-- **Risk Rating:** **HIGH**
-- **Analysis:** Google Play already indexes **`ALLY: Save, Invest & Protect` / `AllyCare`** (`EXT-027`). If Ally Care ever ships companion mobile apps (or PWA store wrappers), near-identical app titles and search keywords risk:
-  - Students downloading the **wrong app** during peak admission-screening windows;
-  - Negative misattributed reviews harming both brands;
-  - Store metadata/trademark takedown complaints.
-
-### 3.7 Brand Differentiation & Future Parent-Brand Architecture
-- **Risk Rating:** **MEDIUM–HIGH**
-- **Analysis:** Even though Ally Care's **visual identity** (`#3B3E95` Deep Indigo folded-ribbon cross, `#54C1C9` teal, `Coordinated Campus Healthcare`) is visually distinct in design files (`SRC-002`), **verbal recall dominates procurement, word-of-mouth, SMS notifications, and student WhatsApp groups**. Sharing the exact brand name *"Ally Care"* with an active Nigerian health-finance brand undermines Ally Partners' ability to own an unmistakable category position across ~750+ tertiary institutions and later expand into occupational/wellness markets.
+| Criterion | Weight | `AP Care` | `ap Care - App` | `Ally Partner Care` |
+|---|---:|---:|---:|---:|
+| **Nigerian Trademark / BAS Group Separation** | 30% | **4.5** *(1.35)* | **4.0** *(1.20)* | **1.5** *(0.45)* |
+| **Institutional Credibility (VCs, Bursars, MLSCN Labs)** | 20% | **4.5** *(0.90)* | **1.5** *(0.30)* | **4.0** *(0.80)* |
+| **Customer / Student Search & Recall Clarity** | 15% | **4.0** *(0.60)* | **2.5** *(0.38)* | **2.0** *(0.30)* |
+| **Operational Fit (11-Char SMS Sender ID, Headers, Signage)** | 15% | **5.0** *(0.75)* | **2.0** *(0.30)* | **2.0** *(0.30)* |
+| **Web/PWA & Multi-Programme Scalability** | 10% | **5.0** *(0.50)* | **1.5** *(0.15)* | **3.5** *(0.35)* |
+| **Design Continuity with `SRC-002` Two-Part Wordmark** | 10% | **5.0** *(0.50)* | **2.0** *(0.20)* | **3.0** *(0.30)* |
+| **Weighted Total (out of `5.00`)** | **100%** | **`4.60`** | **`2.53`** | **`2.50`** |
 
 ---
 
-## 4. Risk Matrix Summary
+### 3.2 Candidate 1 — `AP Care` (`RECOMMENDED / PROPOSED`)
 
-| Angle | Severity | Likelihood | Residual Action Gate |
-|---|---|---|---|
-| Trademark (Classes 35, 36, 42, 44) & Passing-Off | Critical | High (Pending Search) | Nigerian IP Counsel Registry Search |
-| CAC Incorporation Name Similarity | High | High (Pending Search) | CAC Reservation Filing (Attorney) |
-| Domain Availability (`.ng`, `.com.ng`, `.com`) | High | High | Registrar Check (Hold Final Purchase) |
-| Social Media Handle Clarity & Phishing Risk | Medium–High | High | Handle Audit Post-Clearance |
-| Customer / University / Bursary Confusion | Critical | Very High | Rebrand Strongly Evaluated |
-| App-Store Search Collision (`AllyCare`) | High | High | Play Store / App Store Conflict Check |
-| Verbal Brand Differentiation | Medium–High | High | Brand Architecture Decision (`DEC-001`) |
+#### Nigerian Market Check (`EXT-030`, `EXT-031`, `EXT-035`)
+- **Direct Conflicts:** **Zero** active Nigerian healthcare, laboratory-coordination, or diagnostics platforms found operating under `AP Care` or `APCare`.
+- **Closest Nigerian Names Reviewed (All Visually & Phonetically Distinct):**
+  - *Apline Group / Apline Care Energy (`aplinegroup.com`):* Lagos-based healthcare & clean-energy infrastructure group (distinct word *Apline*).
+  - *ASCARE (`ascare.ng`):* Lagos in-home elderly care agency (*Arise and Shine*).
+  - *AlphaCare (`alphacare.ng`):* Nigerian telemedicine platform.
+  - *CARE Nigeria (`carenigeria.org`):* International humanitarian NGO headquartered in Abuja.
+  - *APC Cares (`apccares.org`):* Grassroots community support initiative linked to Nigeria's All Progressives Congress (APC).
+
+> [!WARNING]
+> **MANDATORY NIGERIAN ACRONYM RULE:** **NEVER abbreviate `AP Care` to standalone `APC`**. In Nigeria, `APC` immediately denotes the **All Progressives Congress** ruling political party and its **`APC Cares`** (`apccares.org`) initiative. Campus healthcare coordination must remain visibly non-partisan. Always write **`AP Care`** in two words (`APCare` only where spaces are technically disallowed, such as domains or social handles).
+
+#### Global App-Store & Non-Nigerian Findings (`EXT-033`)
+Desk research identified small, non-Nigerian or niche health/utility apps sharing similar strings globally:
+- **`AP-Care`** (Google Play) — preconception / trying-to-conceive companion app.
+- **`AP Care Companion Program`** (Google Play) — nurse educational session tracker.
+- **`ApCare`** (Apple App Store) — utility/lifestyle app by an individual developer (`Tran Hoang Huy`).
+- **`Aptcare`** (Google Play / App Store) — care-home management app (`Apt Care Limited`).
+- **`AP Medcare`** (Google Play / App Store) — online pharmacy and telehealth app.
+
+**Assessment:** None appear to operate in Nigerian tertiary healthcare coordination. Because **AP Care** launches as a **mobile-first responsive web platform with selective PWA enhancements** (`DEC-012`), these global app listings do **not** block Nigerian web launch. If native mobile apps are published in a future phase, use a disambiguated store title such as **`AP Care — Campus Health`** or **`AP Care by Ally Partners`**.
+
+#### Domain & Sender ID Fit (`EXT-034`)
+- Public search indexing found **no active competing websites** resolving on `apcare.com`, `apcare.ng`, or `apcare.com.ng`. *(Live accredited registrar/WHOIS verification by the founder is still mandatory before purchase.)*
+- **`AP Care`** is **7 characters** — comfortably inside Nigeria's **11-character alphanumeric SMS Sender ID limit** (critical for appointment reminders, verification notices, and support updates).
+- Clean two-part wordmark preserves `SRC-002` visual structure (`AP` in Deep Indigo `#3B3E95`, `Care` in Turquoise Teal `#54C1C9` on display / solid Deep Indigo `#3B3E95` in functional UI).
 
 ---
 
-## 5. Clearance Decision Pathway (`DEC-001` — `BLOCKED`)
+### 3.3 Candidate 2 — `ap Care - App` (`REJECTED`)
+
+- **Casing Defect:** Lowercase `ap` paired with capitalised `Care` and hyphenated `- App` reads as a developer placeholder rather than an institutional healthcare coordination platform.
+- **Architectural Mismatch:** Embedding `- App` implies a mandatory app-store download, contradicting `DEC-012` (mobile-first web + selective PWA to minimise installation barriers on budget Android phones).
+- **Credibility Impact:** Weakens positioning before university Senates, Vice-Chancellors, Bursars, and MLSCN-licensed laboratory directors.
+
+---
+
+### 3.4 Candidate 3 — `Ally Partner Care` / `Ally Partners Care` (`REJECTED`)
+
+- **Direct Search & Brand Collision (`EXT-032`):** Searching `"Ally Partner Care" healthcare Nigeria` **returns BAS Group's `ALLYCare` / `ALLY Healthcare Limited` (`allyhealthcare.ng`) as the primary match**. Adding the descriptive word `"Partner"` between `"Ally"` and `"Care"` does **not** reliably prevent confusion or trademark/passing-off challenges in Nigeria.
+- **Also Note Other "Ally" Entities in Nigeria (`EXT-036`):** *First Ally Group* (financial services), *Ally Consulting*, and *African Ally* further crowd the word `"Ally"` in Nigerian corporate searches.
+- **Length & UX Drawbacks:** 17–18 characters — exceeds Nigeria's 11-char SMS Sender ID limit and wraps awkwardly inside mobile navbars, receipts, and signage totems.
+- **Proper Place for `Ally Partners`:** Retain **Ally Partners** strictly as the **parent/endorsement brand** (*"AP Care — an Ally Partners platform"*), keeping product search/recall cleanly separated.
+
+---
+
+## 4. Seven-Angle Risk Summary for `AP Care` (`DEC-001`)
+
+| Angle | `AP Care` Risk | Required Next Action |
+|---|---|---|
+| **Trademark (Nice Classes 35, 36, 42, 44)** | **Low–Medium** *(no active Nigerian conflict found; global niche apps exist)* | Live Nigerian Trademarks Registry search & passing-off opinion by qualified IP counsel. |
+| **CAC Name Availability** | **Low–Medium** *(no Nigerian `AP Care` company indexed)* | Formal CAC availability check & reservation for `AP Care Health Technologies Limited` via corporate counsel. |
+| **Domain Triad (`.ng`, `.com.ng`, `.com`)** | **Low–Medium** *(no active indexed sites found)* | Live registrar WHOIS check; hold final purchase until `DEC-001` receives counsel clearance. |
+| **Social Media Handle Clarity** | **Medium** *(check `@apcare`, `@apcareng`, `@apcarehealth`)* | Audit handle availability post-clearance; avoid any `@apc*` abbreviation! |
+| **Customer / Political Confusion** | **Low** *(when full `AP Care` is used)* / **High if abbreviated to `APC`** | Enforce strict style rule: **never abbreviate to standalone `APC`**. |
+| **App-Store Naming Collision** | **Low** *(web/PWA MVP)* / **Medium** *(future native apps)* | Use `AP Care — Campus Health` or `AP Care by Ally Partners` if publishing native store listings later. |
+| **Brand Differentiation** | **High Strength** *(concise, memorable, scales past campuses)* | Update wordmark artwork from `Ally Care` → `AP Care` during `DEC-009` SVG vectorisation. |
+
+---
+
+## 5. Clearance Decision Pathway (`DEC-001`)
 
 ```mermaid
 flowchart TD
-    Start["DEC-001: BLOCKED\nInternal Working Name: Ally Care"]
-    Counsel["Step 1: Engage Nigerian IP / Corporate Counsel\n• Live Trademarks Registry Search (Classes 35, 36, 42, 44)\n• CAC Name Availability Assessment\n• Passing-Off Opinion vs BAS Group / ALLY Healthcare"]
-    Check{"Counsel Clearance Outcome?"}
-    Clear["Low Risk / Cleared\n(Unlikely given active ALLYCare\n& ALLY Healthcare in Nigeria)"]
-    Cond["Moderate Risk\n(e.g., coexistence or strong\nmodifier required)"]
-    Block["High / Unacceptable Conflict\n(Expected precautionary path)"]
-    Alt["Step 2: Execute Alternative Brand Selection\n• Retain Ally Partners as parent group\n• Rename product + operating entity\n• Update vector masters & brand tokens\n• Keep palette (#3B3E95 / #54C1C9 / #7A6FB8)"]
-    Approve["Step 3: Founder Signs DEC-001 APPROVED\n• Reserve CAC + Trademarks + Domains\n• Unblock Public Launch Assets"]
+    Research["Completed Desk Research:\nAP Care (4.60/5) beats ap Care - App (2.53)\nand Ally Partner Care (2.50)"]
+    Counsel["Step 1: Engage Nigerian IP / Corporate Counsel\n• Live CAC check: AP Care Health Technologies Ltd\n• Trademarks Registry search (Classes 35, 36, 42, 44)\n• Verify no conflict with Apline / AlphaCare / APC Cares"]
+    Domains["Step 2: Live Registrar Check\n• apcare.ng, apcare.com.ng, apcare.com\n• Social handles (avoid @apc*!)"]
+    Gate{"Cleared by Counsel?"}
+    Approved["DEC-001: APPROVED\n• Incorporate & file trademarks\n• Purchase domains\n• Execute DEC-009 SVG vector redraw (AP Care)"]
+    Fallback["Fallback:\nExplore coined non-acronym name\nunder Ally Partners"]
 
-    Start --> Counsel --> Check
-    Check --> Clear --> Approve
-    Check --> Cond -->|"Evaluate cost/confusion vs clean rename"| Alt
-    Check --> Block --> Alt --> Approve
+    Research --> Counsel --> Domains --> Gate
+    Gate -->|"Yes"| Approved
+    Gate -->|"No / Objection"| Fallback
 ```
 
 ---
 
-## 6. Alternative Naming Pathways & Selection Criteria
+## 6. Immediate Action Items
 
-Because `SRC-002`'s visual palette (`#3B3E95`, `#54C1C9`, `#7A6FB8`, `#272968`, `#333333`, `#F4F7FB`) and ribbon-cross motif carry **strong equity independent of the string `"Ally Care"`**, Ally Partners can protect engineering and design continuity while preparing for a clean rename if required.
-
-### 6.1 Three Strategic Options for Founder Consideration
-
-| Option | Approach | Pros | Cons / Risks |
-|---|---|---|---|
-| **Option A — Distinct Product Brand (Under Ally Partners)** | Invent a completely distinct, trademark-clean product name (with no `"Ally"` or `"Care"` collision) while keeping **`Ally Partners`** as the parent holding/sponsor name. | Lowest confusion, strongest long-term trademark ownership across Nigeria & West Africa, zero app-store/WhatsApp mix-up, clean `.ng`/`.com` domains. | Requires regenerating wordmark text and updating brand strings in docs/UI prior to launch (low cost **now** pre-code; high cost post-launch). |
-| **Option B — Modified Prefix/Descriptor Retaining `"Ally"`** | Add a distinctive coined qualifier (e.g., `[Distinct Word] by Ally Partners` — keeping `Ally` strictly as an endorsement line, *not* `Ally Care`). | Retains subtle parent-group continuity. | Still risks search/student confusion if `"Ally"` sits prominently beside `"health"` or `"care"`. Needs strict IP counsel opinion. |
-| **Option C — Coexistence / Narrow Specification Filing (`Ally Care`)** | Attempt to register `Ally Care` narrowly for campus screening software or negotiate a coexistence letter with BAS Group. | Zero doc/logo wordmark churn. | **High risk:** Coexistence negotiations are slow, uncertain, often expensive, and do **not** stop real-world student confusion or WhatsApp/Google collisions. Not recommended as primary assumption. |
-
-### 6.2 Screening Criteria for Any Candidate Alternative Name
-
-Any replacement brand name evaluated under `DEC-001` must pass all 8 gates **before** final adoption:
-1. **Zero phonetic/visual overlap** with `ALLYCare`, `ALLY Healthcare`, Nigerian HMOs, NDLEA/FME agencies, or top local diagnostics (`Healthtracka`, `MyMedicalBank`, `MyLabScope`, `SYNLAB`, `Afriglobal`, `BeaconHealth`, `Helium`, `Reliance`, `Clafiya`).
-2. **Non-punitive, dignified tone** appropriate for student health & welfare (avoid words like *DrugTest*, *Check*, *Verify*, *Catch*, *ScreenOut*, *Discipline*, *Enforce*).
-3. **Future-proof beyond campus drug screening** (works equally well for wellness, infectious disease, occupational, and pre-employment screening).
-4. **Nigerian Trademarks Registry clearance** across Nice Classes **35, 36, 42, and 44** by qualified IP counsel.
-5. **CAC entity availability** for proposed operating company registration.
-6. **Clean domain triad availability** (`.ng`, `.com.ng`, and `.com` checked live via accredited registrar).
-7. **Clean social handle & app-store search check** across Google Play, Apple App Store, LinkedIn, X, and Instagram.
-8. **Design compatibility** — reads crisply beside the `SRC-002` geometric folded-ribbon mark (in vector master rebuild under `DEC-009`) and preserves the supplied palette untouched.
-
----
-
-## 7. Immediate Pre-Development Action Items
-
-1. **Keep using `Ally Care` strictly as an internal working label** in technical/governance specs — clearly tagged with the `DEC-001` blocker where external-facing assets are discussed.
-2. **Do not** register final domains, social accounts, print indoor signage (`SRC-002-06`), or hardcode `"Ally Care"` irreversibly into future database schemas, API routes, or email senders (store display brand name as configuration).
-3. **Instruct qualified Nigerian IP/corporate counsel** to deliver written CAC + Trademarks Registry (Classes 35, 36, 42, 44) + passing-off opinion.
-4. **Shortlist 5–8 clean alternative brand names** in parallel so `DEC-001` resolution does not delay software development.
+1. **Adopt `AP Care`** as the canonical working product name across the documentation suite *(this update completes the repository transition while preserving `SRC-001`/`SRC-002` originals untouched)*.
+2. **Enforce Naming Hygiene:** Always render **`AP Care`** in two words; **never** use `ap Care - App`, `Ally Partner Care`, legacy `Ally Care`, or standalone `APC`.
+3. **Keep Brand Name Configurable in Code:** When Phase 1 engineering starts, store display brand name, SMS Sender ID, email sender name, and legal entity name in environment/tenant config — do not hardcode irreversibly prior to formal `DEC-001` sign-off.
+4. **Commission Formal Legal Searches:** Instruct qualified Nigerian IP/corporate counsel to clear `AP Care Health Technologies Limited` (CAC) and `AP Care` (Trademarks Registry Classes 35, 36, 42, 44) before public launch, domains, or signage fabrication.
+5. **Update Artwork in `DEC-009`:** When vectorising `SRC-002` assets into master SVGs, replace the legacy `Ally Care` wordmark text with **`AP Care`** (keeping the `#3B3E95` / `#54C1C9` / `#7A6FB8` / `#272968` palette and folded-ribbon cross identity untouched).

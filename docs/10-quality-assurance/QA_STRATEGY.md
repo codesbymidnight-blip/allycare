@@ -1,4 +1,4 @@
-# Ally Care — Quality Assurance Strategy
+# AP Care — Quality Assurance Strategy
 
 | Field | Value |
 |---|---|
@@ -10,15 +10,15 @@
 | **Source References** | `SRC-001` (Sections 1, 3, 8–12, 14–18), `SRC-002` |
 | **Dependencies** | [`../00-foundation/PROJECT_CHARTER.md`](../00-foundation/PROJECT_CHARTER.md), [`../03-product/PRODUCT_REQUIREMENTS.md`](../03-product/PRODUCT_REQUIREMENTS.md), [`../03-product/PRODUCT_SUCCESS_METRICS.md`](../03-product/PRODUCT_SUCCESS_METRICS.md), [`TEST_STRATEGY.md`](TEST_STRATEGY.md), [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) |
 
-> **Governance Note:** This document defines Ally Care's pre-development quality assurance philosophy, gates, and operating model (**`PROPOSED`** pending Founder and Tech Lead approval). It is an engineering specification — **not** clinical laboratory accreditation, ISO 15189 certification, NDPC compliance sign-off, or legal advice.
+> **Governance Note:** This document defines AP Care's pre-development quality assurance philosophy, gates, and operating model (**`PROPOSED`** pending Founder and Tech Lead approval). It is an engineering specification — **not** clinical laboratory accreditation, ISO 15189 certification, NDPC compliance sign-off, or legal advice.
 
 ---
 
 ## 1. Purpose & Scope
 
-Ally Care coordinates sensitive campus healthcare workflows across Nigerian tertiary institutions, students, and independent partner laboratories (`SRC-001` §2–3). A defect in Ally Care is not merely an inconvenience — it can expose sensitive health screening records across institutions, misrepresent a preliminary immunoassay result as a definitive diagnosis, overbook physical laboratories, corrupt multi-party financial settlements, or trigger unjust student harm.
+AP Care coordinates sensitive campus healthcare workflows across Nigerian tertiary institutions, students, and independent partner laboratories (`SRC-001` §2–3). A defect in AP Care is not merely an inconvenience — it can expose sensitive health screening records across institutions, misrepresent a preliminary immunoassay result as a definitive diagnosis, overbook physical laboratories, corrupt multi-party financial settlements, or trigger unjust student harm.
 
-This QA Strategy governs quality across all **5 workspaces** (`Student Portal`, `Laboratory Portal`, `University Dashboard`, `Ally Care Operations Console`, `Quality & Audit Workspace`), all **12 domain modules** (`M01`–`M12`), background workers, external integration adapters (PSP, SMS, email), reporting/exports, and operational readiness procedures.
+This QA Strategy governs quality across all **5 workspaces** (`Student Portal`, `Laboratory Portal`, `University Dashboard`, `AP Care Operations Console`, `Quality & Audit Workspace`), all **12 domain modules** (`M01`–`M12`), background workers, external integration adapters (PSP, SMS, email), reporting/exports, and operational readiness procedures.
 
 ---
 
@@ -85,7 +85,7 @@ In a bootstrapped startup, quality cannot rely on a large standalone QA departme
 
 Every defect logged in the issue tracker must be assigned a severity label (`P0`–`P3`), affected workspace/module, reproducibility steps (using synthetic IDs only — never real student PII), and linked `FR`/`TC` reference.
 
-| Severity | Label | Definition & Ally Care Examples | Triage / Fix Target (`PROPOSED`) | Release Impact |
+| Severity | Label | Definition & AP Care Examples | Triage / Fix Target (`PROPOSED`) | Release Impact |
 |---|---|---|---|---|
 | **`P0`** | **Critical / Blocker** | Cross-tenant data leak or IDOR; student accessing another student's result; unauthorised clinical result release; presumptive positive displayed as definitive diagnosis; automated expulsion/disciplinary action triggered; unbalanced ledger or duplicate settlement/credit; forged webhook accepted; raw PAN/CVV persisted; production/real health data discovered in non-prod/AI tool; unauthenticated bypass of MFA on privileged role. | Immediate stop-the-line containment (`< 1 hr`); hotfix / revert + root-cause post-mortem (`< 24 hrs`). | **Hard Release Blocker** (zero exceptions; halt pilot/rollout immediately if in prod). |
 | **`P1`** | **High** | Appointment overbooking under contention; expired MLSCN/practitioner credential fails to block result release; dual-control bypass on result sign-off or refund above threshold; small-group suppression (`<k`) bypassed via filters/exports; PHI/result value leaked into SMS/email/URL/logs; core workflow completely blocked with no workaround (e.g., payments stuck pending permanently). | Triage `< 4 hrs`; fix before next deployment / pilot release (`<= 2 business days`). | **Release Blocker** unless formally risk-mitigated & temporary feature-flagged off with Founder + Security sign-off (never waived for live clinical/tenant leaks). |

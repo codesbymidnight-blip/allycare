@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-This folder (`references/competitor-research/`) serves as the structured holding archive for future primary evidence snapshots (public landing-page captures, pricing-sheet exports where publicly listed, press-release PDFs, regulatory circulars, and formal IP-counsel clearance summaries) supporting Ally Care's market research documentation in [`docs/01-market-research/`](../../docs/01-market-research/).
+This folder (`references/competitor-research/`) serves as the structured holding archive for future primary evidence snapshots (public landing-page captures, pricing-sheet exports where publicly listed, press-release PDFs, regulatory circulars, and formal IP-counsel clearance summaries) supporting AP Care's market research documentation in [`docs/01-market-research/`](../../docs/01-market-research/).
 
 **Current Archive State:** No scraped HTML dumps, third-party copyrighted PDFs, or unverified screenshots have been stored here during initial project establishment. All synthesised findings live strictly in the canonical Markdown documents linked below.
 
@@ -53,7 +53,7 @@ references/competitor-research/
 
 ## 4. Evidence Collection & Compliance Rules
 
-1. **Public sources only:** Never scrape behind login walls, bypass paywalls/CAPTCHAs, or misrepresent Ally Care when requesting competitor sales demos.
+1. **Public sources only:** Never scrape behind login walls, bypass paywalls/CAPTCHAs, or misrepresent AP Care when requesting competitor sales demos.
 2. **No fabricated claims:** If pricing, SLAs, customer counts, or reviews are unavailable, record `"Not publicly disclosed"` or `"Not publicly verified in public sources reviewed"`.
 3. **Never archive personal data:** Do not place student records, CVs, personal contact numbers, or live screening data in this folder.
 4. **Separate legal advice from product specs:** Store formal legal/IP opinions with clear date, issuing firm, and privilege markings — and reflect executive status changes only via [`DECISION_REGISTER.md`](../../docs/14-governance/DECISION_REGISTER.md).

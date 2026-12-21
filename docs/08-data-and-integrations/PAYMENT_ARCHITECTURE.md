@@ -1,4 +1,4 @@
-# Ally Care — Payment Architecture & Gateway Evaluation
+# AP Care — Payment Architecture & Gateway Evaluation
 
 | Field | Value |
 |---|---|
@@ -15,7 +15,7 @@
 ## 1. Non-Negotiable Payment Architecture Rules
 
 1. **Browser Redirect Is NOT Proof of Payment (`FR-042`, `WNT-005`):** A student landing back on `/student/payments/return?reference=...&status=success` leaves the invoice in `verification_pending`. Settlement requires **cryptographically signed PSP webhook verification** and/or **server-to-server (S2S) status query** against the gateway API.
-2. **Zero Raw Cardholder Data (`NFR-017`, `WNT-005`):** All card/transfer/USSD interactions happen on the licensed PSP's **hosted checkout page** or via **dedicated virtual accounts**. Ally Care APIs reject any payload containing PAN, CVV, PIN, or expiry fields (`ERR_CARD_DATA_REJECTED`) — keeping Ally Care at minimal PCI DSS scope (`SAQ-A` posture — verify with acquirer).
+2. **Zero Raw Cardholder Data (`NFR-017`, `WNT-005`):** All card/transfer/USSD interactions happen on the licensed PSP's **hosted checkout page** or via **dedicated virtual accounts**. AP Care APIs reject any payload containing PAN, CVV, PIN, or expiry fields (`ERR_CARD_DATA_REJECTED`) — keeping AP Care at minimal PCI DSS scope (`SAQ-A` posture — verify with acquirer).
 3. **Server-Calculated Amounts Only (`FR-041`):** Clients submit `programmeVersionId` / `invoiceId` only. Pricing is computed server-side in integer **kobo (`BIGINT`)** from the effective-dated `fee_schedules` snapshot. Zero client-supplied totals are accepted.
 4. **No Hardcoded Defaults or Outcome-Linked Fees (`FR-040`, `WNT-002`, `WNT-003`):** Zero hardcoded historic AE-FUNAI fees (`₦30,000`) or `30/70` splits exist in code, migrations, or seed configs. Fees never depend on positive, negative, inconclusive, or confirmatory results.
 5. **No Premature Vendor Lock-In:** All PSPs plug into the vendor-neutral `PaymentPort` interface ([`INTEGRATION_STRATEGY.md`](INTEGRATION_STRATEGY.md)). Live gateway selection remains an **`OPEN DECISION`** pending commercial quotes and Pilot #1 institution requirements (e.g., whether TSA/Remita RRR is mandated).
@@ -29,7 +29,7 @@ sequenceDiagram
     autonumber
     actor S as Student (STU)
     participant WEB as Student Portal
-    participant API as Ally Care API
+    participant API as AP Care API
     participant DB as PostgreSQL (Tx + Ledger)
     participant PSP as Licensed Nigerian PSP
     participant W as Async Worker / Recon
@@ -109,7 +109,7 @@ Select Pilot #1's active adapter (and optional failover adapter) by scoring veri
 
 ## 5. Multi-Payer & Non-Card Funding Pathways
 
-Ally Care supports three institutional funding flows cleanly through the same `invoices` + `ledger_journals` pipeline:
+AP Care supports three institutional funding flows cleanly through the same `invoices` + `ledger_journals` pipeline:
 
 | Pathway | Mechanism | Booking Unlock Condition |
 |---|---|---|

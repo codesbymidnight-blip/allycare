@@ -1,4 +1,4 @@
-# Ally Care — File Storage Architecture & Document Security
+# AP Care — File Storage Architecture & Document Security
 
 | Field | Value |
 |---|---|
@@ -40,7 +40,7 @@
 sequenceDiagram
     autonumber
     actor U as Authenticated User
-    participant API as Ally Care API
+    participant API as AP Care API
     participant DB as PostgreSQL (file_objects)
     participant S3Q as S3 Quarantine Prefix
     participant W as Worker (file-scan + ClamAV)

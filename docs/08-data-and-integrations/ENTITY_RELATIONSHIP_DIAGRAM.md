@@ -1,4 +1,4 @@
-# Ally Care — Entity Relationship Diagrams (`DAT-002`)
+# AP Care — Entity Relationship Diagrams (`DAT-002`)
 
 | Field | Value |
 |---|---|

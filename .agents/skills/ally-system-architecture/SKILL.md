@@ -1,13 +1,13 @@
 ---
 name: ally-system-architecture
-description: "Designs and reviews Ally Care's modular monolith (ADR-001), PostgreSQL 16 + RLS multi-tenancy (ADR-002/006), Next.js/NestJS APIs (ADR-003), BullMQ outbox (ADR-005), adapter integrations (ADR-009), S3 storage (ADR-010), and ADRs."
+description: "Designs and reviews AP Care's modular monolith (ADR-001), PostgreSQL 16 + RLS multi-tenancy (ADR-002/006), Next.js/NestJS APIs (ADR-003), BullMQ outbox (ADR-005), adapter integrations (ADR-009), S3 storage (ADR-010), and ADRs."
 ---
 
-# Ally Care — System Architecture Skill
+# AP Care — System Architecture Skill
 
 ## Purpose
 
-Evolve Ally Care's technical architecture cleanly, pragmatically, and securely for a **bootstrapped Nigerian team** — keeping all 12 domain modules cohesive inside a **modular monolith**, enforcing strict server-side invariants and multi-tenant isolation, avoiding vendor lock-in, and blocking premature distributed complexity.
+Evolve AP Care's technical architecture cleanly, pragmatically, and securely for a **bootstrapped Nigerian team** — keeping all 12 domain modules cohesive inside a **modular monolith**, enforcing strict server-side invariants and multi-tenant isolation, avoiding vendor lock-in, and blocking premature distributed complexity.
 
 ## When to Use (Trigger Conditions)
 

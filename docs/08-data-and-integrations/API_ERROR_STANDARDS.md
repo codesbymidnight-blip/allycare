@@ -1,4 +1,4 @@
-# Ally Care — API Error Standards & Domain Error Registry
+# AP Care — API Error Standards & Domain Error Registry
 
 | Field | Value |
 |---|---|
@@ -21,7 +21,7 @@ All `/api/v1` error responses (HTTP `4xx` / `5xx`) use a **single, deterministic
 | `type` | `string` (URI) | Yes | Stable documentation reference URI (e.g., `https://docs.allycare.invalid/errors/ERR_SLOT_FULL` — replace host post-`DEC-001`). |
 | `title` | `string` | Yes | Short, stable, non-sensitive summary suitable for logging/debugging. |
 | `status` | `integer` | Yes | HTTP status code mirroring response header. |
-| `code` | `string` | Yes | Canonical machine-readable Ally Care error code (`ERR_*`) for frontend handling. |
+| `code` | `string` | Yes | Canonical machine-readable AP Care error code (`ERR_*`) for frontend handling. |
 | `message` | `string` | Yes | Plain-English, user-safe message (**zero PHI, zero SQL, zero stack traces, zero secret hints**). |
 | `correlationId` | `string` (UUID) | Yes | Matches `X-Correlation-Id` header so Support/QA can trace server logs securely. |
 | `timestamp` | `string` (ISO-8601 UTC) | Yes | Exact UTC server occurrence time. |
@@ -50,7 +50,7 @@ All `/api/v1` error responses (HTTP `4xx` / `5xx`) use a **single, deterministic
 
 ## 2. HTTP Status Code Matrix
 
-| HTTP Status | Meaning in Ally Care | `retryable` Default | Typical Trigger |
+| HTTP Status | Meaning in AP Care | `retryable` Default | Typical Trigger |
 |---|---|---|---|
 | `400 Bad Request` | Malformed JSON, invalid UUID/date format, missing required header (`Idempotency-Key`), or `limit > 100`. | `false` | Client payload bug |
 | `401 Unauthorized` | Missing, expired, or revoked auth token; invalid login credentials; failed PSP webhook HMAC signature. | `false` *(refresh token first)* | Unauthenticated / spoofed request |

@@ -1,4 +1,4 @@
-# Ally Care — Technical Standards & Reference Index
+# AP Care — Technical Standards & Reference Index
 
 | Field | Value |
 |---|---|
@@ -16,7 +16,7 @@
 
 ## 1. Core Data, Database & Caching Standards
 
-| Reference | Issuing Body / Project | Official Spec / Doc Topic to Consult | Where Applied in Ally Care |
+| Reference | Issuing Body / Project | Official Spec / Doc Topic to Consult | Where Applied in AP Care |
 |---|---|---|---|
 | **PostgreSQL 16 Documentation — Row Security Policies (`RLS`)** | PostgreSQL Global Development Group | `Row Security Policies`, `SET LOCAL`, `FORCE ROW LEVEL SECURITY`, `NOBYPASSRLS`, `FOR UPDATE`, `CONSTRAINT TRIGGER`, `PITR / WAL Archiving` | [`DATABASE_ARCHITECTURE.md`](../../docs/07-system-architecture/DATABASE_ARCHITECTURE.md), [`MULTI_TENANCY_ARCHITECTURE.md`](../../docs/07-system-architecture/MULTI_TENANCY_ARCHITECTURE.md) (`ADR-002`, `ADR-006`) |
 | **PgBouncer Documentation** | PgBouncer Project | Transaction pooling mode restrictions & compatibility with transaction-local `SET LOCAL` parameters | [`DATABASE_ARCHITECTURE.md`](../../docs/07-system-architecture/DATABASE_ARCHITECTURE.md) §2 |
@@ -27,7 +27,7 @@
 
 ## 2. Security, Privacy & Identity Standards
 
-| Reference | Issuing Body / Project | Official Spec / Doc Topic to Consult | Where Applied in Ally Care |
+| Reference | Issuing Body / Project | Official Spec / Doc Topic to Consult | Where Applied in AP Care |
 |---|---|---|---|
 | **OWASP ASVS (Application Security Verification Standard) v4.0.3 / v5** | OWASP Foundation | **Level 2** baseline for healthcare/financial apps: Authentication (V2), Session Management (V3), Access Control (V4), Validation/Sanitisation (V5), Cryptography (V6), Logging (V7), Files (V12) | [`AUTHENTICATION_AND_AUTHORIZATION.md`](../../docs/07-system-architecture/AUTHENTICATION_AND_AUTHORIZATION.md), [`FILE_STORAGE_ARCHITECTURE.md`](../../docs/07-system-architecture/FILE_STORAGE_ARCHITECTURE.md) |
 | **OWASP API Security Top 10 (2023)** | OWASP Foundation | BOLA/IDOR (API1), Broken Auth (API2), Property-Level AuthZ / Mass Assignment (API3), Unrestricted Resource Consumption (API4), BFLA (API5), SSRF (API7) | [`API_ARCHITECTURE.md`](../../docs/07-system-architecture/API_ARCHITECTURE.md), [`MULTI_TENANCY_ARCHITECTURE.md`](../../docs/07-system-architecture/MULTI_TENANCY_ARCHITECTURE.md) |
@@ -41,7 +41,7 @@
 
 ## 3. API, Framework & Web Platform Standards
 
-| Reference | Issuing Body / Project | Official Spec / Doc Topic to Consult | Where Applied in Ally Care |
+| Reference | Issuing Body / Project | Official Spec / Doc Topic to Consult | Where Applied in AP Care |
 |---|---|---|---|
 | **OpenAPI Specification `3.1.0`** | OpenAPI Initiative | JSON Schema 2020-12 compatibility, contract-first schema generation, security schemes, error envelopes | [`API_ARCHITECTURE.md`](../../docs/07-system-architecture/API_ARCHITECTURE.md), [`FRONTEND_ARCHITECTURE.md`](../../docs/07-system-architecture/FRONTEND_ARCHITECTURE.md) |
 | **Next.js App Router Documentation** | Vercel / Next.js | Server vs Client Components, Route Groups, Middleware/Proxy headers, CSP nonces, Web App Manifest, Service Worker integration | [`FRONTEND_ARCHITECTURE.md`](../../docs/07-system-architecture/FRONTEND_ARCHITECTURE.md), [`MOBILE_APPLICATION_DECISION.md`](../../docs/06-technology-strategy/MOBILE_APPLICATION_DECISION.md) |
@@ -54,7 +54,7 @@
 
 ## 4. Accessibility, Observability & Testing References
 
-| Reference | Issuing Body / Project | Official Spec / Doc Topic to Consult | Where Applied in Ally Care |
+| Reference | Issuing Body / Project | Official Spec / Doc Topic to Consult | Where Applied in AP Care |
 |---|---|---|---|
 | **WCAG 2.2 Level AA** | W3C WAI | Contrast (`1.4.3`, `1.4.11`), Reflow (`1.4.10`), Target Size Minimum (`2.5.8`), Accessible Authentication (`3.3.8`), Focus Not Obscured (`2.4.11`) | [`FRONTEND_ARCHITECTURE.md`](../../docs/07-system-architecture/FRONTEND_ARCHITECTURE.md), [`../../docs/05-brand-and-design/ACCESSIBILITY_GUIDELINES.md`](../../docs/05-brand-and-design/ACCESSIBILITY_GUIDELINES.md) (`NFR-014`) |
 | **OpenTelemetry Specification** | CNCF OpenTelemetry | Node.js SDK auto-instrumentation, W3C `traceparent` propagation, attribute sanitisation (stripping SQL bind params/PII) | [`OBSERVABILITY_ARCHITECTURE.md`](../../docs/07-system-architecture/OBSERVABILITY_ARCHITECTURE.md) |

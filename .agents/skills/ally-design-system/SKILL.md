@@ -1,13 +1,13 @@
 ---
 name: ally-design-system
-description: "Governs Ally Care's brand palette (SRC-002), WCAG 2.2 AA contrast extensions (DEC-008), typography, tokens, reusable UI components, logo/asset provenance, motifs, and responsive rules across all 5 workspaces."
+description: "Governs AP Care's brand palette (SRC-002), WCAG 2.2 AA contrast extensions (DEC-008), typography, tokens, reusable UI components, logo/asset provenance, motifs, and responsive rules across all 5 workspaces."
 ---
 
-# Ally Care — Design System Skill
+# AP Care — Design System Skill
 
 ## Purpose
 
-Keep Ally Care's visual identity, design tokens, component specifications, accessibility standards, and media assets cohesive, accessible (**WCAG 2.2 AA**), faithful to `SRC-002`, and visually honest — without creating unapproved source code or CSS files during pre-development.
+Keep AP Care's visual identity, design tokens, component specifications, accessibility standards, and media assets cohesive, accessible (**WCAG 2.2 AA**), faithful to `SRC-002`, and visually honest — without creating unapproved source code or CSS files during pre-development.
 
 ## When to Use (Trigger Conditions)
 

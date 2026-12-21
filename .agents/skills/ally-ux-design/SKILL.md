@@ -1,13 +1,13 @@
 ---
 name: ally-ux-design
-description: "Designs dignified, non-stigmatising, mobile-first UX flows, information architecture, user journeys, screen specifications (SCR-*), and workflow state machines across Ally Care's 5 distinct workspaces."
+description: "Designs dignified, non-stigmatising, mobile-first UX flows, information architecture, user journeys, screen specifications (SCR-*), and workflow state machines across AP Care's 5 distinct workspaces."
 ---
 
-# Ally Care — UX Design Skill
+# AP Care — UX Design Skill
 
 ## Purpose
 
-Design clear, calm, accessible, privacy-protective user experiences for Nigerian tertiary students, credentialed lab professionals, university administrators/medical units, Ally Care ops staff, and QA/audit reviewers — optimised for **budget Android phones on 3G/4G networks** and zero stigma during sensitive healthcare workflows.
+Design clear, calm, accessible, privacy-protective user experiences for Nigerian tertiary students, credentialed lab professionals, university administrators/medical units, AP Care ops staff, and QA/audit reviewers — optimised for **budget Android phones on 3G/4G networks** and zero stigma during sensitive healthcare workflows.
 
 ## When to Use (Trigger Conditions)
 

@@ -1,4 +1,4 @@
-# Ally Care — Product Strategy
+# AP Care — Product Strategy
 
 | Field | Value |
 |---|---|
@@ -16,7 +16,7 @@
 
 ## 1. Strategic Context
 
-Ally Care operates in a sensitive, policy-volatile Nigerian market as a **bootstrapped** independent company (`SRC-001` §2; `RSK-002`). Winning requires resisting two opposite traps:
+AP Care operates in a sensitive, policy-volatile Nigerian market as a **bootstrapped** independent company (`SRC-001` §2; `RSK-002`). Winning requires resisting two opposite traps:
 - **Under-engineering risk:** Launching a brittle MVP with weak tenancy, sloppy consent capture, ad-hoc payments, or poor clinical terminology invites catastrophic legal, privacy, and reputational failure.
 - **Over-engineering risk:** Building microservices, custom payment rails, owned lab facilities, or speculative multi-country features before closing one paid pilot exhausts capital.
 
@@ -28,10 +28,10 @@ Our strategy resolves this tension through **a disciplined, single-pilot modular
 
 | Pillar | Objective | Product Proof Point |
 |---|---|---|
-| **1. Trust & Governance as a Differentiator** | Make Ally Care the safest choice for risk-averse vice-chancellors, ethics boards, legal counsel, and students. | Aggregate-by-default University Dashboard, small-group suppression, explicit presumptive-vs-confirmatory states, zero automated disciplinary triggers, immutable audit logs. |
+| **1. Trust & Governance as a Differentiator** | Make AP Care the safest choice for risk-averse vice-chancellors, ethics boards, legal counsel, and students. | Aggregate-by-default University Dashboard, small-group suppression, explicit presumptive-vs-confirmatory states, zero automated disciplinary triggers, immutable audit logs. |
 | **2. Configurable Programme Engine** | Launch fast on one approved drug-screening use case without hardcoding business rules for future markets. | Versioned `Programme` entity governing service panels, eligibility rules, authorisation notices, recipient policies, confirmatory pathways, and fee schedules per contract. |
 | **3. Multi-Partner Asset-Light Network** | Scale geographically across Nigeria without owning labs or employing collection technicians. | `Provider Network` module onboarding independent MLSCN-verified laboratories with credential expiry gates, scoped service assignments, and automated payable ledger tracking. |
-| **4. Financial Precision & Outcome Neutrality** | Eliminate manual fee-splitting disputes, ghost receipts, and perverse incentives. | Immutable balanced ledger separating gross fee, taxes, gateway fees, lab payable, Ally Care fee, and institution allocation; signed webhook verification; zero outcome-linked revenue. |
+| **4. Financial Precision & Outcome Neutrality** | Eliminate manual fee-splitting disputes, ghost receipts, and perverse incentives. | Immutable balanced ledger separating gross fee, taxes, gateway fees, lab payable, AP Care fee, and institution allocation; signed webhook verification; zero outcome-linked revenue. |
 | **5. Operational Resilience Under Local Realities** | Work reliably during matriculation traffic surges and intermittent mobile connectivity. | Stateless horizontal API design, database-level booking concurrency control, asynchronous queues/read models, lightweight mobile-first Student Portal, and SMS/email retry resilience. |
 
 ---
@@ -60,7 +60,7 @@ flowchart LR
 
 ## 4. Build vs. Buy vs. Partner Strategy (`PROPOSED`)
 
-Because Ally Care is bootstrapped, custom engineering effort is reserved strictly for differentiating domain logic, tenancy, governance, and UX.
+Because AP Care is bootstrapped, custom engineering effort is reserved strictly for differentiating domain logic, tenancy, governance, and UX.
 
 | Capability Area | Decision | Rationale | Integration / Control Guardrail |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Because Ally Care is bootstrapped, custom engineering effort is reserved strictl
 
 ## 5. Competitive Moat & Defensibility (`PROPOSED`)
 
-Generic hospital/LIS software, university fee portals, and standalone diagnostic apps each solve only one slice of institutional screening. Ally Care's durable moat compounds across four layers:
+Generic hospital/LIS software, university fee portals, and standalone diagnostic apps each solve only one slice of institutional screening. AP Care's durable moat compounds across four layers:
 
 1. **Governance & Audit Credibility:** Once an institution's legal counsel, medical director, and bursary approve a digital workflow featuring aggregate small-group suppression, dual-control result authorisation, immutable corrections, and balanced fee ledgers, switching back to spreadsheets or generic tools creates unacceptable compliance friction.
 2. **Configurable Institutional Contract Engine:** Rapidly onboarding a new institution with bespoke panel rules, notice versions, fee splits, tax lines, and suppression floors—without branching code—lowers marginal onboarding cost with every signed tenant.

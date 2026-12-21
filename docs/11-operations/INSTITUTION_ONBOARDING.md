@@ -1,4 +1,4 @@
-# Ally Care — Institution Onboarding (`OPS-001`)
+# AP Care — Institution Onboarding (`OPS-001`)
 
 | Field | Value |
 |---|---|
@@ -44,7 +44,7 @@ flowchart LR
 - Confirm accredited institutional status (NUC, NBTE, or NCCE).
 - Identify named leads across **4 institutional offices**: (a) Executive Sponsor (VC/Rector/Provost or delegated DVC), (b) Director of Health Services, (c) Bursary / Finance Director, (d) ICT / Registrar Liaison.
 - Apply qualification scorecard from [`GO_TO_MARKET_STRATEGY.md`](../02-business-strategy/GO_TO_MARKET_STRATEGY.md).
-- Confirm institution understands Ally Care's boundaries: coordination only, no automatic expulsion, aggregate-default dashboard, MLSCN-verified partner labs, zero outcome-linked revenue.
+- Confirm institution understands AP Care's boundaries: coordination only, no automatic expulsion, aggregate-default dashboard, MLSCN-verified partner labs, zero outcome-linked revenue.
 
 ### Stage 2 — MOU / Service Agreement *(Human Ops + Legal Counsel)*
 - Negotiate term, pilot scope, roles, non-punitive programme commitment, liability boundaries, termination, and exit data-export rights.
@@ -121,7 +121,7 @@ Typical Nigerian tertiary-institution approvals vary widely depending on Governi
 
 ## 5. Decommissioning / Offboarding Safeguards
 
-If an institution pauses or exits Ally Care:
+If an institution pauses or exits AP Care:
 1. Disable new cohort creation and active payment links cleanly.
 2. Complete settlement of all open lab payables, institutional allocations, and pending refunds to `₦0.00` variance.
 3. Fulfil contracted data-export and statutory retention/deletion instructions under the DPA (partner labs retain mandatory clinical records independently per MLSCN/health law).

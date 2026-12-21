@@ -1,4 +1,4 @@
-# Ally Care — MVP Definition & Pilot Readiness Gates
+# AP Care — MVP Definition & Pilot Readiness Gates
 
 | Field | Value |
 |---|---|
@@ -10,13 +10,13 @@
 | **Source References** | `SRC-001` (Sections 2–4, 7–12, 14–18), `SRC-002` |
 | **Dependencies** | [`PRODUCT_SCOPE.md`](PRODUCT_SCOPE.md), [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md), [`../00-foundation/PROJECT_CHARTER.md`](../00-foundation/PROJECT_CHARTER.md) |
 
-> **Core Distinction:** Ally Care separates **"Code Complete (Synthetic Sandbox)"** from **"Live Pilot Ready"**. No live student health or screening record may be processed until every gate in Section 4 is formally signed off.
+> **Core Distinction:** AP Care separates **"Code Complete (Synthetic Sandbox)"** from **"Live Pilot Ready"**. No live student health or screening record may be processed until every gate in Section 4 is formally signed off.
 
 ---
 
 ## 1. MVP Objective
 
-Deliver the smallest **secure, auditable, clinically responsible, and financially exact** version of Ally Care capable of coordinating one institution-approved drug-screening pilot (including confirmatory referral handling) for a real Nigerian tertiary institution cohort—without cutting corners on tenant isolation, clinical safety, privacy, payment integrity, or accessibility.
+Deliver the smallest **secure, auditable, clinically responsible, and financially exact** version of AP Care capable of coordinating one institution-approved drug-screening pilot (including confirmatory referral handling) for a real Nigerian tertiary institution cohort—without cutting corners on tenant isolation, clinical safety, privacy, payment integrity, or accessibility.
 
 ---
 
@@ -27,7 +27,7 @@ Deliver the smallest **secure, auditable, clinically responsible, and financiall
 | **1. Student Portal** | Invite claim & self-registration; cohort matching; eligibility check; versioned notice/consent capture; fee summary, waiver display & PSP checkout; booking/reschedule/cancel; check-in appointment pass; status timeline; private released result view (with presumptive/confirmatory plain-English guidance); in-app/email/SMS alerts; support/dispute intake. | Waitlist auto-fill; multi-programme history switcher; WhatsApp channel; native mobile app; multi-language UI packs. | `SCR-STU-01`..`SCR-STU-10` |
 | **2. Laboratory Portal** | Assigned work queue; daily appointment roster; check-in ID verification; pseudonymised specimen ID entry & barcode label text; rejection/recollection codes; processing status & result entry (`negative`, `presumptive positive`, `invalid`, `inconclusive`); credentialed single/dual-control authorisation; confirmatory referral handoff; immutable result correction; basic QC/TAT metrics & support. | Direct LIS/HL7/FHIR auto-ingestion; offline-first barcode scanner app; automated reagent inventory tracking. | `SCR-LAB-01`..`SCR-LAB-09` |
 | **3. University Dashboard** | Overview KPIs (aggregate, freshness-labelled); cohort CSV/XLSX import & onboarding progress; programme review & institutional approval action; slot distribution overview; aggregate outcomes with small-group suppression; **role-gated, purpose-declared, audited** student-level support view; approved finance summary; admin user/audit settings. | Direct SIS/ERP SSO sync; cross-institution benchmarking; automated bulk announcement composer; custom ad-hoc BI report builder. | `SCR-UNI-01`..`SCR-UNI-08` |
-| **4. Ally Care Operations Console** | Ops overview & queue health; institution tenant onboarding; lab partner verification & credential expiry gate; programme setup & policy publishing; capacity oversight; stuck-workflow exception queue; configurable fee schedule setup; immutable balanced ledger & PSP statement reconciliation; controlled partial/full refunds (dual-control); support escalations & break-glass requests. | Automated multi-PSP failover routing; employer/pre-employment billing workflows; self-service contract PDF generator. | `SCR-OPS-01`..`SCR-OPS-10` |
+| **4. AP Care Operations Console** | Ops overview & queue health; institution tenant onboarding; lab partner verification & credential expiry gate; programme setup & policy publishing; capacity oversight; stuck-workflow exception queue; configurable fee schedule setup; immutable balanced ledger & PSP statement reconciliation; controlled partial/full refunds (dual-control); support escalations & break-glass requests. | Automated multi-PSP failover routing; employer/pre-employment billing workflows; self-service contract PDF generator. | `SCR-OPS-01`..`SCR-OPS-10` |
 | **5. Quality & Audit Workspace** | QA overview; partner credential/licence evidence review; QC/EQA evidence upload/review & TAT monitoring; rejected-specimen root-cause view; incident & CAPA register; append-only audit log explorer with filtering; compliance readiness checklist & permission-checked export requests. | Automated external regulatory filing exports; predictive anomaly ML alerts; automated SLA penalty invoicing. | `SCR-QA-01`..`SCR-QA-07` |
 
 *(Public/Auth shell `SCR-PUB-01`..`SCR-PUB-06` and shared `/account/security` MFA/session settings are mandatory in MVP.)*
@@ -76,14 +76,14 @@ Deliver the smallest **secure, auditable, clinically responsible, and financiall
 
 | Blocker ID | Launch Blocker | Required Evidence | Approving Authority |
 |---|---|---|---|
-| **BLK-01** | **Written Pilot Institution Approval** | Signed MOU/contract defining scope, approved programme policy, pricing/fee split, controller/processor roles, and designated institutional contacts. | Institution Executive & Ally Care Founder |
+| **BLK-01** | **Written Pilot Institution Approval** | Signed MOU/contract defining scope, approved programme policy, pricing/fee split, controller/processor roles, and designated institutional contacts. | Institution Executive & AP Care Founder |
 | **BLK-02** | **Legal & NDPA 2023 / NDPC GAID Review** | Written legal opinion covering lawful basis, student privacy notice, consent/authorisation wording, retention/deletion schedule, data residency/cross-border transfer, and completed DPIA. | Qualified Nigerian Legal & Privacy Counsel |
 | **BLK-03** | **Clinical & Laboratory Governance Sign-Off** | Approved screening SOPs, panel definitions, confirmatory GC-MS / LC-MS/MS referral pathway, invalid/inconclusive handling, result-release recipients, dual-control rules, and appeals/dispute policy. | Qualified Clinical / Lab Governance Adviser |
 | **BLK-04** | **Partner Laboratory Verification** | Verified corporate identity, valid MLSCN/applicable facility & practitioner credentials, QA/EQA evidence, signed lab SLA (incl. turnaround & correction obligations), and confirmed confirmatory lab coverage. | QA Lead & Operations Lead |
 | **BLK-05** | **Independent Security Verification** | Penetration test / security review findings remediated (critical/high = 0); MFA enforced on all privileged roles; secrets rotated; TLS & at-rest encryption verified. | Security Reviewer / Tech Lead |
 | **BLK-06** | **Payment Gateway & Finance Controls Live Check** | Signed live PSP agreement, verified webhook signature validation in production, test transaction + partial/full refund + ledger reconciliation completed. | Finance Lead & Tech Lead |
 | **BLK-07** | **Disaster Recovery & Incident Readiness** | Successful encrypted backup restore drill against approved RPO/RTO; active monitoring/alerts; published runbooks for DB saturation, queue backlog, PSP outage, and data-breach escalation. | DevOps / Tech Lead & Ops Lead |
-| **BLK-08** | **Operational Training & Support Staffing** | Role-based training completed for pilot lab staff, university admins, counselling/medical leads, and Ally Care support desk; SLA escalation roster live. | Operations Lead & Institution Lead |
+| **BLK-08** | **Operational Training & Support Staffing** | Role-based training completed for pilot lab staff, university admins, counselling/medical leads, and AP Care support desk; SLA escalation roster live. | Operations Lead & Institution Lead |
 
 ---
 

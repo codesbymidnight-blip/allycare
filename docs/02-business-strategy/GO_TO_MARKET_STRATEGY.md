@@ -1,4 +1,4 @@
-# Ally Care — Go-To-Market Strategy (`BUS-005`)
+# AP Care — Go-To-Market Strategy (`BUS-005`)
 
 | Field | Value |
 |---|---|
@@ -14,10 +14,10 @@
 
 ## 1. Strategic Posture: Bootstrapped, Pilot-First, Policy-Independent
 
-Ally Care will **not** pursue a blitzscale, sales-heavy nationwide rollout or rely on an assumed federal mandate. Instead, the recommended GTM posture (`PROPOSED`) is a **capital-efficient, evidence-led pilot-first strategy** designed around Nigerian tertiary-education realities:
+AP Care will **not** pursue a blitzscale, sales-heavy nationwide rollout or rely on an assumed federal mandate. Instead, the recommended GTM posture (`PROPOSED`) is a **capital-efficient, evidence-led pilot-first strategy** designed around Nigerian tertiary-education realities:
 
 1. **Resolve Brand Clearance First (`DEC-001` / `RSK-001`):** Complete CAC and trademark clearance before public marketing, institutional pitch decks under the final name, domain purchases, or print collateral.
-2. **Never Assume Federal Mandate or Endorsement (`RSK-002`):** Following the July 2025 NDLEA / Federal Ministry of Education policy announcement on drug testing in tertiary institutions, stakeholder pushback and uneven campus implementation confirm that institutions adopt programmes at different paces and on differing terms. Ally Care sells strictly to **willing, institution-approved programmes** and never implies NDLEA or Federal Ministry of Education partnership, mandate, endorsement, or portal integration.
+2. **Never Assume Federal Mandate or Endorsement (`RSK-002`):** Following the July 2025 NDLEA / Federal Ministry of Education policy announcement on drug testing in tertiary institutions, stakeholder pushback and uneven campus implementation confirm that institutions adopt programmes at different paces and on differing terms. AP Care sells strictly to **willing, institution-approved programmes** and never implies NDLEA or Federal Ministry of Education partnership, mandate, endorsement, or portal integration.
 3. **Prove One Clean Pilot Before Scaling:** Earn trust through zero financial discrepancies, high student completion rates, rapid lab turnaround, clean aggregate governance packs, and zero privacy/stigmatisation incidents.
 
 ---
@@ -47,15 +47,15 @@ flowchart LR
 
 ## 3. Addressing Key Nigerian Stakeholder Sensitivities
 
-Ignoring campus politics is the fastest way to kill a tertiary-health initiative in Nigeria. Ally Care's GTM narrative and operating rules directly address the documented concerns of major stakeholder constituencies (`RSK-002`):
+Ignoring campus politics is the fastest way to kill a tertiary-health initiative in Nigeria. AP Care's GTM narrative and operating rules directly address the documented concerns of major stakeholder constituencies (`RSK-002`):
 
-| Stakeholder Constituency | Known Sensitivity / Concern | Ally Care Response (Product + Messaging + Policy) |
+| Stakeholder Constituency | Known Sensitivity / Concern | AP Care Response (Product + Messaging + Policy) |
 |---|---|---|
 | **NANS & Student Unions** | Strong opposition to unexplained/arbitrary student fee hikes, hidden bank charges, exploitative levies, and punitive targeting of students. | **Transparency & fairness first:** Itemised fee breakdown before checkout; support for **institution-funded, hybrid, or waiver/subsidy models** (not forcing student-pay by default — see [`PRICING_FRAMEWORK.md`](PRICING_FRAMEWORK.md)); plain-language student rights notice; **zero** automatic expulsion or denial of admission; explicit confirmatory testing right before any clinical conclusion; no outcome-linked fees. |
 | **ASUU & Academic Unions / Welfare Advocates** | Opposition to punitive/surveillance uses of health data, due-process violations, commercialisation of campus services, and poor scientific validity of single-step tests. | **Evidence & due-process posture:** Emphasise that immunoassay results are strictly *presumptive*, never definitive; enforce GC-MS / LC-MS/MS confirmatory pathway; aggregate-default dashboards with small-group suppression; **strictly non-punitive welfare framing**; qualified Nigerian clinical adviser sign-off; clear separation between health records and disciplinary organs. |
 | **CVC / Institution Leadership & Health Centre Directors** | Operational burden on already stretched university medical centres, fear of lab quality failures, legal liability, reputational blowback from poorly managed rollouts, and limited campus infrastructure. | **Capacity relief without losing governance:** Independent MLSCN-verified partner labs handle physical specimen collection & testing (relieving campus clinics); institutional leadership retains policy governance & MOU oversight; phased small-cohort launch proves stability before peak admission surge; full audit trail protects leadership during Governing Council or external review. |
 | **Parents & Guardians** | Fear of stigma, leaked results, wrongful academic disruption, and opaque fees. | Clear privacy boundaries (student's own records unless lawful basis permits otherwise), dignified non-stigmatising UX copy, verified lab credentials, and predictable fee receipts. |
-| **NDLEA / Federal Ministries / Regulators** | *Sensitivity is on Ally Care's side:* risk of misrepresenting regulatory policy as a product mandate or commercial partnership. | Zero unsubstantiated claims. Strictly factual language citing verified public policies only where relevant; no logos, endorsements, or implied portal integrations unless backed by signed official instruments. |
+| **NDLEA / Federal Ministries / Regulators** | *Sensitivity is on AP Care's side:* risk of misrepresenting regulatory policy as a product mandate or commercial partnership. | Zero unsubstantiated claims. Strictly factual language citing verified public policies only where relevant; no logos, endorsements, or implied portal integrations unless backed by signed official instruments. |
 
 ---
 

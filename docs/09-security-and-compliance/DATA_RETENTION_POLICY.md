@@ -1,4 +1,4 @@
-# Ally Care — Data Retention & Secure Disposal Policy
+# AP Care — Data Retention & Secure Disposal Policy
 
 | Field | Value |
 |---|---|
@@ -18,7 +18,7 @@
 ## 1. Guiding Principles
 
 1. **Keep Only as Long as Necessary & Defensible:** Fulfil clinical traceability, dispute/appeal defence, tax/financial audit, and institutional obligations — then securely delete or irreversibly anonymise.
-2. **Physical Specimens Stay Outside Ally Care:** Ally Care never collects, stores, or disposes of physical biological specimens (`SRC-001` §3). Partner labs hold sole physical retention/biohazard disposal duty.
+2. **Physical Specimens Stay Outside AP Care:** AP Care never collects, stores, or disposes of physical biological specimens (`SRC-001` §3). Partner labs hold sole physical retention/biohazard disposal duty.
 3. **Never Silently Erase Active Disputes or Legal Holds:** A legal hold immediately suspends scheduled automated purging across linked records.
 4. **Immutable Records Use Retention Expiry, Not Routine `UPDATE`/`DELETE`:** Authorised results, ledger journals, and audit events remain immutable throughout their active retention window; end-of-life disposal follows approved formal purge/crypto-shredding jobs.
 
@@ -28,18 +28,18 @@
 
 | # | Data Category | Custody / System | Proposed Active + Archive Retention | Status | End-of-Life Action |
 |---|---|---|---|---|---|
-| 1 | **Physical Biological Specimens (Urine / Oral Fluid / Split Bottle B)** | **Partner Laboratory ONLY** *(Ally Care stores ZERO specimens)* | Per Partner Lab SOP, MLSCN standard & institutional contract (typically shorter for negatives vs. disputed positives) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Certified biohazard destruction logged by Partner Lab |
-| 2 | **Screening Coordination Metadata** (orders, appointments, attendance, pseudonymised specimen IDs) | Ally Care DB | **Active + 5–7 years** post programme close *(confirm alignment with result & dispute rules)* | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Purge or irreversibly de-identify to aggregate stats |
-| 3 | **Result Records, Confirmatory Links & Correction Versions** | Ally Care DB + Partner Lab LIS | **Minimum 7–10 years** *(confirm exact Nigerian clinical/medical-record & minor age-of-majority limitation rule!)* | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Approved archival disposal / crypto-shredding (preserve anonymous aggregates) |
-| 4 | **Chain-of-Custody (CoC) Digital Events** | Ally Care DB | **Matched to Result Record retention (7–10 years)** | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Dispose together with parent screening result |
-| 5 | **Notice, Consent & Lawful Authorisation Records** | Ally Care DB | **Matched to Result Record + 1–2 years buffer** (proof of lawful basis throughout lifecycle & disputes) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Approved archive purge once no linked clinical record remains |
-| 6 | **Financial Ledger Journals, Invoices, Waivers, Refunds & Tax/Recon Records** | Ally Care DB (`M09`) | **Minimum 6–7 years** after financial year-end *(confirm exact FIRS / CAMA Nigerian statutory requirement with tax counsel)* | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Archive-only cold store, then controlled purge after tax audit window |
+| 1 | **Physical Biological Specimens (Urine / Oral Fluid / Split Bottle B)** | **Partner Laboratory ONLY** *(AP Care stores ZERO specimens)* | Per Partner Lab SOP, MLSCN standard & institutional contract (typically shorter for negatives vs. disputed positives) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Certified biohazard destruction logged by Partner Lab |
+| 2 | **Screening Coordination Metadata** (orders, appointments, attendance, pseudonymised specimen IDs) | AP Care DB | **Active + 5–7 years** post programme close *(confirm alignment with result & dispute rules)* | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Purge or irreversibly de-identify to aggregate stats |
+| 3 | **Result Records, Confirmatory Links & Correction Versions** | AP Care DB + Partner Lab LIS | **Minimum 7–10 years** *(confirm exact Nigerian clinical/medical-record & minor age-of-majority limitation rule!)* | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Approved archival disposal / crypto-shredding (preserve anonymous aggregates) |
+| 4 | **Chain-of-Custody (CoC) Digital Events** | AP Care DB | **Matched to Result Record retention (7–10 years)** | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Dispose together with parent screening result |
+| 5 | **Notice, Consent & Lawful Authorisation Records** | AP Care DB | **Matched to Result Record + 1–2 years buffer** (proof of lawful basis throughout lifecycle & disputes) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Approved archive purge once no linked clinical record remains |
+| 6 | **Financial Ledger Journals, Invoices, Waivers, Refunds & Tax/Recon Records** | AP Care DB (`M09`) | **Minimum 6–7 years** after financial year-end *(confirm exact FIRS / CAMA Nigerian statutory requirement with tax counsel)* | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Archive-only cold store, then controlled purge after tax audit window |
 | 7 | **Tamper-Evident Audit Logs** (`audit_events`) | Append-only DB / WORM archive | **5–7 years** (hot searchable 1–2 yrs; cold WORM remainder) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | WORM expiry rule auto-expires only outside legal hold |
 | 8 | **Operational / Debug Application Logs** (zero PII/PHI!) | Log aggregator | **30–90 days** hot tier | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Automatic rolling rotation deletion |
-| 9 | **Support Tickets, Disputes & Appeals** | Ally Care DB (`M12`) | **3–5 years** post closure (*result disputes matched to Result Record retention*) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Scrub PII / delete attachments; keep anonymised metrics |
+| 9 | **Support Tickets, Disputes & Appeals** | AP Care DB (`M12`) | **3–5 years** post closure (*result disputes matched to Result Record retention*) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Scrub PII / delete attachments; keep anonymised metrics |
 | 10 | **Async Generated Exports** (CSV/PDF/ZIP reports) | Private Object Storage | **`24–72 hours`** post generation (signed download link `<= 5 min` TTL) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Automated bucket lifecycle deletion (audit metadata row kept!) |
 | 11 | **Cohort Roster Import Source Files** (raw CSV/XLSX uploads) | Private Object Storage | **`30–90 days`** post verified import & error resolution | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Automated deletion after import audit receipt recorded |
-| 12 | **Inactive / Abandoned Unverified Student Accounts** (zero orders/consents/payments) | Ally Care DB (`M01`) | **`12–18 months`** after last activity (with advance notice before purge) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Secure deletion of personal identifiers |
+| 12 | **Inactive / Abandoned Unverified Student Accounts** (zero orders/consents/payments) | AP Care DB (`M01`) | **`12–18 months`** after last activity (with advance notice before purge) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Secure deletion of personal identifiers |
 | 13 | **Provider MLSCN / EQA / Verification Evidence Files** | Private Object Storage (`M05`) | **Active validity + 7–10 years** (matches clinical results authorised under that license!) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Controlled purge once no historical result depends on license |
 | 14 | **Encrypted Automated Backups & Snapshots** | Isolated Backup Store | **Rolling 30–90 days** daily/weekly snapshots (+ encrypted annual recovery archive if approved) | `PROPOSED — REQUIRES LEGAL/CLINICAL SIGN-OFF` | Rolling snapshot expiration (see §4) |
 

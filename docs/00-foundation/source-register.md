@@ -1,10 +1,10 @@
-# Ally Care — Source Document Register
+# AP Care — Source Document Register
 
 | Field | Value |
 |---|---|
 | **Document ID** | `FND-001` |
 | **Status** | `APPROVED` (Baseline Register of Supplied Sources) |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Last Updated** | `2026-12-21` |
 | **Owner** | Ally Partners — Product Establishment Team |
 | **Source References** | `SRC-001`, `SRC-002` |
@@ -19,6 +19,9 @@ This register catalogues every original source material supplied at project esta
 All product, brand, architecture, governance, and handoff documents must reference these source identifiers (`SRC-001`, `SRC-002`, or `EXT-xxx` for external research recorded in [RESEARCH_SOURCE_REGISTER.md](../01-market-research/RESEARCH_SOURCE_REGISTER.md)).
 
 ---
+
+> [!NOTE]
+> **Working Name Transition (`DEC-001`, 2026-12-21):** Both preserved source originals (`SRC-001`, `SRC-002`) carry the initial working name **`Ally Care`**. Following comparative naming and conflict research against BAS Group's `ALLYCare` / `ALLY Healthcare Limited`, the active project working name transitioned to **`AP Care`** *(proposed entity: `AP Care Health Technologies Limited`, pending CAC & Nigerian Trademarks Registry clearance)*. Original files inside `source-materials/` remain **100% untouched** per preservation policy. See [`NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md).
 
 ## 2. Supplied Primary Source Materials
 
@@ -55,7 +58,7 @@ All product, brand, architecture, governance, and handoff documents must referen
 | `SRC-DISC-002` | **Wordmark Colour Divergence** | Primary logo uses two-tone wordmark (`Ally` Deep Indigo `#3B3E95`, `Care` Turquoise Teal `#54C1C9`), whereas hero banner and signage mockup render `Ally Care` in solid Deep Indigo `#3B3E95` (or white on dark surface). | Document explicit rules in [`LOGO_USAGE.md`](../05-brand-and-design/LOGO_USAGE.md): light backgrounds should prefer solid Deep Indigo or dark-surface reversal for small/UI legibility, reserving two-tone only where large display scale is met. | `DEC-009` |
 | `SRC-DISC-003` | **Tagline vs. Expansion Scope** | `SRC-002` uses tagline `Coordinated Campus Healthcare`. `SRC-001` Section 2 specifies initial tertiary-institution launch but planned expansion into general wellness, infectious disease, occupational, and pre-employment screening. | `Coordinated Campus Healthcare` is accurate for Phase 1 tertiary launch; record a brand-architecture decision for whether to evolve the tagline when expanding beyond campus markets. | `DEC-010` |
 | `SRC-DISC-004` | **Accessibility Contrast Conflict** | `SRC-002-01` designates Turquoise Teal `#54C1C9` as Secondary colour. On `#FFFFFF` or `#F4F7FB`, `#54C1C9` achieves only ~2.1:1 contrast ratio, failing WCAG 2.2 AA (4.5:1 normal text, 3:1 large text/UI components). On Dark Indigo `#272968`, it achieves ~6.8:1 (passes AA/AAA). | Preserve `#54C1C9` untouched for brand accents, graphics, borders, and text on dark surfaces (`#272968`). Propose a `PROPOSED` darker UI text token (`#1D6F77`) for teal text/links on light canvases pending founder approval. | `DEC-008` |
-| `SRC-CONFLICT-001` | **External Naming Conflict (`ALLYCare` / BAS Group)** | `SRC-001` proposes `Ally Care Health Technologies Limited` (subject to CAC/name clearance). External research confirms an active Nigerian digital health & financial-protection platform named **ALLYCare / ALLY Care** operated by **BAS Technologies Limited** (BAS Group) alongside **ALLY Healthcare Limited** (NHIA-accredited HMO, `allyhealthcare.ng`). | **Critical Founder Decision Gate.** Do not invest in final domain/app-store/print/trademark filings until CAC search, Nigerian Trademarks Registry search, and legal clearance are completed. See [`NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md). | `DEC-001` |
+| `SRC-CONFLICT-001` | **Legacy Working Name Conflict (`ALLYCare` / BAS Group) → Transition to `AP Care`** | `SRC-001` originally proposed `Ally Care Health Technologies Limited` (subject to CAC/name clearance). External research confirmed an active Nigerian platform **`ALLYCare` / `ALLY Care`** (BAS Group) and **`ALLY Healthcare Limited`** (`allyhealthcare.ng`). Comparative research also evaluated `ap Care - App` and `Ally Partner Care` — both rejected. | **Transitioned to working product name `AP Care`** (`DEC-001` updated to `PROPOSED — PENDING CAC & TRADEMARK CLEARANCE`). Keep `SRC-001`/`SRC-002` untouched; replace legacy `Ally Care` wordmark text with `AP Care` during `DEC-009` SVG vectorisation. Never abbreviate to standalone `APC`. See [`NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md). | `DEC-001`, `DEC-009` |
 | `SRC-DISC-005` | **Internal Reference to AE-FUNAI Pricing** | `SRC-001` Sections 2 and 9 explicitly warn *not* to treat historic AE-FUNAI proposed `₦30,000` component or `30/70` programme split as national defaults or hardcoded rules. | All business, product, and database specifications strictly forbid hardcoding historic AE-FUNAI figures; pricing is institution- and programme-specific via configurable fee schedules. | `DEC-004` |
 
 ---

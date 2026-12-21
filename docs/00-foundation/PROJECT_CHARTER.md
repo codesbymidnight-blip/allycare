@@ -1,10 +1,10 @@
-# Ally Care — Project Charter
+# AP Care — Project Charter
 
 | Field | Value |
 |---|---|
 | **Document ID** | `FND-002` |
 | **Status** | `DRAFT — PENDING REVIEW` |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Last Updated** | `2026-12-21` |
 | **Owner** | Ally Partners (Sponsor) / Founder |
 | **Source References** | `SRC-001` (Sections 1–3, 18, Important limitation), `SRC-002` |
@@ -14,25 +14,25 @@
 
 ## 1. Purpose
 
-This charter establishes the mandate, boundaries, stakeholders, governance rules, and success criteria for the **Ally Care** pre-development project establishment phase and sets the guardrails for subsequent software implementation.
+This charter establishes the mandate, boundaries, stakeholders, governance rules, and success criteria for the **AP Care** pre-development project establishment phase and sets the guardrails for subsequent software implementation.
 
 ## 2. Mandate & Organisational Context
 
 - **Parent Organisation:** Ally Partners.
-- **Product:** Ally Care (working product name — subject to trademark and CAC clearance; see [`NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md)).
-- **Proposed Operating Entity:** Ally Care Health Technologies Limited (proposed name; subject to CAC registration and name clearance).
+- **Product:** **AP Care** *(recommended working product name adopted 2026-12-21, superseding legacy `SRC-001` name `Ally Care`; subject to formal CAC & trademark clearance — see [`NAME_AND_TRADEMARK_RISK.md`](../01-market-research/NAME_AND_TRADEMARK_RISK.md)).* **Never abbreviate to standalone `APC`.**
+- **Proposed Operating Entity:** AP Care Health Technologies Limited *(formerly proposed as Ally Care Health Technologies Limited in `SRC-001`; subject to CAC registration and name clearance).*
 - **Target Market:** Recognised tertiary educational institutions in Nigeria — universities (NUC), polytechnics/technical institutions (NBTE), and colleges of education (NCCE) — starting with a single approved pilot institution before scaling.
 - **Financing Posture:** Bootstrapped. Engineering and infrastructure decisions must optimise for security, correctness, maintainability, and low operational overhead rather than premature enterprise complexity.
 
 ## 3. Product Mission & Positioning
 
-Ally Care is a secure, scalable, multi-tenant **digital healthcare coordination platform** connecting tertiary institutions, students, and independently operated, verified laboratories/healthcare partners.
+AP Care is a secure, scalable, multi-tenant **digital healthcare coordination platform** connecting tertiary institutions, students, and independently operated, verified laboratories/healthcare partners.
 
-**What Ally Care IS:**
+**What AP Care IS:**
 - A workflow, scheduling, eligibility, authorisation, payment coordination, result-routing, aggregate-reporting, and quality-oversight platform.
 - A configurable multi-programme coordination system launching with institution-approved drug-screening coordination and architected to expand into general wellness, infectious disease, occupational, and pre-employment screening programmes.
 
-**What Ally Care IS NOT:**
+**What AP Care IS NOT:**
 - Not a laboratory or testing provider.
 - Not a specimen collection or processing operator.
 - Not a diagnostic authority, clinician, or substance-use disorder diagnostician.
@@ -42,10 +42,10 @@ Ally Care is a secure, scalable, multi-tenant **digital healthcare coordination 
 
 Preserved verbatim in spirit from `SRC-001` Section 3 and mandatory across every specification, interface, API, and workflow:
 
-1. Ally Care does not own or operate laboratories at launch.
-2. Ally Care does not collect or process specimens.
-3. Ally Care does not perform laboratory tests.
-4. Ally Care does not independently interpret, validate, or authorise laboratory results.
+1. AP Care does not own or operate laboratories at launch.
+2. AP Care does not collect or process specimens.
+3. AP Care does not perform laboratory tests.
+4. AP Care does not independently interpret, validate, or authorise laboratory results.
 5. Partner laboratories and authorised practitioners retain specimen integrity, testing, professional validation, correction, and release responsibility.
 6. A preliminary immunoassay positive is **presumptive**, not a definitive diagnosis.
 7. The platform must support confirmatory testing (e.g., GC-MS / LC-MS/MS pathway via verified lab partner) and must never label a presumptive positive as definitive.
@@ -65,7 +65,7 @@ Preserved verbatim in spirit from `SRC-001` Section 3 and mandatory across every
 | 1 | **Student Portal** | Enrolled/admitted students | Own records only. |
 | 2 | **Laboratory Portal** | Credentialed partner lab staff & authorised MLS professionals | Assigned institution/programme/service work only; clinical actions gated by credentialed role. |
 | 3 | **University Dashboard** | Institution administrators, programme leads, authorised medical/counselling staff | Tenant-scoped; aggregate by default; student-level requires explicit role & documented purpose. |
-| 4 | **Ally Care Operations Console** | Internal Ally Care ops, onboarding, finance & support staff | No blanket clinical-record access; privileged clinical access separately authorised & audited. |
+| 4 | **AP Care Operations Console** | Internal AP Care ops, onboarding, finance & support staff | No blanket clinical-record access; privileged clinical access separately authorised & audited. |
 | 5 | **Quality & Audit Workspace** | Authorised QA, compliance & audit personnel | Read/oversight access constrained strictly to quality/audit remit. |
 
 ## 6. Stage Scope: Pre-Development Establishment
@@ -85,7 +85,7 @@ Preserved verbatim in spirit from `SRC-001` Section 3 and mandatory across every
 All recommendations are categorised as `PROPOSED`, `APPROVED`, `REJECTED`, `DEFERRED`, or `BLOCKED` in [`DECISION_REGISTER.md`](../14-governance/DECISION_REGISTER.md).
 
 **Mandatory Gates Before Application Development Starts:**
-1. Founder review of naming/trademark conflict (`DEC-001` — ALLYCare / BAS Group).
+1. Formal CAC & Nigerian Trademarks Registry clearance for **`AP Care`** (`DEC-001` — adopted after superseding legacy `Ally Care` due to `ALLYCare` / BAS Group conflict).
 2. Founder approval of MVP scope, architecture, tech stack, and design-system accessibility token adjustments.
 3. Identification of initial pilot institution requirements (before live deployment, written approval required).
 
@@ -97,8 +97,8 @@ All recommendations are categorised as `PROPOSED`, `APPROVED`, `REJECTED`, `DEFE
 
 ## 8. Key Risks at Project Initiation
 
-- **Naming & Trademark Conflict (`RSK-001`):** Active Nigerian brand `ALLYCare` (BAS Group) creates high CAC, trademark, domain, and customer-confusion risk.
-- **Policy Volatility (`RSK-002`):** NDLEA / Federal Ministry of Education July 2025 drug-testing announcement faces stakeholder resistance (NANS, ASUU, CVC) and uneven institutional rollout; Ally Care must not depend on an assumed federal mandate.
+- **Naming & Trademark Clearance (`RSK-001`):** Legacy `Ally Care` conflicted directly with BAS Group's `ALLYCare` / `ALLY Healthcare`. Transition to **`AP Care`** mitigates direct collision; residual risk remains low–medium pending formal CAC/Trademarks Registry clearance and avoiding standalone `APC` abbreviation.
+- **Policy Volatility (`RSK-002`):** NDLEA / Federal Ministry of Education July 2025 drug-testing announcement faces stakeholder resistance (NANS, ASUU, CVC) and uneven institutional rollout; AP Care must not depend on an assumed federal mandate.
 - **Clinical/Legal Liability (`RSK-003`):** Mishandling presumptive positives, inadequate consent/lawful basis, or unauthorised disclosure carries severe reputational, legal, and student-welfare harm.
 
 Full risk tracking resides in [`RISK_REGISTER.md`](../14-governance/RISK_REGISTER.md).

@@ -1,4 +1,4 @@
-# Ally Care — Competitive Landscape
+# AP Care — Competitive Landscape
 
 | Field | Value |
 |---|---|
@@ -38,7 +38,7 @@ flowchart LR
         C3["Nigerian Lab Ops / B2B Health SaaS & HMO\n(MyLabScope, Helium Health, Reliance Health)"]
         C4["US Higher-Ed Compliance & EHR\n(Medicat, CastleBranch, Point and Click)"]
         C5["Global Occupational TPAs\n(Quest Employer Solutions, DISA)"]
-        AC["Ally Care (PROPOSED)\nNigeria Multi-Tenant Campus\nCoordination Layer (Asset-Light)"]
+        AC["AP Care (PROPOSED)\nNigeria Multi-Tenant Campus\nCoordination Layer (Asset-Light)"]
     end
 
     C1 -->|"Adds institutional tenancy &\nconfirmatory pathways"| AC
@@ -76,7 +76,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Strong consumer UX and brand trust for discreet testing in Nigeria; hybrid home/walk-in model; fast 24–48 hour digital turnaround; established corporate channel. |
 | **Weaknesses** | Built primarily around DTC/corporate episodic test orders rather than multi-tenant tertiary-institution governance, cohort eligibility, confirmatory drug-screening state machines, or aggregate student-privacy dashboards. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | Ally Care targets institutional tertiary cohorts with aggregate-by-default privacy, small-group suppression, non-punitive presumptive-vs-confirmatory workflows, MLSCN-verified partner networks, and multi-party fee settlement — **without** operating specimen collection directly. |
+| **Differentiation opportunities** | AP Care targets institutional tertiary cohorts with aggregate-by-default privacy, small-group suppression, non-punitive presumptive-vs-confirmatory workflows, MLSCN-verified partner networks, and multi-party fee settlement — **without** operating specimen collection directly. |
 
 ---
 
@@ -100,7 +100,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Multi-provider marketplace reach across Nigerian cities; lowers consumer friction comparing hospitals and diagnostic labs; asset-light coordination philosophy. |
 | **Weaknesses** | Generalist consumer health marketplace lacking structured campus screening cohorts, institutional programme governance, student-level audit trails, or clinical presumptive/confirmatory enforcement. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | Ally Care narrows deeply into institutional screening governance (university/polytechnic/college tenants), structured immutable result versioning, and dedicated QA/Audit oversight. |
+| **Differentiation opportunities** | AP Care narrows deeply into institutional screening governance (university/polytechnic/college tenants), structured immutable result versioning, and dedicated QA/Audit oversight. |
 
 ---
 
@@ -124,7 +124,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Local Nigerian focus on lab workflow digitisation; directly addresses patient booking and result delivery pain points for independent labs. |
 | **Weaknesses** | Lab-centric operational software rather than an institution-first multi-tenant compliance/reporting platform; lacks publicly documented university dashboard, small-group suppression, or outcome-neutral multi-party ledger controls. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | **Potential partner or coopetition vector:** Ally Care can position itself *upstream* as the institutional coordination & governance layer that integrates with labs (including labs using software like MyLabScope) rather than competing to replace internal LIS tools. |
+| **Differentiation opportunities** | **Potential partner or coopetition vector:** AP Care can position itself *upstream* as the institutional coordination & governance layer that integrates with labs (including labs using software like MyLabScope) rather than competing to replace internal LIS tools. |
 
 ---
 
@@ -148,7 +148,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Physical nationwide diagnostic footprint and brand trust; operational control over facility quality; strong healthcare access mission in Nigeria. |
 | **Weaknesses** | Capital-intensive physical clinic model limits rapid asset-light elasticity across ~750+ tertiary institutions; owns/operates testing directly rather than offering neutral multi-lab software orchestration. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | **Potential launch partner lab network**, not a pure software rival. Ally Care explicitly avoids owning clinics/labs so networks like BeaconHealth can plug into Ally Care as verified service partners serving campus cohorts. |
+| **Differentiation opportunities** | **Potential launch partner lab network**, not a pure software rival. AP Care explicitly avoids owning clinics/labs so networks like BeaconHealth can plug into AP Care as verified service partners serving campus cohorts. |
 
 ---
 
@@ -172,7 +172,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Holistic everyday primary-care & wellness positioning; integrates health savings concepts resonant with cost-sensitive Nigerian users. |
 | **Weaknesses** | Breadth-focused primary care marketplace; not architected for regulated tertiary-institution screening programmes, confirmatory lab chain-of-custody, or NDPA aggregate institutional dashboards. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | Ally Care provides focused, auditable screening coordination, MLSCN partner gating, and strict non-punitive governance unsuitable for generic consumer wellness marketplaces. |
+| **Differentiation opportunities** | AP Care provides focused, auditable screening coordination, MLSCN partner gating, and strict non-punitive governance unsuitable for generic consumer wellness marketplaces. |
 
 ---
 
@@ -196,7 +196,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Deep B2B healthcare credibility in Nigeria and West Africa; mature clinical EMR footprint; strong enterprise security/operations maturity. |
 | **Weaknesses** | Optimised for hospital/clinic **care delivery** inside a single provider organisation rather than multi-tenant university-to-external-lab screening coordination, split-fee student settlement, or non-punitive campus screening policies. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | Ally Care stays lean and purpose-built for **cross-organisational coordination** (Institution ↔ Student ↔ External Partner Lab) without forcing campus clinics or partner labs to rip out and replace existing EMR/LIS platforms. |
+| **Differentiation opportunities** | AP Care stays lean and purpose-built for **cross-organisational coordination** (Institution ↔ Student ↔ External Partner Lab) without forcing campus clinics or partner labs to rip out and replace existing EMR/LIS platforms. |
 
 ---
 
@@ -220,7 +220,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Strong B2B trust, digital-first HMO execution, active partner provider network, and integrated telehealth experience. |
 | **Weaknesses** | Insurance/underwriting and primary-care benefits core model — fundamentally different risk and regulatory structure from a fee-transparent institutional screening coordination platform; does not focus on university screening governance or confirmatory drug-testing pathways. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | Complementary to TISHIP/NHIA HMO plans; Ally Care avoids insurance underwriting risk while providing specialised institutional screening orchestration, auditability, and student privacy protections. |
+| **Differentiation opportunities** | Complementary to TISHIP/NHIA HMO plans; AP Care avoids insurance underwriting risk while providing specialised institutional screening orchestration, auditability, and student privacy protections. |
 
 ---
 
@@ -244,7 +244,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Gold-standard ISO 15189 accreditation credibility; international quality backing; established multi-city Nigerian presence; digital ordering maturity. |
 | **Weaknesses** | Single-vendor laboratory network (not a multi-lab neutral coordinator); built for lab test fulfilment rather than university tenant management, cohort admissions eligibility, small-group suppression analytics, or student counselling handoff workflows. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | **Prime potential partner laboratory** for Ally Care (especially for high-integrity confirmatory or quality-accredited testing tiers), not an exclusive competitor. Ally Care lets institutions route across *multiple* accredited labs to ensure geographic reach and supply resilience. |
+| **Differentiation opportunities** | **Prime potential partner laboratory** for AP Care (especially for high-integrity confirmatory or quality-accredited testing tiers), not an exclusive competitor. AP Care lets institutions route across *multiple* accredited labs to ensure geographic reach and supply resilience. |
 
 ---
 
@@ -268,7 +268,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Established Nigerian diagnostic brand with ISO accreditation and NCDC approval credibility; multi-centre capacity; mobile-accessible patient experience. |
 | **Weaknesses** | Operates its own lab chain rather than serving as a vendor-neutral orchestration platform across diverse campus regions; lacks publicly documented university governance dashboards, presumptive-to-confirmatory separation logic, or multi-party fee-split ledgers. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | **Potential accredited partner lab chain** within Ally Care's Provider Network module, expanding testing coverage for campuses near Afriglobal locations without Ally Care bearing capex. |
+| **Differentiation opportunities** | **Potential accredited partner lab chain** within AP Care's Provider Network module, expanding testing coverage for campuses near Afriglobal locations without AP Care bearing capex. |
 
 ---
 
@@ -292,7 +292,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Deep domain fit for higher-education student health & counselling workflows; mature compliance tracking and student self-service portal UX. |
 | **Weaknesses** | Built for US university health-centre clinical budgets, HIPAA/FERPA legal context, and immunisation-heavy workflows rather than Nigerian multi-lab external screening coordination, Paystack/split-ledger settlement, MLSCN governance, or bootstrapped local deployments. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | Strong **UX & workflow benchmark** for Ally Care's Student Portal and University Dashboard — while Ally Care differentiates via Nigeria-first asset-light external lab orchestration, NDPA 2023 alignment, local payment rails, and non-punitive drug-screening safeguards. |
+| **Differentiation opportunities** | Strong **UX & workflow benchmark** for AP Care's Student Portal and University Dashboard — while AP Care differentiates via Nigeria-first asset-light external lab orchestration, NDPA 2023 alignment, local payment rails, and non-punitive drug-screening safeguards. |
 
 ---
 
@@ -316,7 +316,7 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Strengths** | Proven blueprint for **student-initiated, multi-panel drug-screening coordination** paired with document/compliance tracking across large academic cohorts. |
 | **Weaknesses** | US-centric regulatory framework and high-compliance background-check orientation; lacks Nigerian NDPA/MLSCN alignment, local payment-gateway fee transparency, and Nigeria's non-punitive tertiary-student welfare sensitivities (no automatic admission denial). |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | Closest functional analogue to Ally Care's drug-screening workflow — but Ally Care specifically embeds **presumptive vs. confirmatory separation**, **aggregate-by-default privacy**, **zero automatic adverse decisions**, and local Nigerian multi-lab orchestration. |
+| **Differentiation opportunities** | Closest functional analogue to AP Care's drug-screening workflow — but AP Care specifically embeds **presumptive vs. confirmatory separation**, **aggregate-by-default privacy**, **zero automatic adverse decisions**, and local Nigerian multi-lab orchestration. |
 
 ---
 
@@ -338,9 +338,9 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 | **Mobile/web approach** | Cloud/web-based EHR and student portal. |
 | **Integrations** | University SIS hold interfaces and public-health reporting pipelines (Nigerian SIS/MLSCN/payment integrations: None verified). |
 | **Strengths** | Mature compliance-engine design and institutional reporting discipline tailored to university administrations. |
-| **Weaknesses** | **SIS hold paradigm conflicts directly with Ally Care's non-punitive clinical boundary**: Ally Care explicitly **prohibits** automatic registration holds, admission denial, or disciplinary actions triggered by screening results. Additionally, priced and architected for US higher-ed EHR markets rather than Nigerian asset-light coordination. |
+| **Weaknesses** | **SIS hold paradigm conflicts directly with AP Care's non-punitive clinical boundary**: AP Care explicitly **prohibits** automatic registration holds, admission denial, or disciplinary actions triggered by screening results. Additionally, priced and architected for US higher-ed EHR markets rather than Nigerian asset-light coordination. |
 | **Customer feedback** | Not publicly verified in public sources reviewed. |
-| **Differentiation opportunities** | Ally Care adopts Point and Click's *reporting discipline* while **deliberately rejecting automatic SIS punitive holds** and localising for Nigerian institutional constraints, external lab networks, and bootstrapped affordability. |
+| **Differentiation opportunities** | AP Care adopts Point and Click's *reporting discipline* while **deliberately rejecting automatic SIS punitive holds** and localising for Nigerian institutional constraints, external lab networks, and bootstrapped affordability. |
 
 ---
 
@@ -348,16 +348,16 @@ Each profile covers all **17 required analytical fields** strictly anchored to `
 
 Outside healthcare marketplaces and campus EHRs, two global workplace-testing Third-Party Administrators (TPAs) illustrate mature operational patterns (`EXT-013`, `EXT-014`) worth studying for **future Phase 2+ occupational/pre-employment expansion** and technical chain-of-custody hygiene:
 
-| Benchmark | Profile | Relevant Pattern for Ally Care | Key Boundary Difference |
+| Benchmark | Profile | Relevant Pattern for AP Care | Key Boundary Difference |
 |---|---|---|---|
-| **Quest Diagnostics Employer Solutions** (`EXT-013`) | Global diagnostic & workplace drug-testing leader supporting employer screening, collection-site routing, electronic Custody and Control Form (eCCF) workflows, and Medical Review Officer (MRO) review. | Demonstrates clear separation between initial immunoassay screen, confirmatory GC-MS / LC-MS/MS testing, and qualified professional review prior to reporting. | Vertically integrated lab operator serving US/global employers. Ally Care does **not** operate labs or collection sites and targets Nigerian tertiary institutions first. |
-| **DISA Global Solutions** (`EXT-014`) | Global TPA providing workplace employee screening, drug/alcohol compliance programmes, random-selection pool management, and multi-lab network coordination. | Demonstrates the viability of a **vendor-neutral TPA orchestration layer** coordinating scheduling, multi-lab routing, and audit-ready programme status across large populations. | Employer-compliance orientation built for regulated industries (e.g., transport/energy). Ally Care adapts TPA neutrality to **non-punitive student health & welfare**, forbidding automatic disciplinary triggers and preserving aggregate-first privacy. |
+| **Quest Diagnostics Employer Solutions** (`EXT-013`) | Global diagnostic & workplace drug-testing leader supporting employer screening, collection-site routing, electronic Custody and Control Form (eCCF) workflows, and Medical Review Officer (MRO) review. | Demonstrates clear separation between initial immunoassay screen, confirmatory GC-MS / LC-MS/MS testing, and qualified professional review prior to reporting. | Vertically integrated lab operator serving US/global employers. AP Care does **not** operate labs or collection sites and targets Nigerian tertiary institutions first. |
+| **DISA Global Solutions** (`EXT-014`) | Global TPA providing workplace employee screening, drug/alcohol compliance programmes, random-selection pool management, and multi-lab network coordination. | Demonstrates the viability of a **vendor-neutral TPA orchestration layer** coordinating scheduling, multi-lab routing, and audit-ready programme status across large populations. | Employer-compliance orientation built for regulated industries (e.g., transport/energy). AP Care adapts TPA neutrality to **non-punitive student health & welfare**, forbidding automatic disciplinary triggers and preserving aggregate-first privacy. |
 
 ---
 
 ## 5. Strategic Synthesis & Whitespace
 
-| Competitor Cluster | Core Overlap with Ally Care | Unserved Gap Ally Care Captures |
+| Competitor Cluster | Core Overlap with AP Care | Unserved Gap AP Care Captures |
 |---|---|---|
 | **Nigerian DTC / Marketplaces** (`EXT-001`, `EXT-002`, `EXT-005`) | Online booking, digital results, Nigerian consumer UX, payment integration | Multi-tenant university programme orchestration, eligibility cohorts, aggregate reporting with small-group suppression, confirmatory clinical state machines. |
 | **Nigerian Lab Software** (`EXT-003`) | Lab workflow digitisation and digital result delivery | Institution-first governance, cross-lab neutrality, immutable versioned result audits, outcome-neutral split financial ledger. |

@@ -1,20 +1,21 @@
-# Ally Care — Pre-Development Product & Technical Foundation
+# AP Care — Pre-Development Product & Technical Foundation
 
 > **Status:** Pre-Development Establishment Complete — **NO application code has been created.**  
 > **Parent Organisation:** Ally Partners  
-> **Proposed Operating Entity:** Ally Care Health Technologies Limited *(working name; subject to CAC registration & trademark clearance — see [`DEC-001`](docs/14-governance/DECISION_REGISTER.md) and [`NAME_AND_TRADEMARK_RISK.md`](docs/01-market-research/NAME_AND_TRADEMARK_RISK.md))*  
+> **Product (Working Name):** **AP Care** *(formerly working name `Ally Care` in `SRC-001`/`SRC-002`; adopted 2026-12-21 after comparative naming research — never abbreviate to standalone `APC`)*  
+> **Proposed Operating Entity:** AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — see [`DEC-001`](docs/14-governance/DECISION_REGISTER.md) and [`NAME_AND_TRADEMARK_RISK.md`](docs/01-market-research/NAME_AND_TRADEMARK_RISK.md))*  
 > **Target Market:** Recognised tertiary educational institutions in Nigeria  
 > **Last Updated:** `2026-12-21`
 
 ---
 
-## 1. What Is Ally Care?
+## 1. What Is AP Care?
 
-**Ally Care** is a secure, scalable, multi-tenant digital **healthcare coordination platform** connecting Nigerian tertiary institutions, students, and independently operated, verified laboratories and healthcare partners.
+**AP Care** *(an Ally Partners platform)* is a secure, scalable, multi-tenant digital **healthcare coordination platform** connecting Nigerian tertiary institutions, students, and independently operated, verified laboratories and healthcare partners.
 
 - **Initial use case:** Institution-approved drug-screening coordination (conditional on institutional, legal, clinical, and regulatory approvals).
 - **Future expansion:** General wellness, infectious disease screening, occupational screening, and pre-employment screening — delivered via configurable programme types rather than hardcoded assumptions.
-- **What Ally Care is NOT:** Ally Care does **not** own or operate laboratories at launch, collect/process specimens, perform tests, interpret/authorise clinical results, diagnose substance-use disorder, trigger automated disciplinary actions, or claim unverified NDLEA / Federal Ministry of Education endorsements or integrations.
+- **What AP Care is NOT:** AP Care does **not** own or operate laboratories at launch, collect/process specimens, perform tests, interpret/authorise clinical results, diagnose substance-use disorder, trigger automated disciplinary actions, or claim unverified NDLEA / Federal Ministry of Education endorsements or integrations.
 
 ---
 
@@ -23,7 +24,7 @@
 1. **Student Portal** — Programme info, eligibility, registration, consent/authorisation, payment, booking, guidance, status timeline, permitted results, support (own records only).
 2. **Laboratory Portal** — Assigned queues, scheduling, identity/specimen checks, result entry/authorisation (credential-gated MLS roles), confirmatory referrals, QC & turnaround metrics.
 3. **University Dashboard** — Cohort onboarding, completion, appointment distribution, aggregate-default analytics (with small-group suppression), SLAs, approved finance summaries.
-4. **Ally Care Operations Console** — Institution/provider onboarding, programme setup, exception management, payment reconciliation, support, queues, audit & service monitoring (no blanket clinical-record access).
+4. **AP Care Operations Console** — Institution/provider onboarding, programme setup, exception management, payment reconciliation, support, queues, audit & service monitoring (no blanket clinical-record access).
 5. **Quality & Audit Workspace** — Provider credentials, QC/EQA, turnaround, rejected specimens, amended results, incidents, CAPA, and audit evidence.
 
 ---
@@ -81,7 +82,7 @@ Browse the complete file index in [`docs/00-foundation/DOCUMENTATION_INDEX.md`](
 
 ## 5. Critical Notices Before Development Begins
 
-- **Naming & Trademark Gate (`DEC-001` — `BLOCKED`):** External research confirmed an active Nigerian health/financial-protection brand named **ALLYCare / ALLY Care** operated by **BAS Technologies Limited** (BAS Group) alongside **ALLY Healthcare Limited** (`allyhealthcare.ng`). Do not file final trademarks, domains, app-store listings, or print collateral until CAC, Nigerian Trademarks Registry, and IP counsel clearance are completed.
+- **Naming & Trademark Clearance (`DEC-001` — `PROPOSED`):** Comparative research superseded legacy `Ally Care` (active Nigerian conflict with BAS Group's `ALLYCare` / `ALLY Healthcare Limited`) and rejected `ap Care - App` and `Ally Partner Care`. **`AP Care`** is the recommended working name (`4.60/5.00`; fits 11-char SMS Sender ID). Do **not** abbreviate to standalone **`APC`**, and do not file final trademarks, domains, or print collateral until Nigerian IP counsel completes CAC and Trademarks Registry clearance.
 - **No Application Code Yet:** This workspace intentionally contains **zero** `package.json`, source code, migrations, Dockerfiles, or installed dependencies. Explicit founder approval is required to unlock Phase 1 implementation.
 - **No Live Student Data Before Gate B:** Qualified Nigerian legal/NDPA 2023/DPIA review, clinical/laboratory governance sign-off, MLSCN partner verification, security testing, and pilot institution written approval must precede live data processing.
 - **Important Limitation:** These documents are engineering and product specifications — **not** legal advice, regulatory approval, clinical protocol, penetration-test certification, or proof of production capacity.

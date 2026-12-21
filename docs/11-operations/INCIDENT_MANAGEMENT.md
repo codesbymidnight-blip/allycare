@@ -1,4 +1,4 @@
-# Ally Care — Incident Management (`OPS-006`)
+# AP Care — Incident Management (`OPS-006`)
 
 | Field | Value |
 |---|---|

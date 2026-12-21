@@ -1,4 +1,4 @@
-# Ally Care — Operational Playbook (`OPS-007`)
+# AP Care — Operational Playbook (`OPS-007`)
 
 | Field | Value |
 |---|---|
@@ -14,13 +14,13 @@
 
 ## 1. Purpose
 
-This playbook translates Ally Care's strategy and SOPs into **practical day-to-day execution for a lean bootstrapped team** — defining daily/weekly/monthly rhythms, minimum staffing roles (including dual-hatting guardrails so segregation of duties survives a small team), peak-admission surge handling, and business continuity / partner-lab outage fallbacks.
+This playbook translates AP Care's strategy and SOPs into **practical day-to-day execution for a lean bootstrapped team** — defining daily/weekly/monthly rhythms, minimum staffing roles (including dual-hatting guardrails so segregation of duties survives a small team), peak-admission surge handling, and business continuity / partner-lab outage fallbacks.
 
 ---
 
 ## 2. Lean Staffing Roles for a Bootstrapped Team (`PROPOSED`)
 
-During Pilot #1 and Phase 1, Ally Care will operate with a small team. Some operational hats may be combined — **except where segregation of duties forbids combining them** (marked `[SOD]`):
+During Pilot #1 and Phase 1, AP Care will operate with a small team. Some operational hats may be combined — **except where segregation of duties forbids combining them** (marked `[SOD]`):
 
 | Role Hat | Core Responsibilities | Can Combine With (Pilot Phase)? | Must NOT Combine With `[SOD]` |
 |---|---|---|---|

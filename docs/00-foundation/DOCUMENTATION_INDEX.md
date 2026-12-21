@@ -1,4 +1,4 @@
-# Ally Care — Central Documentation Index
+# AP Care — Central Documentation Index
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## Overview
 
-Complete clickable navigation index of every preserved source material, specification document, agent instruction, reusable skill, and reference index in the Ally Care project establishment workspace.
+Complete clickable navigation index of every preserved source material, specification document, agent instruction, reusable skill, and reference index in the AP Care project establishment workspace.
 
 ---
 

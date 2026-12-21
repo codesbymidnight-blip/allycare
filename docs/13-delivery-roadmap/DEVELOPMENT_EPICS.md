@@ -1,4 +1,4 @@
-# Ally Care — Development Epics (`EPIC-00` – `EPIC-11`)
+# AP Care — Development Epics (`EPIC-00` – `EPIC-11`)
 
 | Field | Value |
 |---|---|
@@ -70,7 +70,7 @@
 
 ### `EPIC-05` — Partner Laboratory Network & MLSCN Credential Gate
 - **Phase:** Phase 3 (`MS-3`) · **Sizing:** `M`
-- **Scope:** Global pool `partner_labs`, `lab_locations`, `provider_credentials`; separate independent provider records from Ally Care; private encrypted upload & malware scan of MLSCN facility/MLS licences + EQA/PT evidence; verifier sign-off; 60/30/7-day expiry alerts; automated operational readiness gate blocking assignment, publish, or MLS authorisation on expired/suspended credentials; explicit assignment to tenant programmes (primary vs. confirmatory).
+- **Scope:** Global pool `partner_labs`, `lab_locations`, `provider_credentials`; separate independent provider records from AP Care; private encrypted upload & malware scan of MLSCN facility/MLS licences + EQA/PT evidence; verifier sign-off; 60/30/7-day expiry alerts; automated operational readiness gate blocking assignment, publish, or MLS authorisation on expired/suspended credentials; explicit assignment to tenant programmes (primary vs. confirmatory).
 - **Mapped `FR` / `NFR` / `ADR`:** `FR-020`–`FR-023`; `NFR-002`, `NFR-003`; `ADR-006`, `ADR-010`.
 - **Workspaces / Screens:** `SCR-OPS-03`, `SCR-LAB-09`, `SCR-QA-04`.
 - **Exit Criteria:** `TC-DOM-12`, `TC-SEC-02`, `08`, `09` green; UI distinguishes statutory MLSCN registration from ISO 15189 (`MLSCN-AS`).

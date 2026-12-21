@@ -1,13 +1,13 @@
 ---
 name: ally-financial-integrity
-description: "Governs Ally Care's immutable double-entry kobo ledger (ADR-008), configurable fee schedules, ring-fenced pass-through accounting, multi-PSP webhook verification, settlement payouts, refunds, and daily reconciliation."
+description: "Governs AP Care's immutable double-entry kobo ledger (ADR-008), configurable fee schedules, ring-fenced pass-through accounting, multi-PSP webhook verification, settlement payouts, refunds, and daily reconciliation."
 ---
 
-# Ally Care — Financial Integrity Skill
+# AP Care — Financial Integrity Skill
 
 ## Purpose
 
-Ensure every Naira and kobo flowing through Ally Care is **mathematically balanced, strictly segregated, immutable, idempotent, outcome-independent, and auditable** across multiple Nigerian payment gateways (`Paystack`, `Monnify`, `Flutterwave`, `Remita`) without ever hardcoding historic pilot pricing or mixing pass-through funds with operating cash.
+Ensure every Naira and kobo flowing through AP Care is **mathematically balanced, strictly segregated, immutable, idempotent, outcome-independent, and auditable** across multiple Nigerian payment gateways (`Paystack`, `Monnify`, `Flutterwave`, `Remita`) without ever hardcoding historic pilot pricing or mixing pass-through funds with operating cash.
 
 ## When to Use (Trigger Conditions)
 
@@ -32,7 +32,7 @@ Ensure every Naira and kobo flowing through Ally Care is **mathematically balanc
    - Assert **`SUM(DEBIT amount_kobo) == SUM(CREDIT amount_kobo)`** with `≥ 2` lines before commit (deferred DB constraint trigger pattern).
    - Treat posted journals as **strictly immutable** (no `UPDATE`/`DELETE`); correct errors, refunds, or chargebacks exclusively via **compensating reversal journals** referencing `reversal_of_journal_id`.
 2. **Tag every line using the canonical 8-component taxonomy:** `GROSS_AMOUNT`, `TAXES_LEVIES`, `GATEWAY_FEE`, `LAB_PAYABLE`, `ALLY_CARE_FEE`, `INSTITUTION_ALLOCATION`, `REFUNDS_ADJUSTMENTS`, or `NET_SETTLEMENT`.
-3. **Preserve ring-fenced cash segregation:** Route partner lab payables (`2010`), institution allocations (`2020`), confirmatory reserves (`2030`), taxes (`2040`), refunds (`2050`), and chargebacks (`2060`) exclusively through dedicated liability accounts and **Ring-Fenced Settlement Cash (`1010`)** — completely separate from **Ally Care Operating Cash (`1030`)**.
+3. **Preserve ring-fenced cash segregation:** Route partner lab payables (`2010`), institution allocations (`2020`), confirmatory reserves (`2030`), taxes (`2040`), refunds (`2050`), and chargebacks (`2060`) exclusively through dedicated liability accounts and **Ring-Fenced Settlement Cash (`1010`)** — completely separate from **AP Care Operating Cash (`1030`)**.
 4. **Verify deterministic odd-kobo rounding:** When percentage splits use basis points (`*_bps` summing to `10000`), calculate `floor(gross_kobo * bps / 10000)` and route any `1–2 kobo` remainder to the contract-designated rounding account so `SUM(shares) === gross_kobo` with **`0 kobo` variance**.
 5. **Harden payment flows (`ADR-009`):**
    - Hosted PSP checkout only — **zero raw card fields (PCI scope avoided)**.
@@ -46,7 +46,7 @@ Ensure every Naira and kobo flowing through Ally Care is **mathematically balanc
 
 - **Never** hardcode historic AE-FUNAI `₦30,000` pricing or `30/70` revenue split as defaults (`DEC-004`).
 - **Never** present synthetic worked-example figures (e.g., `₦20,000`) as quoted or market pricing.
-- **Never** tie Ally Care fees, lab payouts, institutional allocations, or staff incentives to positive/negative test outcomes.
+- **Never** tie AP Care fees, lab payouts, institutional allocations, or staff incentives to positive/negative test outcomes.
 - **Never** trust browser redirect query params (`?status=success`) to mark an invoice paid or unlock appointment fulfilment.
 - **Never** hardcode a single PSP SDK inside domain logic — preserve `PaymentProviderPort` swappability (Paystack, Monnify, Flutterwave, Remita).
 - **Never** present ledger/accounting notes as formal Nigerian tax or audit advice.

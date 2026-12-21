@@ -1,4 +1,4 @@
-# Ally Care — PostgreSQL Database Design Specification
+# AP Care — PostgreSQL Database Design Specification
 
 | Field | Value |
 |---|---|
@@ -16,7 +16,7 @@
 
 ## 1. Architecture Goals & Core Database Principles
 
-Ally Care runs on a **single shared PostgreSQL cluster** (version 16+ `PROPOSED`) backing a **modular monolith** with strict logical multi-tenancy (`FR-006`, `NFR-001`, `NFR-018`). Database design enforces clinical safety, financial accuracy, and privacy-by-design **at the storage engine layer**, so even an application-layer bug cannot corrupt clinical history, overbook slots, leak cross-tenant data, or unbalance the financial ledger.
+AP Care runs on a **single shared PostgreSQL cluster** (version 16+ `PROPOSED`) backing a **modular monolith** with strict logical multi-tenancy (`FR-006`, `NFR-001`, `NFR-018`). Database design enforces clinical safety, financial accuracy, and privacy-by-design **at the storage engine layer**, so even an application-layer bug cannot corrupt clinical history, overbook slots, leak cross-tenant data, or unbalance the financial ledger.
 
 | Principle | Architectural Rule | Enforced Mechanism | Requirement Link |
 |---|---|---|---|
@@ -77,7 +77,7 @@ All 12 canonical domain modules (`SRC-001` §7) map cleanly onto **44 PostgreSQL
 
 ### 4.1 Composite `(tenant_id, id)` Foreign Key Blueprint
 
-A plain foreign key `REFERENCES students(id)` permits a buggy query to insert an order in Tenant A pointing to a student in Tenant B. Ally Care prevents this **mathematically** by placing `UNIQUE (tenant_id, id)` on every tenant-owned parent table and enforcing composite foreign keys across every child table:
+A plain foreign key `REFERENCES students(id)` permits a buggy query to insert an order in Tenant A pointing to a student in Tenant B. AP Care prevents this **mathematically** by placing `UNIQUE (tenant_id, id)` on every tenant-owned parent table and enforcing composite foreign keys across every child table:
 
 ```sql
 -- Conceptual PostgreSQL blueprint (documentation only — NOT an executable migration)

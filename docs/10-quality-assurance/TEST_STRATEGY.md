@@ -1,4 +1,4 @@
-# Ally Care — Test Strategy & Automation Architecture
+# AP Care — Test Strategy & Automation Architecture
 
 | Field | Value |
 |---|---|
@@ -14,9 +14,9 @@
 
 ---
 
-## 1. The 9-Layer Ally Care Testing Pyramid
+## 1. The 9-Layer AP Care Testing Pyramid
 
-Ally Care extends the classic unit/integration/E2E pyramid into **9 explicit verification layers** reflecting healthcare coordination, multi-tenancy, financial immutability, accessibility, and disaster recovery risks:
+AP Care extends the classic unit/integration/E2E pyramid into **9 explicit verification layers** reflecting healthcare coordination, multi-tenancy, financial immutability, accessibility, and disaster recovery risks:
 
 ```mermaid
 flowchart TD

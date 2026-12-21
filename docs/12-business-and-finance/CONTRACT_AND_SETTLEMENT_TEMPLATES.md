@@ -1,4 +1,4 @@
-# Ally Care — Contract and Settlement Templates (`FIN-003`)
+# AP Care — Contract and Settlement Templates (`FIN-003`)
 
 | Field | Value |
 |---|---|
@@ -25,7 +25,7 @@
 | # | Clause / Section Required | Key Substance to Be Drafted by Nigerian Legal Counsel |
 |---|---|---|
 | 1 | **Parties & Authority** | Full legal names, entity registration numbers, official institutional address, authorised signatory evidence (VC/Rector/Provost or formally delegated authority). |
-| 2 | **Scope — Coordination Platform Only** | Explicit acknowledgement that Ally Care provides digital workflow, scheduling, payment coordination, routing, and aggregate reporting — **NOT** laboratory testing, specimen collection, diagnosis, or law enforcement. |
+| 2 | **Scope — Coordination Platform Only** | Explicit acknowledgement that AP Care provides digital workflow, scheduling, payment coordination, routing, and aggregate reporting — **NOT** laboratory testing, specimen collection, diagnosis, or law enforcement. |
 | 3 | **No Implied Government Mandate** | Explicit statement that neither party represents an NDLEA / Federal Ministry of Education partnership, mandate, endorsement, or portal integration unless separately evidenced in writing. |
 | 4 | **Non-Punitive Programme Covenant** | Institution agrees that: (a) preliminary immunoassay positive is **presumptive**, never definitive; (b) confirmatory pathway (GC-MS / LC-MS/MS) is honoured; (c) **zero** automatic expulsion, admission denial, or disciplinary action triggered by screening results; (d) student welfare/counselling & appeals pathway exists. |
 | 5 | **Cohort & Programme Governance** | Eligibility rules, programme calendar, institutional focal officers (Health Services, Bursary, ICT, Executive), and onboarding obligations ([`INSTITUTION_ONBOARDING.md`](../11-operations/INSTITUTION_ONBOARDING.md)). |
@@ -33,7 +33,7 @@
 | 7 | **Commercial & Fee Schedule Reference** | Cross-references attached **Fee Schedule Exhibit** (Section 3 below); prohibits undisclosed levies or outcome-linked charges; includes waiver/subsidy programme terms. |
 | 8 | **Financial Settlement & Audit Rights** | Payment flows, Bursary verification, monthly reconciliation statement cadence (`BD+5`), dispute window, and audit cooperation rights. |
 | 9 | **Data Protection Cross-Reference** | Incorporates executed **Data Processing Agreement (DPA)** (Section 4 below). |
-| 10 | **Liability, Indemnity & Insurance** | Allocation of liability keeping clinical testing/interpretation liability with Partner Labs, programme-policy/academic-decision liability with Institution, and software/coordination obligations with Ally Care. |
+| 10 | **Liability, Indemnity & Insurance** | Allocation of liability keeping clinical testing/interpretation liability with Partner Labs, programme-policy/academic-decision liability with Institution, and software/coordination obligations with AP Care. |
 | 11 | **Term, Suspension, Termination & Exit** | Pilot duration, renewal, immediate suspension rights for legal/clinical breaches, offboarding SLA, final settlement to `₦0.00` variance, and lawful data export/deletion instructions. |
 | 12 | **Dispute Resolution & Governing Law** | Laws of the Federal Republic of Nigeria; tiered escalation (amicable → mediation → agreed arbitration/court jurisdiction). |
 | 13 | **Brand & Publicity Rules** | Neither party uses the other's logo/name in press releases or case studies without prior written approval (pilot case study anonymised by default). |
@@ -50,15 +50,15 @@
 |---|---|---|
 | 1 | **Independent Clinical Operator** | Lab operates independently; retains **100% responsibility** for specimen collection, identity verification, chain of custody, reagents, equipment, assay execution, MLS validation, correction, waste disposal, and release. |
 | 2 | **MLSCN & Credential Warranties** | Active MLSCN facility registration, resident MLS license (`>= 5 years` post-NYSC rule — confirm current statutory standard), annual practicing licenses for all authorising MLS staff, accurate disclosure of ISO 15189 / MLSCN-AS status (no misrepresentation), and ongoing EQA/PT participation. |
-| 3 | **Immediate Expiry / Incident Notification** | Contractual obligation to notify Ally Care immediately upon license suspension/lapse, EQA failure, lab director change, equipment outage, contamination, or privacy/security breach. |
+| 3 | **Immediate Expiry / Incident Notification** | Contractual obligation to notify AP Care immediately upon license suspension/lapse, EQA failure, lab director change, equipment outage, contamination, or privacy/security breach. |
 | 4 | **Clinical & Workflow Standards** | Mandatory use of **Laboratory Portal (Workspace 2)**; named individual logins + MFA; preliminary positives strictly entered as `PRESUMPTIVE`; formal chain-of-custody referral to contracted confirmatory lab; corrections preserve original version + reason + MLS ID + timestamp. |
 | 5 | **Student Dignity & Non-Discrimination** | Private collection environment; zero verbal announcement of results; zero disclosure of waiver/subsidy status; zero unapproved direct cash surcharges levied on students. |
 | 6 | **Service-Level Targets (SLAs)** | Published hourly/daily capacity, check-in wait target, screening result TAT, confirmatory referral handoff TAT, confirmatory final TAT, and recollection rules (**lab-fault errors absorbed by lab at `₦0` student cost!**). |
 | 7 | **Zero Outcome-Linked Incentives** | Explicit ban on fees, rebates, bonuses, or referral kickbacks contingent on positive/confirmatory test outcomes or treatment referrals. |
 | 8 | **Fixed Fee Schedule & Settlement** | Outcome-independent unit prices, invoicing/statement cycle, verified bank account + out-of-band change rule, WHT/tax handling, and dispute window. |
 | 9 | **Data Protection & Security** | Incorporates DPA/controller-processor obligations under **NDPA 2023 / GAID**; mandatory physical & digital record safeguards; statutory clinical retention handled independently by lab. |
-| 10 | **QA Audit & Immediate Suspension Rights** | Ally Care QA/clinical adviser right to documentary/site audits and **immediate suspension of new bookings** on expired license, `SEV-1` incident, or unresolved CAPA ([`PROVIDER_VERIFICATION.md`](../11-operations/PROVIDER_VERIFICATION.md)). |
-| 11 | **Indemnity & Professional Insurance** | Lab indemnifies Ally Care and host institutions for negligent testing, specimen mishandling, false clinical release, or regulatory breach; records required professional indemnity / public liability coverage. |
+| 10 | **QA Audit & Immediate Suspension Rights** | AP Care QA/clinical adviser right to documentary/site audits and **immediate suspension of new bookings** on expired license, `SEV-1` incident, or unresolved CAPA ([`PROVIDER_VERIFICATION.md`](../11-operations/PROVIDER_VERIFICATION.md)). |
+| 11 | **Indemnity & Professional Insurance** | Lab indemnifies AP Care and host institutions for negligent testing, specimen mishandling, false clinical release, or regulatory breach; records required professional indemnity / public liability coverage. |
 
 *Status: **Requires Nigerian legal counsel drafting and review.***
 
@@ -85,7 +85,7 @@
 | **Hardship Waiver / Subsidy Quota** | `[# or % slots]` + Funding Source + Authorised Nominator | Hidden from lab front-desk |
 | **Refund / Cancellation / Recollection** | Pre-collection cancel %, duplicate charge = 100%, lab-fault reject = `₦0` student fee | Plain-language rules disclosed before checkout |
 | **Settlement Frequency & Bank Refs** | `[Weekly / Bi-weekly / Monthly]` — Verified Account Name / Mask | Out-of-band verification required |
-| **Signatories** | Institution Bursar + Authorised Signatory + Ally Care Signatory | Effective only when countersigned |
+| **Signatories** | Institution Bursar + Authorised Signatory + AP Care Signatory | Effective only when countersigned |
 
 *Status: **Requires Nigerian legal counsel and tax practitioner review.***
 
@@ -97,10 +97,10 @@
 
 | # | Mandatory DPA Element | Key Review Question for Nigerian Legal Counsel / DPCO |
 |---|---|---|
-| 1 | **Controller / Joint-Controller / Processor Allocation** | Explicitly assign roles across Institution, Partner Lab, and Ally Care (see working hypothesis in [`BUSINESS_OPERATING_MODEL.md`](../02-business-strategy/BUSINESS_OPERATING_MODEL.md)). |
+| 1 | **Controller / Joint-Controller / Processor Allocation** | Explicitly assign roles across Institution, Partner Lab, and AP Care (see working hypothesis in [`BUSINESS_OPERATING_MODEL.md`](../02-business-strategy/BUSINESS_OPERATING_MODEL.md)). |
 | 2 | **Nature, Purpose & Categories of Data** | Document exact fields processed (student identifiers, consent records, bookings, payments, workflow events, clinical status vs. restricted attachments). Minimisation enforced. |
 | 3 | **Lawful Basis & Sensitive Data Condition** | Confirm lawful basis under **NDPA 2023** for **both** coordination processing and sensitive health-data processing (consent vs. public/vital/legal basis — do **not** assume forced consent is freely given without legal analysis!). |
-| 4 | **Documented Processing Instructions** | Ally Care processes personal data strictly on documented controller instructions — zero secondary marketing, profiling, or data resale. |
+| 4 | **Documented Processing Instructions** | AP Care processes personal data strictly on documented controller instructions — zero secondary marketing, profiling, or data resale. |
 | 5 | **Confidentiality & Personnel Access** | Least-privilege RBAC, MFA, NDAs, training, no clinical access in Ops Console/support tickets. |
 | 6 | **Technical & Organisational Security Measures (TOMs)** | Encryption in transit & at rest, tenant isolation, server-side enforcement, small-group suppression, immutable audit logs, backups/restore drills, vulnerability testing. |
 | 7 | **Sub-Processors & Cross-Border Transfers** | Maintain current sub-processor register (cloud, DB, SMS/email, payment gateway); complete **NDPA 2023 cross-border data-transfer adequacy/safeguards assessment** where hosting outside Nigeria! |
@@ -119,9 +119,9 @@
 
 ```text
 ==========================================================================
-ALLY CARE — RECONCILED SETTLEMENT STATEMENT          [DRAFT TEMPLATE]
+AP CARE — RECONCILED SETTLEMENT STATEMENT          [DRAFT TEMPLATE]
 Statement ID:      [STL-YYYYMM-PARTY-001]     Status: [APPROVED / PAID]
-Entity Name:       [Ally Care Operating Entity — pending DEC-001]
+Entity Name:       [AP Care Operating Entity — pending DEC-001]
 Counterparty:      [Partner Lab Name OR Institution Name]
 Tenant/Programme:  [Institution / Programme Ref]
 Fee Schedule Ref:  [EXH-INST-PROG-v1.0]

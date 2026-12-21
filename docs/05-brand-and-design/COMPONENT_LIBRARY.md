@@ -1,4 +1,4 @@
-# Ally Care — Component Library Specification
+# AP Care — Component Library Specification
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-This document specifies the **shared UI primitives** and **Ally Care domain-specific healthcare coordination components** required across the 50 MVP screens in [`SCREEN_INVENTORY.md`](SCREEN_INVENTORY.md). Every component defines purpose, anatomy, variants, interactive states, clinical/data integrity rules, accessibility requirements, and workspace usage.
+This document specifies the **shared UI primitives** and **AP Care domain-specific healthcare coordination components** required across the 50 MVP screens in [`SCREEN_INVENTORY.md`](SCREEN_INVENTORY.md). Every component defines purpose, anatomy, variants, interactive states, clinical/data integrity rules, accessibility requirements, and workspace usage.
 
 ---
 
@@ -65,7 +65,7 @@ This document specifies the **shared UI primitives** and **Ally Care domain-spec
 
 ---
 
-## 4. Ally Care Domain-Specific Components
+## 4. AP Care Domain-Specific Components
 
 ### 4.1 Consent & Authorisation Capture Card (`AC-CONSENT`)
 - **Purpose:** Captures explicit, versioned, plain-language student consent/authorisation before scheduling or payment (`SRC-001` Sections 3, 14).
@@ -109,7 +109,7 @@ This document specifies the **shared UI primitives** and **Ally Care domain-spec
 ### 4.6 Two-Step MLS Validation & Release Gate (`AC-MLS-GATE`)
 - **Purpose:** Prevents accidental or unauthorised clinical release inside the Laboratory Portal.
 - **Anatomy:** Modal summarising Specimen ID (`--font-mono`), Assay Type, Preliminary vs Confirmatory classification, Partner Lab & MLS Licence Holder name, checkbox `"I confirm this result has been professionally validated per partner lab SOP"`, mandatory release PIN/step-up confirmation where configured, and clear notice that release creates an immutable audit record.
-- **Rule:** Enforced server-side as well as visually; **Ally Care Ops cannot open or execute this gate**.
+- **Rule:** Enforced server-side as well as visually; **AP Care Ops cannot open or execute this gate**.
 
 ### 4.7 Aggregate Chart Card (`AC-CHART-CARD`)
 - **Purpose:** Standard privacy-safe executive chart container (`SRC-001` Section 10).

@@ -1,4 +1,4 @@
-# Ally Care — Provider Verification (`OPS-003`)
+# AP Care — Provider Verification (`OPS-003`)
 
 | Field | Value |
 |---|---|
@@ -14,12 +14,12 @@
 
 ## 1. Purpose & Regulatory Context
 
-Under Nigerian law, medical laboratory services are regulated by the **Medical Laboratory Science Council of Nigeria (MLSCN)**. Partnering with an unregistered, poorly staffed, or unequipped facility exposes students to false positives, breaches of dignity, and compromised chain of custody — and exposes Ally Care and host institutions to severe legal and reputational harm (`RSK-003`).
+Under Nigerian law, medical laboratory services are regulated by the **Medical Laboratory Science Council of Nigeria (MLSCN)**. Partnering with an unregistered, poorly staffed, or unequipped facility exposes students to false positives, breaches of dignity, and compromised chain of custody — and exposes AP Care and host institutions to severe legal and reputational harm (`RSK-003`).
 
-This document establishes Ally Care's **objective, documentary + physical verification standard** for all partner laboratories (screening and confirmatory), tracked inside the **Quality & Audit Workspace (Workspace 5)**.
+This document establishes AP Care's **objective, documentary + physical verification standard** for all partner laboratories (screening and confirmatory), tracked inside the **Quality & Audit Workspace (Workspace 5)**.
 
 > [!NOTE]
-> **Fact vs. Proposal Notice:** MLSCN statutory registration, licensed Medical Laboratory Scientist (MLS) oversight, and ISO 15189 / MLSCN Accreditation Scheme (MLSCN-AS) distinctions are grounded in Nigerian regulatory standards (see [`RESEARCH_SOURCE_REGISTER.md`](../01-market-research/RESEARCH_SOURCE_REGISTER.md)). Exact document-retention periods, acceptable temporary grace periods, and the `>= 5 years post-NYSC` supervision standard cited below must be confirmed against current MLSCN guidelines and signed off by Ally Care's qualified clinical adviser before live operations.
+> **Fact vs. Proposal Notice:** MLSCN statutory registration, licensed Medical Laboratory Scientist (MLS) oversight, and ISO 15189 / MLSCN Accreditation Scheme (MLSCN-AS) distinctions are grounded in Nigerian regulatory standards (see [`RESEARCH_SOURCE_REGISTER.md`](../01-market-research/RESEARCH_SOURCE_REGISTER.md)). Exact document-retention periods, acceptable temporary grace periods, and the `>= 5 years post-NYSC` supervision standard cited below must be confirmed against current MLSCN guidelines and signed off by AP Care's qualified clinical adviser before live operations.
 
 ---
 

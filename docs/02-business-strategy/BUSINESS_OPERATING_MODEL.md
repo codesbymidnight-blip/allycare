@@ -1,4 +1,4 @@
-# Ally Care — Business Operating Model (`BUS-002`)
+# AP Care — Business Operating Model (`BUS-002`)
 
 | Field | Value |
 |---|---|
@@ -14,10 +14,10 @@
 
 ## 1. Purpose
 
-This document defines **how Ally Care actually operates** by drawing hard, auditable boundaries across four distinct layers of responsibility:
+This document defines **how AP Care actually operates** by drawing hard, auditable boundaries across four distinct layers of responsibility:
 
-1. **Software Platform Layer** (Ally Care multi-tenant system)
-2. **Human Operations Layer** (Ally Care lean bootstrapped team)
+1. **Software Platform Layer** (AP Care multi-tenant system)
+2. **Human Operations Layer** (AP Care lean bootstrapped team)
 3. **Partner Laboratory Clinical Layer** (MLSCN-verified independent labs & confirmatory labs)
 4. **Institution Governance Layer** (tertiary institution leadership, Health Services, Bursary, Student Affairs)
 
@@ -36,14 +36,14 @@ flowchart TD
         I4["Run non-punitive welfare, counselling & appeals process"]
     end
 
-    subgraph L1["Layer 1: Ally Care Software Platform (Coordination Layer)"]
+    subgraph L1["Layer 1: AP Care Software Platform (Coordination Layer)"]
         S1["Enforce tenant isolation, RBAC & workflow state machine server-side"]
         S2["Coordinate onboarding, consent capture, payments & appointment slots"]
         S3["Route immutable lab results & versioned corrections without altering clinical meaning"]
         S4["Maintain double-entry financial ledger & tamper-evident audit logs"]
     end
 
-    subgraph L2["Layer 2: Ally Care Human Operations (Bootstrapped Team)"]
+    subgraph L2["Layer 2: AP Care Human Operations (Bootstrapped Team)"]
         O1["Onboard institutions, Bursary setups & programme configs"]
         O2["Source, verify (MLSCN/QA) & monitor partner laboratories"]
         O3["Staff tiered privacy-preserving support (no clinical data in tickets)"]
@@ -70,7 +70,7 @@ flowchart TD
 
 *Legend: **R** = Responsible (executes), **A** = Accountable (final authority/liability), **C** = Consulted, **I** = Informed.*
 
-| Operational Activity | Institution Governance | Ally Care Platform | Ally Care Human Ops | Partner Laboratory |
+| Operational Activity | Institution Governance | AP Care Platform | AP Care Human Ops | Partner Laboratory |
 |---|---|---|---|---|
 | Programme mandate, student welfare policy & non-punitive rules | **A / R** | I | C | I |
 | Lawful basis / consent wording & privacy notice approval* | **A** (with legal counsel) | R (presents & logs) | C (coordinates review) | C |
@@ -100,14 +100,14 @@ flowchart TD
 | **Student Portal** | Interface for Students touching Layer 1 & consuming Layer 3 outputs | Own records only; plain-language notice distinguishing presumptive vs. confirmatory results. |
 | **Laboratory Portal** | Layer 3 clinical interface backed by Layer 1 workflow engine | Only assigned institution/programme/cohort work visible; validation/release gated by verified MLS role. |
 | **University Dashboard** | Layer 4 governance interface backed by Layer 1 reporting engine | Aggregate-default with configurable small-group suppression; zero automated punitive triggers. |
-| **Ally Care Operations Console** | Layer 2 human operations workspace | No blanket access to clinical results; finance actions enforce maker-checker segregation. |
+| **AP Care Operations Console** | Layer 2 human operations workspace | No blanket access to clinical results; finance actions enforce maker-checker segregation. |
 | **Quality & Audit Workspace** | Layer 2/4 oversight & compliance interface | Read/oversight access constrained strictly to QA, MLSCN verification, immutable logs, and CAPA. |
 
 ---
 
 ## 5. Manual vs. Automated Operating Boundary (`PROPOSED`)
 
-Because Ally Care is bootstrapped and launching with a single pilot institution, **not every workflow should be automated on Day 1**:
+Because AP Care is bootstrapped and launching with a single pilot institution, **not every workflow should be automated on Day 1**:
 
 - **Must Be Automated & Server-Enforced in Platform (Never Manual):**
   - Tenant isolation and RBAC enforcement.
@@ -128,10 +128,10 @@ Detailed daily execution and staffing rhythm are documented in [`OPERATIONAL_PLA
 
 ## 6. Separation of Data Controller vs. Data Processor Roles (`OPEN DECISION` — Legal Confirmation Required)
 
-Under Nigeria's Data Protection Act (NDPA 2023) and NDPC General Application and Implementation Directive (GAID), the precise **controller / joint-controller / processor** allocation between the tertiary institution, Ally Care, and partner laboratories must be formally determined by Nigerian privacy counsel before go-live. As a **working hypothesis (`PROPOSED`)**:
+Under Nigeria's Data Protection Act (NDPA 2023) and NDPC General Application and Implementation Directive (GAID), the precise **controller / joint-controller / processor** allocation between the tertiary institution, AP Care, and partner laboratories must be formally determined by Nigerian privacy counsel before go-live. As a **working hypothesis (`PROPOSED`)**:
 - The **Institution** typically determines the purpose and cohort eligibility for institutional programmes (Data Controller for programme mandate).
 - **Partner Laboratories** act as independent Data Controllers (or regulated clinical holders) for clinical testing records, chain of custody, and laboratory validation artifacts required by MLSCN and health law.
-- **Ally Care** acts as Data Processor for institutional coordination workflows (and potentially an independent Controller solely for platform-level account security, billing records, and vendor compliance).
+- **AP Care** acts as Data Processor for institutional coordination workflows (and potentially an independent Controller solely for platform-level account security, billing records, and vendor compliance).
 
 No production DPA template may be treated as final until Nigerian legal counsel confirms this structure (see [`CONTRACT_AND_SETTLEMENT_TEMPLATES.md`](../12-business-and-finance/CONTRACT_AND_SETTLEMENT_TEMPLATES.md)).
 

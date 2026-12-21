@@ -1,4 +1,4 @@
-# Ally Care — Architecture Decision Records (`ADR-001` – `ADR-012`)
+# AP Care — Architecture Decision Records (`ADR-001` – `ADR-012`)
 
 | Field | Value |
 |---|---|
@@ -36,7 +36,7 @@
 ## `ADR-001`: Modular Monolith Over Microservices
 
 - **Status:** `PROPOSED`
-- **Context:** Ally Care is built by a bootstrapped team serving an initial single-institution pilot while covering 12 tightly coupled clinical, scheduling, consent, finance, and audit domains (`SRC-001` §§1, 5, 7). Microservices introduce network latency, distributed transactions, split schemas, operational toil, and higher hosting costs.
+- **Context:** AP Care is built by a bootstrapped team serving an initial single-institution pilot while covering 12 tightly coupled clinical, scheduling, consent, finance, and audit domains (`SRC-001` §§1, 5, 7). Microservices introduce network latency, distributed transactions, split schemas, operational toil, and higher hosting costs.
 - **Decision:** Implement all 12 domain modules inside **one modular monolith API codebase** with strict folder/module boundaries, explicit public application-service contracts, zero circular imports, and a separate stateless worker runtime executing background jobs from the same codebase.
 - **Alternatives Considered:**
   - *Microservices per domain* — Rejected: premature operational burden; makes ACID transactions across booking + payment + audit + outbox fragile.
@@ -56,7 +56,7 @@
 - **Alternatives Considered:**
   - *MongoDB / NoSQL document store* — Rejected: weaker multi-document ACID ergonomics for double-entry ledgers and relational composite tenant keys.
   - *MySQL 8* — Rejected: lacks native PostgreSQL-grade Row-Level Security policies and partial/expression indexing flexibility.
-  - *Supabase managed BaaS client-side queries* — Rejected: Ally Care prohibits direct browser-to-DB access (`SRC-001` §5); all access routes strictly through our server API.
+  - *Supabase managed BaaS client-side queries* — Rejected: AP Care prohibits direct browser-to-DB access (`SRC-001` §5); all access routes strictly through our server API.
 - **Consequences:**
   - *Positive:* Mature, widely understood in Nigeria; battle-tested reliability; transactional safety; seamless RLS + `FOR UPDATE` locking; point-in-time recovery (PITR).
   - *Negative:* Requires disciplined connection pooling, PgBouncer transaction-mode awareness for RLS session variables (`SET LOCAL`), and careful migration hygiene (expand-and-contract).
@@ -109,7 +109,7 @@
 ## `ADR-006`: Multi-Tenant Row-Scoped Isolation (`tenant_id` + Composite FKs + RLS)
 
 - **Status:** `PROPOSED`
-- **Context:** Ally Care hosts independent tertiary institutions on shared infrastructure. Cross-tenant exposure of health or identity data carries catastrophic reputational and NDPA 2023 liability (`NFR-001`).
+- **Context:** AP Care hosts independent tertiary institutions on shared infrastructure. Cross-tenant exposure of health or identity data carries catastrophic reputational and NDPA 2023 liability (`NFR-001`).
 - **Decision:** Use a **pooled schema** where every institution-owned table carries an immutable non-null **`tenant_id`**, foreign keys include **`(tenant_id, entity_id)` composite keys** to block cross-tenant joins at DB level, and **PostgreSQL RLS** enforces active tenant/provider scope set via `SET LOCAL` inside every transaction.
 - **Alternatives Considered:**
   - *Database-per-tenant* — Rejected: excessive connection-pool fragmentation, expensive managed DB costs, painful migrations across dozens of campuses for a bootstrapped team.
@@ -138,7 +138,7 @@
 ## `ADR-008`: Immutable Double-Entry Financial Ledger (Kobo Integer Minor Units)
 
 - **Status:** `PROPOSED`
-- **Context:** Payments involve multi-party splits (gross charge, taxes, gateway fee, partner lab payable, Ally Care coordination fee, institution allocation) plus partial/full refunds and PSP reconciliation (`FR-040`–`FR-044`). Floating-point math causes rounding drift; mutable balance columns erase audit evidence.
+- **Context:** Payments involve multi-party splits (gross charge, taxes, gateway fee, partner lab payable, AP Care coordination fee, institution allocation) plus partial/full refunds and PSP reconciliation (`FR-040`–`FR-044`). Floating-point math causes rounding drift; mutable balance columns erase audit evidence.
 - **Decision:** Store **all monetary values strictly as `BIGINT` integer minor units (kobo)** (zero floats/decimals in app math; percentage splits stored in integer basis points `bps` summing to `10,000`). Record all financial movements as **immutable balanced double-entry journal postings (`SUM(debits) == SUM(credits)`)**; corrections/refunds create compensating reversal journals linked to the original journal ID.
 - **Alternatives Considered:**
   - *Single mutable `payments` table with `status` and `balance` float* — Rejected: un-auditable, vulnerable to rounding drift and race conditions.

@@ -1,10 +1,10 @@
-# Ally Care — Brand & Design Asset Register
+# AP Care — Brand & Design Asset Register
 
 | Field | Value |
 |---|---|
 | **Document ID** | `BRD-005` |
 | **Status** | `DRAFT — PENDING REVIEW` |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Last Updated** | `2026-12-21` |
 | **Owner** | Ally Partners — Design Operations & Governance Lead |
 | **Source References** | `SRC-001` (Section 15), `SRC-002` (Original archive + 9 extracted files) |
@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-Per `SRC-001` Section 15, every visual, typographic, iconographic, photographic, and brand asset used by **Ally Care** must be formally registered with provenance, licensing/terms, technical encoding, status, and accessibility alt text. Unregistered, hotlinked, AI-hallucinated, or unverified assets are **prohibited** in product builds, documentation, and external collateral.
+Per `SRC-001` Section 15, every visual, typographic, iconographic, photographic, and brand asset used by **AP Care** must be formally registered with provenance, licensing/terms, technical encoding, status, and accessibility alt text. Unregistered, hotlinked, AI-hallucinated, or unverified assets are **prohibited** in product builds, documentation, and external collateral. *(Note: preserved `SRC-002` raster files still display the legacy `Ally Care` wordmark; updated `AP Care` SVG masters are tracked under `AST-REQ-001` / `DEC-009`.)*
 
 ---
 
@@ -41,7 +41,7 @@ These assets must be produced or sourced **after** `DEC-001` naming clearance an
 
 | Planned Asset ID | Deliverable | Source / Licensing Requirement | Owner / Gate | Status |
 |---|---|---|---|---|
-| `AST-REQ-001` | Master SVG logo suite (horizontal, stacked, reversed, monochrome, 8pt symbol, 4-arm icon, maskable PWA) | Commissioned vector work with signed IP assignment deed | Brand Designer / `DEC-009` | `MISSING — ACTION REQUIRED` |
+| `AST-REQ-001` | Master SVG logo suite rendered with updated **`AP Care`** wordmark (horizontal, stacked, reversed, monochrome, 8pt symbol, 4-arm icon, maskable PWA) | Commissioned vector work with signed IP assignment deed | Brand Designer / `DEC-009` | `MISSING — ACTION REQUIRED` |
 | `AST-REQ-002` | True-format favicon & app-icon pack (`favicon.ico`, `180/192/512px` transparent PNGs, Open Graph `1200×630` WebP) | Generated from `AST-REQ-001` | Brand Designer / `DEC-009` | `MISSING — ACTION REQUIRED` |
 | `AST-REQ-003` | Seamless SVG pattern tiles (Panels 1–4) | Generated from `AST-REQ-001` | Brand Designer / `DEC-009` | `MISSING — ACTION REQUIRED` |
 | `AST-REQ-004` | Self-hosted variable fonts: `Plus Jakarta Sans` (or `Inter`) & `JetBrains Mono` (WOFF2 subset) | SIL Open Font License 1.1 (verify licence text stored alongside font package) | Frontend Lead / `DEC-011` | `PROPOSED — NOT YET BUNDLED` |

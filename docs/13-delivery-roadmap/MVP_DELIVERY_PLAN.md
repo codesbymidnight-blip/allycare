@@ -1,4 +1,4 @@
-# Ally Care — MVP Delivery Plan
+# AP Care — MVP Delivery Plan
 
 | Field | Value |
 |---|---|
@@ -132,7 +132,7 @@ Canonical detailed sign-off sheet lives in [`../10-quality-assurance/RELEASE_CHE
 - [ ] `DEC-001` naming/trademark clearance completed; CAC entity incorporated; final brand domains/assets locked (`DEC-009`, `010`).
 - [ ] `DEC-016` pilot institution written approval & MSA executed (scope, recipients, suppression `k`, fee schedule, zero-expulsion clause).
 - [ ] `DEC-017` cloud residency + cross-border transfer basis signed off by Nigerian legal counsel.
-- [ ] `DEC-018` Controller/Processor allocation & signed DPAs (Institution ↔ Ally Care; Lab ↔ Ally Care).
+- [ ] `DEC-018` Controller/Processor allocation & signed DPAs (Institution ↔ AP Care; Lab ↔ AP Care).
 - [ ] `DEC-019` NDPA Section 28 DPIA signed; legal-approved consent/notice & minor/under-18 wording active; DPO published.
 - [ ] `DEC-021` clinical SOPs, confirmatory GC-MS/LC-MS/MS pathway, MRO/dual-control scope, and appeals SOP signed off.
 - [ ] `DEC-022` retention durations & legal-hold rules configured.

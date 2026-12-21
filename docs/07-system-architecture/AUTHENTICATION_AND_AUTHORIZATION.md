@@ -1,4 +1,4 @@
-# Ally Care — Authentication & Authorization Architecture
+# AP Care — Authentication & Authorization Architecture
 
 | Field | Value |
 |---|---|
@@ -51,7 +51,7 @@
 | **Authorised Partner Lab MLS (`LAB` — Authorise / Amend)** | **Mandatory** | TOTP Authenticator App (+ step-up on release/amendment) |
 | **University Student-Level Viewer (`SCR-UNI-06`)** | **Mandatory** | TOTP Authenticator App |
 | **University Programme Approver / General Admin (`UNI`)** | **Mandatory** | TOTP Authenticator App |
-| **Ally Care Ops / Finance / Support (`OPS`)** | **Mandatory** | TOTP Authenticator App |
+| **AP Care Ops / Finance / Support (`OPS`)** | **Mandatory** | TOTP Authenticator App |
 | **Quality & Audit (`QA`)** | **Mandatory** | TOTP Authenticator App |
 | **Student (`STU`)** | Optional / Policy-configurable (contact OTP verified on activation & sensitive changes) | Email/SMS OTP step-up or optional TOTP |
 

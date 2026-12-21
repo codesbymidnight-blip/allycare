@@ -1,4 +1,4 @@
-# Ally Care — Threat Model
+# AP Care — Threat Model
 
 | Field | Value |
 |---|---|
@@ -64,7 +64,7 @@ flowchart LR
 - **TB0 → TB1:** Spoofed callers, credential stuffing, forged webhooks, XSS/injection payloads, malicious file uploads.
 - **TB1 → TB2:** Parameter tampering (IDOR, mass assignment), privilege escalation, tenant context spoofing, race conditions.
 - **TB2 → TB3:** Connection-pool RLS bleed, shared cache collisions, worker stale-permission export reads, audit/result tampering.
-- **Internal Human Boundary:** Curious Ally Care Ops staff, non-clinical University Deans attempting student re-identification, compromised privileged accounts, or rogue lab personnel.
+- **Internal Human Boundary:** Curious AP Care Ops staff, non-clinical University Deans attempting student re-identification, compromised privileged accounts, or rogue lab personnel.
 
 ---
 
@@ -88,7 +88,7 @@ flowchart LR
 | `THR-006` | **University Admin Inferring Individual Result via Small Cell:** Non-clinical Dean applies cascading department/year/gender filters (`k = 1` or `2`) or subtracts totals from grand total to identify a student. | I | High / High | **HIGH** | Server-side small-group suppression (`k` floor, provisional `k = 5` pending privacy review) + **complementary suppression** across both charts and exports (`FR-049`). | `TC-SEC-06`, `FR-049` |
 | `THR-007` | **Student-to-Student Horizontal Access:** Student modifies API route/ID/roster-match input to view another student's appointment, invoice, or screening result. | I, S | High / High | **HIGH** | Strict ownership ABAC check (`record.student_id === actor.student_id`); roster-match returns uniform error without disclosing sibling existence (`FR-016`). | `TC-SEC-04`, `FR-004` |
 | `THR-008` | **Lab Accessing Unassigned Institution / Programme Work:** Partner Lab Staff queries orders, specimens, or students outside its assigned programme or service role (e.g., primary lab reads confirmatory queue). | I, E | Med / High | **HIGH** | Explicit `provider_assignment` table gating every lab query (`FR-023`); entry vs. authoriser role split (`FR-034`, `FR-036`). | `TC-SEC-05`, `FR-023` |
-| `THR-009` | **Ally Care Ops Snooping Clinical Records:** Internal support/ops employee browses student results out of curiosity or personal connection. | I, E | Med / High | **HIGH** | Zero blanket clinical read on `OPS_*` roles (`FR-055`); clinical inspection requires **Break-Glass** with distinct approver, short TTL, alert to QA/Security, and mandatory post-event review. | `TC-SEC-07`, `FR-055` |
+| `THR-009` | **AP Care Ops Snooping Clinical Records:** Internal support/ops employee browses student results out of curiosity or personal connection. | I, E | Med / High | **HIGH** | Zero blanket clinical read on `OPS_*` roles (`FR-055`); clinical inspection requires **Break-Glass** with distinct approver, short TTL, alert to QA/Security, and mandatory post-event review. | `TC-SEC-07`, `FR-055` |
 | `THR-010` | **Forged or Replayed Payment Webhooks:** Attacker sends fake Paystack/Flutterwave `charge.success` payload or replays valid webhook to double-credit invoices/settlements. | S, T | High / High | **HIGH** | Raw-body HMAC verification, server-to-server status verification, unique PSP event/reference constraint, idempotent double-entry ledger posting (`FR-042`, `FR-043`, `NFR-011`). | `TC-SEC-10`, `TC-FIN-xx` |
 | `THR-011` | **Insider Tampering of Audit Logs or Result History:** Privileged DB/app user deletes adverse result, rewrites correction reason, or erases suspicious access log. | T, R | Low / Critical | **HIGH** | App DB role lacks `UPDATE`/`DELETE` on `audit_events`, `result_versions`, `ledger_journals`, `custody_events`; hash-chaining / WORM backup sink (`FR-038`, `FR-052`). | `TC-SEC-15`, `FR-052` |
 | `THR-012` | **Fake or Expired MLS Credential Upload:** Unqualified clinic uploads forged/expired MLSCN certificate or malware-laden PDF to pass lab onboarding or authorise results. | S, T | Med / High | **HIGH** | Private quarantine bucket + MIME/magic-byte check + AV scan (`FR-021`); manual QA dual-verification + MLSCN registry cross-check ([`PROVIDER_VERIFICATION.md`](../11-operations/PROVIDER_VERIFICATION.md)); hard automated gate blocking expired credentials (`FR-022`). | `TC-SEC-12`, `FR-022` |

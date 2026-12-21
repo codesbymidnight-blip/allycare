@@ -1,4 +1,4 @@
-# Ally Care — Support Workflows (`OPS-005`)
+# AP Care — Support Workflows (`OPS-005`)
 
 | Field | Value |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 1. Core Support Principle: Privacy-Preserving Helpdesk
 
-Support operations touch stressed students, busy lab technicians, and institutional staff — making helpdesks one of the **most common accidental PHI/health-data leak vectors**. Ally Care enforces **zero clinical result exposure** in support channels:
+Support operations touch stressed students, busy lab technicians, and institutional staff — making helpdesks one of the **most common accidental PHI/health-data leak vectors**. AP Care enforces **zero clinical result exposure** in support channels:
 
 > [!CAUTION]
 > **Hard Support Privacy Rules:**
@@ -45,7 +45,7 @@ flowchart TD
 | Tier | Handled By | Scope | Data Access Boundary |
 |---|---|---|---|
 | **Tier 0** | Automated UI & Help Centre | Plain-language FAQ, payment receipt PDF, reschedule link, privacy rights guide, "what presumptive means" guide | Own record only (authenticated user) |
-| **Tier 1** | Ally Care Support Agent (Ops Console) | Password/OTP resets, matric-number mismatch intake, slot booking/cancellation guidance, directions to verified lab, general ticket triage | Basic account & booking metadata only — **NO clinical values, NO waiver source visibility where avoidable** |
+| **Tier 1** | AP Care Support Agent (Ops Console) | Password/OTP resets, matric-number mismatch intake, slot booking/cancellation guidance, directions to verified lab, general ticket triage | Basic account & booking metadata only — **NO clinical values, NO waiver source visibility where avoidable** |
 | **Tier 2** | Finance Lead / Tech Lead / Ops Lead | Unmatched payment traces, dual-control refunds, gateway failures, cohort roster import errors, lab slot re-balancing, portal bugs | Ledger/transaction refs or system logs (masked PII) — **NO clinical values** |
 | **Tier 3** | QA Lead / Clinical Adviser / Partner Lab MLS / Institutional Health Liaison / DPCO / Founder | Contested result appeals, recollection disagreements, alleged lab misconduct, privacy complaints, DSARs (NDPA rights), `SEV-1`/`SEV-2` escalations | Strict role-gated access inside Workspace 2 / Workspace 3 / Workspace 5 **only** — never free-text ticket export |
 

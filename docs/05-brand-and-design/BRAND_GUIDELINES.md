@@ -1,10 +1,10 @@
-# Ally Care — Brand Guidelines
+# AP Care — Brand Guidelines
 
 | Field | Value |
 |---|---|
 | **Document ID** | `BRD-002` |
 | **Status** | `DRAFT — PENDING REVIEW` |
-| **Version** | `1.0.0` |
+| **Version** | `1.1.0` |
 | **Last Updated** | `2026-12-21` |
 | **Owner** | Ally Partners — Brand & Design Lead |
 | **Source References** | `SRC-001` (Section 15), `SRC-002` (`BRAND_GUIDELINES.md` + 8 visual assets) |
@@ -14,7 +14,14 @@
 
 ## 1. Purpose & Scope
 
-This document is the unified day-to-day brand book for **Ally Care** (working brand name; see `DEC-001`). It translates the supplied visual baseline (`SRC-002`) into enforceable rules for product design, marketing collateral, student communications, institutional proposals, and documentation.
+This document is the unified day-to-day brand book for **AP Care** *(endorsed as **`AP Care — an Ally Partners platform`**; working brand name pending formal `DEC-001` CAC/trademark clearance)*. It translates the supplied visual baseline (`SRC-002`) into enforceable rules for product design, marketing collateral, student communications, institutional proposals, and documentation.
+
+### Canonical Naming & Casing Rules (`DEC-001`)
+- **Always write:** **`AP Care`** (two words, capital `AP`, capital `Care`; `APCare` only inside domains/handles where spaces are invalid).
+- **SMS Sender ID:** `AP Care` (7 characters — fits Nigeria's 11-character alphanumeric limit).
+- **App-Store Title (future native apps only):** `AP Care — Campus Health` or `AP Care by Ally Partners` (to differentiate from unrelated global apps).
+- **Prohibited Variants:** Never use `ap Care - App`, `Ally Partner Care`, legacy `Ally Care` *(except when quoting `SRC-001`/`SRC-002` historical filenames)*, or standalone **`APC`** *(political party / `APC Cares` association in Nigeria)*.
+- **Parent Endorsement:** Use `Ally Partners` strictly as the parent organisation endorsement (*"AP Care by Ally Partners"*).
 
 For deep technical detail, consult the companion specifications:
 - Positioning & voice → [`BRAND_STRATEGY.md`](BRAND_STRATEGY.md)
@@ -47,7 +54,7 @@ These six hex values come directly from `SRC-002` ([`source-materials/brand-asse
 
 - **Primary Mark:** 8-point folded-ribbon knot framing a negative-space cross ([`ally_care_logo_rebrand.png`](../../source-materials/brand-assets/logos/ally_care_logo_rebrand.png)).
 - **Small Optical Mark / Favicon:** Simplified 4-arm folded-ribbon cross inside a Deep Indigo `#3B3E95` rounded squircle ([`ally_care_app_icon_favicon.png`](../../source-materials/brand-assets/icons/ally_care_app_icon_favicon.png)).
-- **Wordmark:** Use **solid Deep Indigo `#3B3E95`** on light surfaces for UI headers and small locks (better legibility/contrast); reserve the **two-tone `Ally` (`#3B3E95`) / `Care` (`#54C1C9`)** version strictly for large display placements or pending designer vector approval (`DEC-009`). On `#272968` Dark Indigo, render wordmark in `#FFFFFF`.
+- **Wordmark:** Use **solid Deep Indigo `#3B3E95`** on light surfaces for UI headers and small locks (better legibility/contrast); reserve the **two-tone `AP` (`#3B3E95`) / `Care` (`#54C1C9`)** version strictly for large display placements or pending designer vector approval (`DEC-009`). On `#272968` Dark Indigo, render wordmark in `#FFFFFF`. *(Note: supplied `SRC-002` raster assets still show legacy `Ally Care` text and will be updated to `AP Care` during `DEC-009` SVG vectorisation.)*
 - **Superseded Concepts:** Never use assets inside `source-materials/brand-assets/initial_concepts/` in any live product, mock, or presentation.
 - **Full Rules:** See [`LOGO_USAGE.md`](LOGO_USAGE.md).
 
@@ -71,7 +78,7 @@ These six hex values come directly from `SRC-002` ([`source-materials/brand-asse
 
 ## 5. Graphic Language & Motif System
 
-The rebranded 4-panel motif sheet ([`ally_care_motif_pattern_sheet_rebrand.png`](../../source-materials/brand-assets/motifs/ally_care_motif_pattern_sheet_rebrand.png)) defines Ally Care's signature graphic assets:
+The rebranded 4-panel motif sheet ([`ally_care_motif_pattern_sheet_rebrand.png`](../../source-materials/brand-assets/motifs/ally_care_motif_pattern_sheet_rebrand.png)) defines AP Care's signature graphic assets:
 
 | Panel | Visual Pattern | Intended Surface & Opacity | Avoid |
 |---|---|---|---|
@@ -114,4 +121,4 @@ Detailed specs appear in [`VISUAL_IDENTITY.md`](VISUAL_IDENTITY.md).
 | `#54C1C9` fails WCAG 2.2 AA on light backgrounds | `PROPOSED FIX` | Adopt `#1D6F77` accessible teal text token | `DEC-008` |
 | No approved font files specified in `SRC-002` | `PROPOSED FIX` | Approve `Plus Jakarta Sans` (or `Inter`) + `JetBrains Mono` | `DEC-011` |
 | Tagline vs multi-programme expansion | `OPEN DECISION` | Confirm Phase 1 tagline scope | `DEC-010` |
-| External `ALLYCare` / BAS Group naming conflict | `CRITICAL GATE` | Complete CAC & trademark clearance before commercial lock-in | `DEC-001` |
+| Legacy `Ally Care` text baked into `SRC-002` assets / BAS Group `ALLYCare` conflict | `TRANSITIONED` | Adopted `AP Care`; commission SVG wordmark update (`DEC-009`) & finish CAC/TM search (`DEC-001`) | `DEC-001`, `DEC-009` |

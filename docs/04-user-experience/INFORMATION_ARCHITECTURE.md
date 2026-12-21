@@ -1,4 +1,4 @@
-# Ally Care — Information Architecture & Route Hygiene
+# AP Care — Information Architecture & Route Hygiene
 
 | Field | Value |
 |---|---|
@@ -18,13 +18,13 @@
 
 ```mermaid
 flowchart TD
-    ROOT["Ally Care Platform"]
+    ROOT["AP Care Platform"]
     ROOT --> PUB["Public & Auth Shell<br/>(SCR-PUB-01..06)"]
     ROOT --> ACCT["Shared Account & Security<br/>(/account/security, /account/preferences)"]
     ROOT --> STU["1. Student Portal<br/>(/student/* | SCR-STU-01..10)"]
     ROOT --> LAB["2. Laboratory Portal<br/>(/lab/* | SCR-LAB-01..09)"]
     ROOT --> UNI["3. University Dashboard<br/>(/university/* | SCR-UNI-01..08)"]
-    ROOT --> OPS["4. Ally Care Operations Console<br/>(/ops/* | SCR-OPS-01..10)"]
+    ROOT --> OPS["4. AP Care Operations Console<br/>(/ops/* | SCR-OPS-01..10)"]
     ROOT --> QA["5. Quality & Audit Workspace<br/>(/qa/* | SCR-QA-01..07)"]
 ```
 
@@ -97,13 +97,13 @@ flowchart TD
 | `SCR-UNI-07` | `/university/finance` | Approved Finance & Fee Allocation Summary | Finance | `FR-040`, `FR-048`, `FR-051` |
 | `SCR-UNI-08` | `/university/settings` | Institutional Users, Notices & Audit Activity | Settings | `FR-008`, `FR-009`, `FR-052` |
 
-### 3.4 Ally Care Operations Console (`OPS` — `SCR-OPS-01..10`)
+### 3.4 AP Care Operations Console (`OPS` — `SCR-OPS-01..10`)
 - **Primary Navigation (Left Sidebar, Grouped):** *Operations:* Overview, Institutions, Providers, Programmes, Scheduling, Exceptions · *Finance:* Ledger & Reconciliation, Refunds · *Platform:* System & Queues, Support & Break-Glass.
 - **Access Boundary:** Internal staff; **no blanket clinical-record access** (`FR-055`).
 
 | Screen ID | Route | Screen Title | Primary Navigation Group | Key `FR` Links |
 |---|---|---|---|---|
-| `SCR-OPS-01` | `/ops` | Ally Care Operations Overview | Operations → Overview | `FR-048` |
+| `SCR-OPS-01` | `/ops` | AP Care Operations Overview | Operations → Overview | `FR-048` |
 | `SCR-OPS-02` | `/ops/institutions` | Tenant & Institution Onboarding | Operations → Institutions | `FR-006`, `FR-007`, `FR-008` |
 | `SCR-OPS-03` | `/ops/providers` | Provider Network & Credential Verification | Operations → Providers | `FR-020`–`FR-023` |
 | `SCR-OPS-04` | `/ops/programmes` | Programme Setup & Policy Publishing | Operations → Programmes | `FR-010`–`FR-013` |
@@ -162,7 +162,7 @@ Users who legitimately hold multiple memberships (e.g., an MLS authoriser suppor
 ## 6. Breadcrumb & Strict URL Hygiene Rule (`NFR-004`, `SRC-001` §14)
 
 ### 6.1 Mandatory URL Hygiene Rules
-URLs are routinely recorded in browser histories, HTTP `Referer` headers, proxy logs, screenshots, and analytics pipelines. Therefore, **Ally Care URLs MUST NEVER contain:**
+URLs are routinely recorded in browser histories, HTTP `Referer` headers, proxy logs, screenshots, and analytics pipelines. Therefore, **AP Care URLs MUST NEVER contain:**
 - Raw screening outcomes or clinical descriptors (e.g., **FORBIDDEN:** `/results?status=presumptive-positive`, `/student/drug-test-failed`).
 - Personally Identifiable Information (matric numbers, national IDs/NIN, emails, phone numbers, full names).
 - Authentication tokens, invite secrets, MFA codes, or signed storage keys in standard query strings (`?token=...`, `?jwt=...`).

@@ -1,4 +1,4 @@
-# Ally Care — Design Tokens Specification
+# AP Care — Design Tokens Specification
 
 | Field | Value |
 |---|---|

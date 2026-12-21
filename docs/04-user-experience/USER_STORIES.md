@@ -1,4 +1,4 @@
-# Ally Care — User Stories & Acceptance Criteria
+# AP Care — User Stories & Acceptance Criteria
 
 | Field | Value |
 |---|---|
@@ -48,7 +48,7 @@
 - **Story:** As an authorised student, I want to review an itemised fee summary (including any approved waiver/sponsorship credit) and pay securely through a licensed payment gateway, so that I am never surprised by hidden charges or charged twice on a slow connection.
 - **Mapped `FR`s / Screen:** `FR-041`, `FR-042` | `SCR-STU-05`
 - **Acceptance Criteria:**
-  - **Given** I owe a non-zero fee, **when** I tap *Pay Now* twice quickly on a slow 3G connection, **then** the server reuses my idempotency key and redirects me to one hosted PSP checkout page without asking for or storing raw card details on Ally Care.
+  - **Given** I owe a non-zero fee, **when** I tap *Pay Now* twice quickly on a slow 3G connection, **then** the server reuses my idempotency key and redirects me to one hosted PSP checkout page without asking for or storing raw card details on AP Care.
   - **Given** the PSP browser redirect returns before the webhook arrives, **when** `/student/payments` loads, **then** it displays *"Verifying payment…"* and does **not** unlock booking until a signed webhook or server-to-server verification confirms payment.
 
 ### `US-STU-06` — Download Privacy-Safe Payment Receipt
@@ -205,15 +205,15 @@
 - **Story:** As a university bursar/admin, I want to review approved fee-allocation and waiver summaries and manage delegated institutional user seats, so that governance and bursary oversight remain transparent and separated by duty.
 - **Mapped `FR`s / Screen:** `FR-009`, `FR-040`, `FR-048` | `SCR-UNI-07`, `SCR-UNI-08`
 - **Acceptance Criteria:**
-  - **Given** I open `/university/finance`, **when** viewing a period summary, **then** I see paid counts, waivers issued, gross collected, and institution allocation payable/settled—strictly outcome-neutral and free of internal Ally Care margins unless contracted.
+  - **Given** I open `/university/finance`, **when** viewing a period summary, **then** I see paid counts, waivers issued, gross collected, and institution allocation payable/settled—strictly outcome-neutral and free of internal AP Care margins unless contracted.
   - **Given** a general admin attempts to self-grant the student-level clinical role inside `/university/settings`, **then** the server blocks the request.
 
 ---
 
-## 4. Ally Care Operations Console Stories (`US-OPS-01` – `US-OPS-10`)
+## 4. AP Care Operations Console Stories (`US-OPS-01` – `US-OPS-10`)
 
 ### `US-OPS-01` — Monitor Platform Operations & Queue Health Overview
-- **Story:** As an Ally Care operations specialist, I want a consolidated operational overview of active tenants, onboarding status, exception counts, and SLA queues without viewing raw clinical results, so that I can triage bottlenecks safely.
+- **Story:** As an AP Care operations specialist, I want a consolidated operational overview of active tenants, onboarding status, exception counts, and SLA queues without viewing raw clinical results, so that I can triage bottlenecks safely.
 - **Mapped `FR`s / Screen:** `FR-048`, `NFR-016` | `SCR-OPS-01`
 - **Acceptance Criteria:**
   - **Given** I open `/ops`, **when** the bootstrap payload renders, **then** I see tenant status counts, pending approvals, exception backlog, and queue freshness timestamps—with zero clinical result values exposed.
@@ -249,20 +249,20 @@
   - **Given** a confirmatory referral breaches its SLA threshold or a PSP webhook fails verification, **when** I open `/ops/exceptions`, **then** the item surfaces with `correlation_id`, stage, age, and safe action controls—without exposing screening outcome values.
 
 ### `US-OPS-07` — Configure Contract-Specific Fee Schedules
-- **Story:** As an Ally Care finance officer, I want to create versioned, effective-dated fee schedules itemising gross fee, tax, gateway fee rule, lab payable, Ally Care fee, and institution allocation in kobo, so that every institution contract runs accurately without hardcoded defaults or outcome-linked pricing.
+- **Story:** As an AP Care finance officer, I want to create versioned, effective-dated fee schedules itemising gross fee, tax, gateway fee rule, lab payable, AP Care fee, and institution allocation in kobo, so that every institution contract runs accurately without hardcoded defaults or outcome-linked pricing.
 - **Mapped `FR`s / Screen:** `FR-040` | `SCR-OPS-07`
 - **Acceptance Criteria:**
   - **Given** percentage split inputs do not sum to exact `10,000 bps` (100%), **when** I save a schedule, **then** the server rejects it.
   - **Given** any attempt to link a fee component to positive/negative test outcomes, **then** the schema provides zero outcome fields and rejects unexpected payload keys.
 
 ### `US-OPS-08` — Reconcile Immutable Balanced Ledger & Discrepancies
-- **Story:** As an Ally Care finance officer, I want to inspect immutable double-entry ledger journals and match PSP settlement statements against internal entries, so that every kobo reconciles cleanly across partners.
+- **Story:** As an AP Care finance officer, I want to inspect immutable double-entry ledger journals and match PSP settlement statements against internal entries, so that every kobo reconciles cleanly across partners.
 - **Mapped `FR`s / Screen:** `FR-043`, `FR-044` | `SCR-OPS-07`
 - **Acceptance Criteria:**
   - **Given** a PSP settlement batch is imported, **when** matching executes, **then** exact matches confirm automatically and any amount/reference variance enters the discrepancy exception queue—with zero edit/delete actions on posted journals.
 
 ### `US-OPS-09` — Execute Dual-Controlled Partial & Full Refunds
-- **Story:** As an Ally Care finance officer (Maker or Checker), I want to initiate and dual-approve partial or full refunds that automatically unwind each party's ledger split proportionally, so that refunds remain fair, accurate, and audit-ready.
+- **Story:** As an AP Care finance officer (Maker or Checker), I want to initiate and dual-approve partial or full refunds that automatically unwind each party's ledger split proportionally, so that refunds remain fair, accurate, and audit-ready.
 - **Mapped `FR`s / Screen:** `FR-044` | `SCR-OPS-08`
 - **Acceptance Criteria:**
   - **Given** I created a refund request above the dual-control threshold, **when** I attempt to approve my own request, **then** the server returns HTTP `403`.
@@ -286,7 +286,7 @@
   - **Given** I sign in with MFA to `/qa`, **then** I see live counts with `last_updated_at` timestamps and zero mutating controls over financial settlements or clinical results.
 
 ### `US-QA-02` — Verify Partner Lab Licence & Credential Evidence
-- **Story:** As a QA auditor, I want to inspect uploaded MLSCN/facility/practitioner credential files stored privately and record verification decisions with expiry dates, so that only qualified partners operate on Ally Care.
+- **Story:** As a QA auditor, I want to inspect uploaded MLSCN/facility/practitioner credential files stored privately and record verification decisions with expiry dates, so that only qualified partners operate on AP Care.
 - **Mapped `FR`s / Screen:** `FR-021`, `FR-022` | `SCR-QA-02`
 - **Acceptance Criteria:**
   - **Given** a lab uploads a renewed licence PDF, **when** I open it via an expiring signed view link and approve with expiry date, **then** the verification status, actor ID, and timestamp persist immutably and lift expiry warnings.

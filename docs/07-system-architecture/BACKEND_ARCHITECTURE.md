@@ -1,4 +1,4 @@
-# Ally Care — Backend Architecture (Modular Monolith)
+# AP Care — Backend Architecture (Modular Monolith)
 
 | Field | Value |
 |---|---|
@@ -62,7 +62,7 @@ Each module follows an identical 4-layer clean internal layout:
 | `M02` | **Tenant & Institution** | `tenants`, `campuses`, `faculties`, `departments`, `academic_sessions`, `cohorts`, `tenant_configs`, `tenant_admin_delegations` | `FR-006`–`FR-009` | Immutable `tenant_id`; suppression floor `k` cannot drop below platform minimum; self-granting elevated roles blocked. |
 | `M03` | **Programme Management** | `programmes`, `programme_versions`, `programme_panels`, `programme_policies`, `notice_versions` | `FR-010`–`FR-014` | Published versions immutable (`v+1` required for edits); drug-screening cannot publish without verified primary lab + confirmatory pathway. |
 | `M04` | **Student Onboarding** | `roster_import_batches`, `cohort_records`, `student_profiles`, `eligibility_evaluations`, `authorisation_records` | `FR-015`–`FR-019` | CSV formula injection stripped; mismatch hides other students; versioned consent/authorisation never overwritten; required before payment/booking. |
-| `M05` | **Provider Network** | `providers`, `provider_locations`, `provider_credentials`, `practitioner_credentials`, `qc_eqa_evidence`, `provider_assignments` | `FR-020`–`FR-023` | Separate entity from Ally Care; expired/suspended mandatory credential blocks assignment & result authorisation (`FR-022`). |
+| `M05` | **Provider Network** | `providers`, `provider_locations`, `provider_credentials`, `practitioner_credentials`, `qc_eqa_evidence`, `provider_assignments` | `FR-020`–`FR-023` | Separate entity from AP Care; expired/suspended mandatory credential blocks assignment & result authorisation (`FR-022`). |
 | `M06` | **Scheduling** | `slot_templates`, `slots`, `appointments`, `appointment_events`, `waitlist_entries` | `FR-024`–`FR-028` | `booked_count <= capacity` DB check + `FOR UPDATE` row lock (`NFR-010`); reschedule frees old + locks new atomically. |
 | `M07` | **Screening Coordination** | `screening_orders`, `specimens`, `chain_of_custody_events`, `confirmatory_referrals` | `FR-029`–`FR-033` | Order pins `programme_version_id`; pseudonymised non-PII `specimen_code`; append-only custody events; auto-referral on `presumptive_positive`. |
 | `M08` | **Results** | `result_entries`, `result_versions`, `result_authorisations`, `result_releases`, `correction_requests` | `FR-034`–`FR-039` | Strict enum (`negative`, `presumptive_positive`, `invalid`, `inconclusive`); dual-control MLS separates entry vs authoriser; **DB forbids UPDATE/DELETE**; **zero adverse-action hooks**. |
