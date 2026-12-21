@@ -38,12 +38,12 @@ apps/web/src/
 │   │   ├── how-it-works/            # /how-it-works
 │   │   ├── partners/                # /partners
 │   │   ├── help/                    # /help & /privacy
-│   │   └── auth/                    # /auth/login, /auth/activate, /auth/reset-password, /auth/mfa
+│   │   └── auth/                    # /auth/sign-in, /auth/activate, /auth/mfa, /auth/reset-password
 │   ├── (account)/                   # Shared across all 5 authenticated workspaces
 │   │   └── account/                 # /account/security, /account/preferences, /account/mfa-setup
 │   ├── (student)/student/           # 1. Student Portal (SCR-STU-01..10 — Mobile bottom nav)
 │   ├── (lab)/lab/                   # 2. Laboratory Portal (SCR-LAB-01..09 — #272968 sidebar)
-│   ├── (university)/university/     # 3. University Dashboard (SCR-UNI-01..08 — Light exec shell)
+│   ├── (institution)/institution/   # 3. University / Institution Dashboard (SCR-UNI-01..08 — Light exec shell)
 │   ├── (ops)/ops/                   # 4. AP Care Operations Console (SCR-OPS-01..10 — Tower shell)
 │   └── (qa)/qa/                     # 5. Quality & Audit Workspace (SCR-QA-01..07 — Neutral rail)
 ├── components/
@@ -59,7 +59,7 @@ apps/web/src/
 └── messages/                        # Externalised English UI copy (ready for localisation, NFR-021)
 ```
 
-> **Route Reconciliation Item (Pre-Phase 2 Cleanup):** [`INFORMATION_ARCHITECTURE.md`](../04-user-experience/INFORMATION_ARCHITECTURE.md) (`UX-004`) routes University Dashboard under `/university/*` and login under `/auth/login`, whereas [`SCREEN_INVENTORY.md`](../05-brand-and-design/SCREEN_INVENTORY.md) (`DSN-006`) lists `/institution/*` and `/auth/sign-in`. **Confirm one canonical path mapping** (recommended: `/university/*` and `/auth/login` per `UX-004`) during Phase 2 kickoff before generating routes.
+> **Route Reconciliation (`DEC-025` — `APPROVED` `2026-12-22`):** Canonical UI route segments are locked to **`/institution/*`** and **`/auth/sign-in`** matching [`SCREEN_INVENTORY.md`](../05-brand-and-design/SCREEN_INVENTORY.md) (`DSN-006`) and updated [`INFORMATION_ARCHITECTURE.md`](../04-user-experience/INFORMATION_ARCHITECTURE.md) (`UX-004`). REST API endpoints use `/api/v1/institution/*` and `POST /api/v1/auth/login`.
 
 ---
 

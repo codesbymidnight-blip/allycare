@@ -72,7 +72,7 @@ Each of the **5 workspaces** loads its initial view in **one typed bootstrap req
 |---|---|---|---|---|
 | `GET` | `/api/v1/student/dashboard` | `STUDENT` | Active order stage summary, onboarding/consent gate status, payment/waiver status, next appointment pass, latest **released** result alert flag (no raw analytes until explicit view), unread privacy-safe notification count. | `GET /api/v1/student/appointments`, `GET /api/v1/student/results`, `GET /api/v1/student/receipts`, `GET /api/v1/support/tickets` |
 | `GET` | `/api/v1/lab/workbench` | `LAB_CHECKIN`, `LAB_TECH`, `LAB_MLS`, `LAB_ADMIN` (MFA) | Assigned lab/branch metadata, credential expiry warning banner, today's check-in count, queue counts (pending collection, lab processing, awaiting MLS auth, pending confirmatory referral), SLA breach alerts. | `GET /api/v1/lab/appointments`, `GET /api/v1/lab/orders`, `GET /api/v1/lab/results/queue`, `GET /api/v1/lab/referrals`, `GET /api/v1/lab/credentials` |
-| `GET` | `/api/v1/university/overview` | `UNI_ADMIN`, `UNI_LEAD`, `UNI_BURSARY`, `UNI_CLINICAL` (MFA) | Tenant header, programme completion funnel counts, aggregate attendance/no-show counts, small-group **suppressed** (`k`) outcome distribution (if policy-enabled), freshness `lastUpdatedAtUtc`, active programme versions. | `GET /api/v1/university/analytics/cohorts`, `GET /api/v1/university/cohorts/students`, `GET /api/v1/university/finance/summary`, `GET /api/v1/university/exports` |
+| `GET` | `/api/v1/institution/overview` | `UNI_ADMIN`, `UNI_LEAD`, `UNI_BURSARY`, `UNI_CLINICAL` (MFA) | Tenant header, programme completion funnel counts, aggregate attendance/no-show counts, small-group **suppressed** (`k`) outcome distribution (if policy-enabled), freshness `lastUpdatedAtUtc`, active programme versions. | `GET /api/v1/institution/analytics/cohorts`, `GET /api/v1/institution/cohorts/students`, `GET /api/v1/institution/finance/summary`, `GET /api/v1/institution/exports` |
 | `GET` | `/api/v1/ops/overview` | `OPS_ADMIN`, `OPS_SUPPORT`, `OPS_FINANCE` (MFA) | Active tenants summary, live programme readiness flags, expiring lab credentials count, DLQ notification count, open support ticket SLA counts, pending refund/recon exception counts (**zero clinical result payloads!**). | `GET /api/v1/ops/tenants`, `GET /api/v1/ops/labs`, `GET /api/v1/ops/finance/ledger`, `GET /api/v1/ops/reconciliation/exceptions`, `GET /api/v1/ops/comms/dlq` |
 | `GET` | `/api/v1/quality/overview` | `QA_AUDITOR`, `SECURITY_LEAD` (MFA) | Open CAPA counts & overdue alerts, specimen rejection rate trend (aggregate), expiring/suspended MLSCN licences, pending break-glass reviews, recent critical audit alerts. | `GET /api/v1/qa/incidents`, `GET /api/v1/qa/audit-events`, `GET /api/v1/qa/break-glass`, `GET /api/v1/qa/providers/compliance`, `GET /api/v1/qa/exports` |
 
@@ -102,9 +102,9 @@ Each of the **5 workspaces** loads its initial view in **one typed bootstrap req
 |---|---|---|---|---|---|---|
 | `GET` / `POST` | `/api/v1/ops/tenants` | `OPS_ADM` (MFA) | Global ops | `POST` Yes | List/onboard independent tertiary institution tenant | `FR-006` |
 | `PATCH` | `/api/v1/ops/tenants/{id}/status` | `OPS_ADM` (MFA) | Global ops | No | Activate, suspend, or archive tenant (`expectedVersion`) | `FR-006` |
-| `GET` / `POST` | `/api/v1/university/org-units` | `UNI_ADM`, `OPS_ADM` | Active tenant | `POST` Yes | List/create campus, faculty, department, session, cohort nodes | `FR-007` |
-| `PATCH` | `/api/v1/university/org-units/{id}` | `UNI_ADM`, `OPS_ADM` | Active tenant | No | Rename or archive hierarchy node (no hard delete if linked) | `FR-007` |
-| `GET` / `POST` | `/api/v1/university/config` | `UNI_ADM`, `OPS_ADM` | Active tenant | `POST` Yes | Read active config / submit new version (`suppressionFloorK`, channels) | `FR-008` |
+| `GET` / `POST` | `/api/v1/institution/org-units` | `UNI_ADM`, `OPS_ADM` | Active tenant | `POST` Yes | List/create campus, faculty, department, session, cohort nodes | `FR-007` |
+| `PATCH` | `/api/v1/institution/org-units/{id}` | `UNI_ADM`, `OPS_ADM` | Active tenant | No | Rename or archive hierarchy node (no hard delete if linked) | `FR-007` |
+| `GET` / `POST` | `/api/v1/institution/config` | `UNI_ADM`, `OPS_ADM` | Active tenant | `POST` Yes | Read active config / submit new version (`suppressionFloorK`, channels) | `FR-008` |
 
 ### 4.3 M03 — Programme Management
 | Method | Path | Auth / Role | Tenant Scope | Idemp? | DTO Summary | `FR` |
@@ -118,10 +118,10 @@ Each of the **5 workspaces** loads its initial view in **one typed bootstrap req
 ### 4.4 M04 — Student Onboarding
 | Method | Path | Auth / Role | Tenant Scope | Idemp? | DTO Summary | `FR` |
 |---|---|---|---|---|---|---|
-| `POST` | `/api/v1/university/imports` | `UNI_ADM`, `OPS_ADM` | Active tenant | Yes | Multipart CSV/XLSX upload (`mode=dry_run\|commit`) → returns batch ID & preview | `FR-015` |
-| `GET` | `/api/v1/university/imports/{batchId}` | `UNI_ADM`, `OPS_ADM` | Active tenant | No | Batch counts + short-lived signed sanitised error report URL | `FR-015` |
+| `POST` | `/api/v1/institution/imports` | `UNI_ADM`, `OPS_ADM` | Active tenant | Yes | Multipart CSV/XLSX upload (`mode=dry_run\|commit`) → returns batch ID & preview | `FR-015` |
+| `GET` | `/api/v1/institution/imports/{batchId}` | `UNI_ADM`, `OPS_ADM` | Active tenant | No | Batch counts + short-lived signed sanitised error report URL | `FR-015` |
 | `POST` | `/api/v1/student/claim` | `STU` | Active tenant | Yes | Req: `{institutionalRef, secondaryVerifier}` → links cohort record or queues review | `FR-016` |
-| `GET` | `/api/v1/university/cohorts/students` | `UNI_ADM`, `OPS_ADM` | Active tenant | No | Paginated cohort status (**no clinical result values!**) | `FR-017` |
+| `GET` | `/api/v1/institution/cohorts/students` | `UNI_ADM`, `OPS_ADM` | Active tenant | No | Paginated cohort status (**no clinical result values!**) | `FR-017` |
 | `POST` | `/api/v1/students/{id}/eligibility-override` | `UNI_ADM`, `OPS_ADM` | Active tenant | Yes | Req: `{newStatus, reasonCode, note}` → audited human resolution | `FR-017` |
 | `GET` | `/api/v1/student/privacy-notice/active` | `STU` | Active tenant | No | Returns active approved notice markdown + version ID | `FR-018` |
 | `POST` | `/api/v1/student/authorisations` | `STU` | Active tenant | Yes | Records immutable consent/lawful-basis acknowledgment (`privacyNoticeId`) | `FR-018` |
@@ -164,7 +164,7 @@ Each of the **5 workspaces** loads its initial view in **one typed bootstrap req
 | `POST` | `/api/v1/lab/referrals/{id}/results/draft` | Confirmatory `LAB_TECH`/`LAB_MLS` | Active tenant + Lab | Yes | Draft linked confirmatory result (`gc_ms`/`lc_ms_ms`, `parentResultId`) | `FR-037` |
 | `POST` | `/api/v1/lab/results/{id}/amendments` | `LAB_MLS` (MFA) | Active tenant + Lab | Yes | Creates immutable `version_number + 1` with `correctionReasonCode`, preserves v1 untouched | `FR-038` |
 | `GET` | `/api/v1/student/results` | `STU` | Active tenant | No | Released results ONLY with plain-English presumptive-vs-definitive copy & support info | `FR-039` |
-| `GET` | `/api/v1/university/students/{studentId}/clinical-view` | `UNI_CLN` (MFA) | Active tenant | No | **Requires `X-Access-Purpose` header** (`FR-050`); logs immutable `RESULT_VIEWED` audit row; short TTL | `FR-050` |
+| `GET` | `/api/v1/institution/students/{studentId}/clinical-view` | `UNI_CLN` (MFA) | Active tenant | No | **Requires `X-Access-Purpose` header** (`FR-050`); logs immutable `RESULT_VIEWED` audit row; short TTL | `FR-050` |
 
 ### 4.9 M09 — Finance, Webhooks & Ledger
 | Method | Path | Auth / Role | Tenant Scope | Idemp? | DTO Summary | `FR` |
@@ -188,12 +188,12 @@ Each of the **5 workspaces** loads its initial view in **one typed bootstrap req
 | `PATCH` | `/api/v1/notifications/{id}/read` | Authenticated | Active tenant | No | Mark notification read | `FR-045` |
 | `PUT` | `/api/v1/notifications/preferences` | Authenticated | Active tenant | No | Toggle optional channels (security/legal alerts remain locked ON) | `FR-046` |
 | `GET` / `POST` | `/api/v1/ops/comms/dlq` | `OPS_ADM`, `OPS_SUP` (MFA) | Active tenant | `POST` Yes | Inspect failed/DND notifications & trigger safe bounded retry | `FR-046` |
-| `POST` | `/api/v1/university/announcements` | `UNI_ADM`, `OPS_ADM` | Active tenant | Yes | Operational venue/holiday notice (preview count only; no result filters!) | `FR-047` |
+| `POST` | `/api/v1/institution/announcements` | `UNI_ADM`, `OPS_ADM` | Active tenant | Yes | Operational venue/holiday notice (preview count only; no result filters!) | `FR-047` |
 
 ### 4.11 M11 — Dashboards, Analytics & Async Exports
 | Method | Path | Auth / Role | Tenant Scope | Idemp? | DTO Summary | `FR` |
 |---|---|---|---|---|---|---|
-| `GET` | `/api/v1/university/analytics/cohorts` | `UNI_*` (MFA) | Active tenant | No | Aggregate metrics with server-side **small-group suppression** (`< k` masked + complementary check) & `lastUpdatedAtUtc` | `FR-049` |
+| `GET` | `/api/v1/institution/analytics/cohorts` | `UNI_*` (MFA) | Active tenant | No | Aggregate metrics with server-side **small-group suppression** (`< k` masked + complementary check) & `lastUpdatedAtUtc` | `FR-049` |
 | `POST` | `/api/v1/exports` | `UNI_*`, `OPS_FIN`, `QA` (MFA) | Active tenant | **Yes** | Enqueues async CSV/PDF export job; validates RBAC & suppression floor at request time | `FR-051` |
 | `GET` | `/api/v1/exports/{jobId}` | Requester / `QA` | Active tenant | No | Job status (`queued` / `running` / `ready` / `failed`) | `FR-051` |
 | `GET` | `/api/v1/exports/{jobId}/download` | Requester (re-authorised!) | Active tenant | No | **Re-checks current RBAC/tenant/MFA** before issuing short-lived signed download URL (HTTP 403 if role revoked!) | `FR-051` |

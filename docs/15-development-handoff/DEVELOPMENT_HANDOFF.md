@@ -105,7 +105,7 @@ All items below are **`PROPOSED`** recommendations beyond the strict minimum `Mu
 | **`DEC-010`** | **Tagline Scope (`Coordinated Campus Healthcare`)** | `OPEN DECISION` | Confirm Phase 1 campus tagline vs future multi-programme expansion tagline. |
 | **`DEC-011`** | **Typography & Icon Set (`Plus Jakarta Sans` / `Inter` + `JetBrains Mono` + `Lucide`)** | `PROPOSED` | **Blocks UI scaffold.** Approve self-hosted SIL-OFL WOFF2 variable fonts & MIT icon library (supporting `₦` and tabular numerals). |
 | **`DEC-012`** | **Mobile Delivery Posture (Web + Selective PWA)** | `PROPOSED` | Confirm `ADR-004`: defer native iOS/Android apps (`React Native`/`Flutter`/native) until post-pilot validation. |
-| **`DEC-013`** | **Canonical Technology Stack & ORM Choice** | `PROPOSED` | **Blocks Phase 1/2 repo bootstrap.** Approve [`TECH_STACK_RECOMMENDATION.md`](../07-system-architecture/TECH_STACK_RECOMMENDATION.md) (`ADR-003`), including **Drizzle ORM vs Prisma ORM** preference (both paired with raw SQL RLS migrations). |
+| **`DEC-013`** | **Canonical Technology Stack & ORM Choice** | **`APPROVED`** *(2026-12-22)* | Locked [`TECH_STACK_RECOMMENDATION.md`](../07-system-architecture/TECH_STACK_RECOMMENDATION.md) (`ADR-003`) with **`Drizzle ORM`** + raw SQL RLS migrations. *(Note: Windows Device Guard blocks native `pnpm@12` `pnpm.exe` — resolve runner before Phase 1 scaffold.)* |
 | **`DEC-014`** | **PSP & Nigerian SMS/Email Vendor Shortlist** | `OPEN DECISION` | Select commercial launch candidate(s) behind adapters (`Paystack` / `Monnify` / `Flutterwave` / `Remita`; DND-compliant SMS: `Termii` / `Africa's Talking` / `Infobip`; Email: `Resend` / `Postmark` / `SES` / `ZeptoMail`). |
 | **`DEC-016`** | **Initial Pilot Institution Selection & Written MOU** | `OPEN DECISION` | **Hard Blocker (`BLK-01`) before live pilot.** Identify target institution, cohort size, approved policy, commercial terms, and signed executive approval. |
 | **`DEC-017`** | **Production Cloud Region & NDPA 2023 Data Residency** | `OPEN DECISION` | **Blocks production provisioning.** Choose Option A (managed PaaS EU/closest edge), Option B (AWS `af-south-1` / `eu-west-1` or DO), or Option C (verified Nigerian local Tier-3 cloud) **only after** legal review of cross-border transfer requirements. |
@@ -120,7 +120,7 @@ All items below are **`PROPOSED`** recommendations beyond the strict minimum `Mu
 > 1. **Workspace Route Prefixes & Auth Path Drift:** [`INFORMATION_ARCHITECTURE.md`](../04-user-experience/INFORMATION_ARCHITECTURE.md) (`UX-004`) specifies **`/university/*`** and **`/auth/login`**, whereas [`SCREEN_INVENTORY.md`](../05-brand-and-design/SCREEN_INVENTORY.md) (`DSN-006`) specifies **`/institution/*`** and **`/auth/sign-in`**.
 > 2. **Screen-ID Numbering Drift:** [`USER_STORIES.md`](../04-user-experience/USER_STORIES.md) (`UX-003`) aligns with `UX-004` numbering (e.g., `SCR-PUB-05/06` for login/activate, `SCR-STU-03` verification, `SCR-STU-04` authorisation, `SCR-STU-05` payments, `SCR-STU-09` results), whereas `DSN-006` numbers those differently (`SCR-PUB-02` sign-in, `SCR-PUB-03` activate, `SCR-STU-02` profile, `SCR-STU-03` consent, `SCR-STU-04` pay, `SCR-STU-05` receipts, and `SCR-LAB-01..09` vs `US-LAB-01..10`).
 >
-> **Action Required in Phase 0:** Pick **one** canonical route prefix (`/institution/*` vs `/university/*` and `/auth/sign-in` vs `/auth/login`) and **one** canonical `SCR-*` mapping table, then update `UX-003`, `UX-004`, and `DSN-006` in lockstep before scaffolding Next.js App Router segments.
+> **RESOLVED `2026-12-22` (`DEC-025` `APPROVED`):** Locked UI routes to **`/institution/*`** and **`/auth/sign-in`**, REST API prefix to **`/api/v1/institution/*`** (retaining `POST /api/v1/auth/login`), and all 50 `SCR-*` IDs 1:1 to `SCREEN_INVENTORY.md` (`DSN-006`).
 
 ---
 
@@ -299,7 +299,7 @@ Full contract: [`API_SPECIFICATION.md`](../08-data-and-integrations/API_SPECIFIC
 - **5 Workspace Bootstrap Endpoints (`FR-048`):** One round-trip per workspace (secondary tabs lazy-load):
   1. `GET /api/v1/student/dashboard` (`STUDENT`)
   2. `GET /api/v1/lab/workbench` (`LAB_*` + MFA)
-  3. `GET /api/v1/university/overview` (`UNI_*` + MFA)
+  3. `GET /api/v1/institution/overview` (`UNI_*` + MFA)
   4. `GET /api/v1/ops/overview` (`OPS_*` + MFA — **zero clinical result payloads**)
   5. `GET /api/v1/quality/overview` (`QA_AUDITOR`, `SECURITY_LEAD` + MFA)
 - **Pagination, Correlation & Hygiene:** Opaque base64url **keyset cursor pagination** (`?limit=25`, hard max `100`, allowlisted sort/filter keys); `X-Correlation-Id` echoed everywhere; **zero PII, matric numbers, results, or auth tokens in URLs/query strings**; UTC ISO-8601 timestamps; integer `amountKobo`.
@@ -438,10 +438,10 @@ flowchart LR
 
 - [ ] **1. Formal Founder Review of This Handoff (`HND-001`)** and baseline product scope ([`MVP_DEFINITION.md`](../03-product/MVP_DEFINITION.md), [`PRODUCT_REQUIREMENTS.md`](../03-product/PRODUCT_REQUIREMENTS.md)).
 - [ ] **2. `DEC-001` Naming Posture Confirmed:** Either IP counsel clears the name **OR** founder explicitly approves proceeding under a temporary internal/codename repo identifier pending legal/CAC clearance (zero public domain/trademark/branding spend).
-- [ ] **3. `DEC-008` & `DEC-011` Design Decisions Approved:** Accessible WCAG 2.2 AA tokens (`#1D6F77` / `#5E5399` or approved substitutes) and self-hosted font/icon selections signed off.
-- [ ] **4. `DEC-012` & `DEC-013` Architecture & Tech Stack Approved:** Modular monolith (`ADR-001`–`012`), responsive web + selective PWA, TypeScript stack, and **Drizzle ORM vs Prisma ORM** selection explicitly confirmed.
-- [ ] **5. `DEC-025` Cross-Doc Route & Screen Reconciliation Completed:** Single canonical route convention (`/institution/*` vs `/university/*`; `/auth/sign-in` vs `/auth/login`) and unified `SCR-*` mapping updated across `UX-003`, `UX-004`, and `DSN-006`.
-- [ ] **6. Synthetic-Only Non-Prod Commitment Confirmed:** Team acknowledges zero real student/lab/PSP live data enters dev, staging, demos, screenshots, or AI coding tools (`WNT-006`).
-- [ ] **7. Phase 1 Repository Kickoff Authorisation Issued:** Explicit written go-ahead from Founder to start **Phase 1 Foundations only** using [`INITIAL_CODEX_PROMPT.md`](INITIAL_CODEX_PROMPT.md) or [`INITIAL_ANTIGRAVITY_PROMPT.md`](INITIAL_ANTIGRAVITY_PROMPT.md) with stop-and-confirm checkpoints between phases.
+- [x] **3. `DEC-008` & `DEC-011` Design Decisions Approved (`2026-12-22`):** Accessible WCAG 2.2 AA tokens (`#1D6F77` / `#5E5399`) and self-hosted font/icon selections signed off.
+- [x] **4. `DEC-012` & `DEC-013` Architecture & Tech Stack Approved (`2026-12-22`):** Modular monolith (`ADR-001`–`012`), responsive web + selective PWA, TypeScript stack, and **`Drizzle ORM`** explicitly confirmed.
+- [x] **5. `DEC-025` Cross-Doc Route & Screen Reconciliation Completed (`2026-12-22`):** Single canonical route convention (`/institution/*`, `/auth/sign-in`, `/api/v1/institution/*`) and unified 50-screen `SCR-*` mapping reconciled across `UX-003`, `UX-004`, `DSN-006`, `ARC-004`, `ARC-007`, `DAT-004`, and `GOV-004`.
+- [ ] **6. Synthetic-Only Non-Prod Commitment & Local Package Runner Confirmed:** Acknowledge zero real student/lab/PSP live data enters dev/staging/AI tools (`WNT-006`), and confirm package-manager option given Windows Device Guard blocking `pnpm@12` native `pnpm.exe`.
+- [ ] **7. Phase 1 Repository Kickoff Authorisation Issued:** Explicit written go-ahead from Founder to start **Phase 1 Foundations only**.
 
 > **Separate Downstream Gate (Before ANY Live Student Data):** Passing Section 20 unlocks **Phase 1–6 engineering on 100% synthetic data only**. Onboarding a real institution or ingesting a single real student record remains **hard-blocked** until **Gate B** (`BLK-01`–`BLK-08`: written pilot MOU, NDPA 2023/GAID counsel opinion + DPIA, clinical/lab SOPs + confirmatory policy, MLSCN partner verification, security pentest clean, live PSP check, DR restore drill, operational training) is formally signed off.

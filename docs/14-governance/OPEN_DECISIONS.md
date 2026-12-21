@@ -10,7 +10,7 @@
 | **Source References** | `SRC-001` (Sections 1–20), `SRC-002`, `EXT-018`–`EXT-037` |
 | **Dependencies** | [`DECISION_REGISTER.md`](DECISION_REGISTER.md), [`RISK_REGISTER.md`](RISK_REGISTER.md), [`../13-delivery-roadmap/MVP_DELIVERY_PLAN.md`](../13-delivery-roadmap/MVP_DELIVERY_PLAN.md) |
 
-> **Purpose:** Actionable decision packets for every **`BLOCKED` (6)**, **`PROPOSED` (13)**, and **`DEFERRED` (1)** item in [`DECISION_REGISTER.md`](DECISION_REGISTER.md) so founders, counsel, clinical advisers, designers, and engineers can approve, amend, or reject each item without hunting across 90+ files.
+> **Purpose:** Actionable decision packets for every **`BLOCKED` (6)**, **`PROPOSED` (6)**, and **`DEFERRED` (1)** item remaining in [`DECISION_REGISTER.md`](DECISION_REGISTER.md). *(Phase 0 Gate A items `DEC-007`, `DEC-008`, `DEC-011`, `DEC-012`, `DEC-013` [Drizzle ORM], `DEC-015`, and `DEC-025` were **APPROVED & CLOSED `2026-12-22`**.)*
 
 ---
 
@@ -97,7 +97,7 @@
 | `DEC-020` | Confirm small-group suppression floor (`k`) & zero-cell rule? | `k = 5` (provisional), `k = 10`, or `k = 11` (US health norm); zero-cell suppress vs. show. | Build configurable per-tenant floor (`>= 5` platform minimum), default `k = 5` in staging; confirm exact live value with DPCO before Gate B. | Blocks final analytics export rules at Gate B. | DPCO / Legal + Product Lead. |
 | `DEC-023` | Select SMS & email aggregator vendors? | SMS: Termii / Africa's Talking / Infobip (DND route). Email: Resend / Postmark / SES / ZeptoMail. | Select **1 Nigerian DND-verified SMS vendor + 1 transactional email vendor** with NDPA DPA & bounce webhooks. | Blocks Phase 7 comms adapter & sender-ID lead time. | Founder + Ops Lead budget/vendor approval. |
 | `DEC-024` | Select independent penetration-test vendor & scope? | Internal-only self-audit (insufficient!) vs. qualified independent external firm/tester. | **Commission independent external pen-test** budgeted ahead of Phase 8 covering IDOR, RLS, MFA, Break-Glass, webhooks & OWASP Top 10. | Blocks Gate B (`MS-8`) security release criterion. | Tech Lead + Founder scope & PO. |
-| `DEC-025` | **Reconcile minor route-naming & screen-ID drift across docs (`USER_STORIES.md` vs. `SCREEN_INVENTORY.md`)** | See reconciliation detail table below. | **Adopt `SCREEN_INVENTORY.md` (`DSN-006`) as canonical** (`/institution/*`, `/auth/sign-in`, canonical `SCR-STU-01..10`) and run one cleanup pass across `USER_STORIES.md`, `API_SPECIFICATION.md`, and `TEST_CASE_CATALOG.md` in Phase 0. | Confuses frontend engineers & QA links during Phase 1–2 build. | Product Lead + Tech Lead approval. |
+| `DEC-025` | **Resolved (`APPROVED` `2026-12-22`):** Reconciled route-naming & screen-ID drift across `IA`, `USER_STORIES.md`, `FRONTEND_ARCHITECTURE.md`, `API_ARCHITECTURE.md`, and `API_SPECIFICATION.md` to canonical `SCREEN_INVENTORY.md` (`DSN-006`). | See reconciliation detail table below *(historical record)*. | **Completed:** UI `/institution/*` & `/auth/sign-in`; REST `/api/v1/institution/*` & `POST /api/v1/auth/login`. | Closed. | Product Lead + Tech Lead (`APPROVED`). |
 
 ### `DEC-025` Exact Reconciliation Detail Table
 
@@ -105,7 +105,7 @@ Observed discrepancies flagged during pre-development cross-document audit:
 
 | Drift Area | `SCREEN_INVENTORY.md` (`DSN-006` — **Recommended Canonical**) | `USER_STORIES.md` (`UX-003`) / `TEST_CASE_CATALOG.md` (`QA-004`) | Proposed Resolution |
 |---|---|---|---|
-| **University Route Prefix** | `/institution/*` (generic across universities, polytechnics, colleges of education!) | `/university/*` (and `/university` root) | Standardise UI routes on **`/institution/*`** (`API` paths can keep `/api/v1/university/*` OR align cleanly to `/api/v1/institution/*` at OpenAPI lock — document single canonical choice in `MS-0`). |
+| **University Route Prefix** | `/institution/*` (generic across universities, polytechnics, colleges of education!) | `/university/*` (and `/university` root) | Standardise UI routes on **`/institution/*`** (**Resolved `2026-12-22`:** both UI `/institution/*` and REST `/api/v1/institution/*` aligned.) |
 | **Sign-In Route** | `/auth/sign-in` (`SCR-PUB-02`) | `/auth/login` (in prose refs; API uses `/api/v1/auth/login`) | Standardise UI route on **`/auth/sign-in`**; keep REST API endpoint `/api/v1/auth/login`. |
 | **Student Screen IDs (`SCR-STU-03..10`)** | `03`=Consent, `04`=Pay Checkout, `05`=Payments/Receipts, `06`=Schedule, `07`=Results, `08`=Confirmatory, `09`=Support, `10`=Notifications | `03`=Activation/Claim, `04`=Consent, `05`=Pay, `06`=Receipts, `07`=Schedule, `08`=Pass/Prep, `09`=Results, `10`=Support | Standardise all docs & traceability (`GOV-004`) to **`SCREEN_INVENTORY.md` (`DSN-006`)** IDs (`SCR-PUB-03` owns Activation!). |
 | **University Roster/Programme IDs** | `SCR-UNI-02`=Programmes, `SCR-UNI-03`=Cohorts/Roster Import | `US-UNI-02/03` cite `SCR-UNI-02` for Roster; `US-UNI-04` cites `SCR-UNI-03` for Programmes | Update `USER_STORIES.md` & `TEST_CASE_CATALOG.md` pointers to match `DSN-006`. |

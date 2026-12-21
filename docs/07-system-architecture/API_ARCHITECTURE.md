@@ -33,7 +33,7 @@ Avoid noisy "chatty" frontends issuing 12 parallel API calls on initial page loa
 |---|---|---|---|
 | **Student (`STU`)** | `GET /api/v1/student/dashboard/bootstrap` | Current active programme, 9-stage status stepper, pending action CTA, next appointment pass summary, unread notification count | Payment receipt history, prep checklist PDF/guide, result detail (`GET /api/v1/student/results/current`) |
 | **Lab (`LAB`)** | `GET /api/v1/lab/dashboard/bootstrap` | Assigned lab/programme list, today's queue counts (pending intake, in processing, awaiting MLS auth, referrals, exceptions), credential expiry banner | Paginated work queue, specimen detail, correction diffs |
-| **University (`UNI`)** | `GET /api/v1/university/dashboard/bootstrap` | Active session summary KPIs (with denominators + `k`-suppression + `last_updated_at`), onboarding completion bar, upcoming slot fill | Charts series endpoints (bounded dates), cohort imports, report export jobs |
+| **Institution (`UNI`)** | `GET /api/v1/institution/dashboard/bootstrap` | Active session summary KPIs (with denominators + `k`-suppression + `last_updated_at`), onboarding completion bar, upcoming slot fill | Charts series endpoints (bounded dates), cohort imports, report export jobs |
 | **Ops (`OPS`)** | `GET /api/v1/ops/dashboard/bootstrap` | Exception queue counts, SLA risk tiles, webhook/DLQ health counts, active tenants/labs status | Reconciliation batches, refund queue, queue inspector |
 | **QA / Audit (`QA`)** | `GET /api/v1/qa/dashboard/bootstrap` | Open CAPAs, expiring lab credentials, rejection-rate summary, recent break-glass count | Audit log explorer (bounded cursor), evidence viewer |
 
@@ -109,7 +109,7 @@ Every non-2xx response returns a uniform, machine-readable, **PII-free** JSON st
 
 HTTP proxies, CDNs, reverse-proxy access logs, and browser histories routinely record full request URLs and query strings. Therefore **API routes and query strings MUST NEVER contain**:
 - Raw screening outcomes or analyte names (use opaque order/result UUIDs behind POST/scoped GET).
-- Personally Identifiable Information (names, emails, phone numbers, matric numbers, NIN — search inputs for authorised `SCR-UNI-06` lookup use **`POST /api/v1/university/student-access/search`** JSON bodies, never `?matric=...`!).
+- Personally Identifiable Information (names, emails, phone numbers, matric numbers, NIN — search inputs for authorised `SCR-UNI-06` lookup use **`POST /api/v1/institution/student-access/search`** JSON bodies, never `?matric=...`!).
 - Auth tokens, password-reset tokens, MFA codes, OTPs, API keys, or PSP secrets.
 - Signed storage URLs in logs or webhooks.
 

@@ -4,8 +4,8 @@
 |---|---|
 | **Document ID** | `RDY-001` |
 | **Status** | `DRAFT — PENDING FOUNDER APPROVAL` |
-| **Version** | `1.1.0` |
-| **Last Updated** | `2026-12-21` |
+| **Version** | `1.2.0` |
+| **Last Updated** | `2026-12-22` |
 | **Owner** | Ally Partners — Product Establishment Team |
 | **Source References** | `SRC-001`, `SRC-002`, `EXT-001`–`EXT-037` |
 | **Dependencies** | [`DECISION_REGISTER.md`](14-governance/DECISION_REGISTER.md), [`OPEN_DECISIONS.md`](14-governance/OPEN_DECISIONS.md), [`RISK_REGISTER.md`](14-governance/RISK_REGISTER.md), [`DOCUMENTATION_INDEX.md`](00-foundation/DOCUMENTATION_INDEX.md) |
@@ -30,7 +30,7 @@ All engineering specifications, architecture blueprints, design tokens, agent in
 | **Design readiness** | **`READY WITH CONDITIONS`** | All 9 `SRC-002` brand assets inspected & preserved untouched; exact W3C WCAG 2.2 AA contrast audit completed (`#54C1C9` = `2.13:1` on `#FFFFFF` / `1.98:1` on `#F4F7FB` / `6.14:1` on `#272968`; `#7A6FB8` = `4.38:1` on `#FFFFFF`); tokens, component library, responsive guide, accessibility guide, and 50-screen MVP inventory (`DSN-006`) complete. | Approve accessible UI text extensions (`DEC-008`: `#1D6F77`, `#5E5399`), typography (`DEC-011`), and commission SVG vector masters unifying the 3 divergent cross geometries, fixing 5 JPEG-in-`.png` files, and updating legacy `Ally Care` wordmark text to **`AP Care`** (`DEC-009`). |
 | **Architecture readiness** | **`READY WITH CONDITIONS`** | Modular monolith (`ADR-001`–`012`), C4 Context/Container/Component/Deployment Mermaid diagrams, 10 clean layers, 12 acyclic domain modules, mobile-first web + selective PWA weighted decision matrix (`4.49/5.00`), 44-table PG16 design with composite FKs & `FORCE RLS`, 3 ERDs, full data dictionary, `/api/v1` OpenAPI-ready spec, RFC 9457-style errors, immutable kobo double-entry ledger, and 3-way reconciliation complete. | Founder/engineering lead approval of `DEC-007` (architecture/ADRs), `DEC-012` (web/PWA), `DEC-013` (`Next.js` + `NestJS/Fastify` + PG16 + Redis/BullMQ + S3), and `DEC-017` (cloud region / NDPA data residency). |
 | **Security readiness** | **`BLOCKED`** *(for Live Student Data)* / **`READY WITH CONDITIONS`** *(for Synthetic Sandbox)* | 6-layer defence-in-depth architecture, STRIDE threat model (`THR-001`–`016`), NDPA 2023/GAID privacy framework & DPIA template, MLSCN/regulatory research (with 14 legal-review questions), clinical governance requirements, 13-role deny-by-default RBAC+ABAC matrix, audit/logging policy, retention framework, incident response plan, and security/QA test plans (`TC-SEC-01`–`22`) are complete. | **Hard Gate B blockers before ANY live student data:** `DEC-017` (data residency), `DEC-018` (Controller/Processor DPAs), `DEC-019` (lawful basis/consent/minor rules), `DEC-021` (clinical SOPs, MRO gate, confirmatory cutoffs, appeals), `DEC-022` (retention durations), `DEC-024` (pre-pilot pentest), plus MLSCN verification of launch lab partner(s). |
-| **Development readiness** | **`READY`** *(for Phase 0 Sign-Off & Prompted Start After Approval)* | `AGENTS.md`, `GEMINI.md`, `.agents/rules/ally-care-core-constraints.md`, **12/12 valid YAML Agent Skills**, 20-section `DEVELOPMENT_HANDOFF.md`, copy-ready `INITIAL_CODEX_PROMPT.md` & `INITIAL_ANTIGRAVITY_PROMPT.md` (replacing missing `SRC-001` §20 prompt), Phase 0–8 roadmap/epics/tasks/milestones, and `REQUIREMENTS_TRACEABILITY.md` are complete. **Verified 0 broken links across 1,044+ relative links and 0 forbidden code files.** | Explicit founder instruction required to begin Phase 1 repository scaffolding; resolve `DEC-025` route/ID reconciliation first in Phase 0. |
+| **Development readiness** | **`READY`** *(Phase 0 `DEC-025` & Drizzle ORM locked `2026-12-22`)* | `AGENTS.md`, `GEMINI.md`, core rule, **12/12 valid YAML Agent Skills**, `DEC-007/008/011/012/013 (Drizzle ORM)/015/025` **`APPROVED`**, 20-section handoff, and Codex/Antigravity prompts complete. **Verified 0 broken links and 0 forbidden code files.** | Resolve local `pnpm` Device Guard block (native `pnpm.exe` v12 blocked by org policy) + explicit Phase 1 kickoff go-ahead. |
 
 ---
 
@@ -42,13 +42,13 @@ All engineering specifications, architecture blueprints, design tokens, agent in
 3. **`DEC-017`–`DEC-019`, `DEC-022` (Legal & NDPA 2023/GAID — `BLOCKED`):** Retain qualified Nigerian privacy/corporate counsel to sign off Controller/Processor DPAs, cloud hosting region/cross-border transfer, lawful basis/consent wording, under-18 rules, and retention schedule, and answer the 14 questions in [`REGULATORY_RESEARCH.md`](09-security-and-compliance/REGULATORY_RESEARCH.md).
 4. **`DEC-021` (Clinical Governance — `BLOCKED`):** Obtain qualified Nigerian clinical/laboratory-governance sign-off on screening panels, cutoffs, GC-MS/LC-MS/MS confirmatory pathway, MRO review concept, dual-control scope, non-punitive wording, and appeals SOP.
 
-### Fast Decisions Unlocking Phase 1 Synthetic Sandbox Engineering
-5. **`DEC-007`, `DEC-012`, `DEC-013` (`PROPOSED`):** Approve modular monolith architecture (`ADR-001`–`012`), responsive web + selective PWA, and TypeScript/PG16/Redis/BullMQ/S3 stack.
-6. **`DEC-008`, `DEC-009`, `DEC-011` (`PROPOSED`):** Approve WCAG AA UI text tokens (`#1D6F77`, `#5E5399`), typography stack, and vector master artwork commission.
-7. **`DEC-014`, `DEC-023`, `DEC-024` (`PROPOSED`):** Select primary/backup PSP evaluation shortlist, SMS/email aggregator, and pre-pilot pentest scope.
-8. **`DEC-025` (`PROPOSED`):** Reconcile the two minor cross-doc mismatches before writing routes/tests:
-   - `INFORMATION_ARCHITECTURE.md` (`/university/*`, `/auth/login`) vs. canonical `SCREEN_INVENTORY.md` (`/institution/*`, `/auth/sign-in`).
-   - Shifted `SCR-STU-03..10` and `SCR-UNI-02/03` references in `USER_STORIES.md` vs. canonical `SCREEN_INVENTORY.md`.
+### Completed Phase 0 Gate A Decisions (`APPROVED` `2026-12-22`)
+5. **`DEC-007`, `DEC-012`, `DEC-013` (`APPROVED`):** Modular monolith (`ADR-001`–`012`), responsive web + selective PWA, TypeScript/PG16/Redis/BullMQ/S3 stack with **`Drizzle ORM` LOCKED**.
+6. **`DEC-008`, `DEC-011`, `DEC-015` (`APPROVED`):** WCAG AA UI text tokens (`#1D6F77`, `#5E5399`), typography stack, and replacement handoff prompts approved.
+7. **`DEC-025` (`APPROVED & EXECUTED`):** Reconciled `INFORMATION_ARCHITECTURE.md`, `USER_STORIES.md`, `FRONTEND_ARCHITECTURE.md`, `API_ARCHITECTURE.md`, `API_SPECIFICATION.md`, and `REQUIREMENTS_TRACEABILITY.md` 1:1 to canonical `SCREEN_INVENTORY.md` (`/institution/*`, `/auth/sign-in`, `/api/v1/institution/*`).
+
+### Remaining Pre-Phase-1 / Vendor Items
+8. **`DEC-009`, `DEC-014`, `DEC-023`, `DEC-024` (`PROPOSED`):** Vector master commission (post-`DEC-001` clearance), PSP/SMS vendor shortlists (Phase 7), and pre-pilot pentest scope (Phase 8).
 
 ---
 

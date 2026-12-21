@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | **Document ID** | `ARC-003` |
-| **Status** | `PROPOSED` (`DEC-013` — Pending Founder & Tech Lead Approval) |
-| **Version** | `1.0.0` |
-| **Last Updated** | `2026-12-21` |
+| **Status** | `APPROVED` (Phase 0 Gate A — `2026-12-22`; ORM locked to **Drizzle ORM**) |
+| **Version** | `1.1.0` |
+| **Last Updated** | `2026-12-22` |
 | **Owner** | Ally Partners — Technical Architecture Lead |
 | **Source References** | `SRC-001` (Sections 1, 5, 9, 11–14, 18) |
 | **Dependencies** | [`SYSTEM_ARCHITECTURE.md`](SYSTEM_ARCHITECTURE.md), [`ARCHITECTURE_DECISION_RECORDS.md`](ARCHITECTURE_DECISION_RECORDS.md), [`../06-technology-strategy/MOBILE_APPLICATION_DECISION.md`](../06-technology-strategy/MOBILE_APPLICATION_DECISION.md) |
@@ -35,7 +35,7 @@
 | **Backend API Framework** | **NestJS** running on **Fastify HTTP adapter** | Current stable NestJS + Fastify | Explicit module boundaries (`M01`–`M12`), DI, guards/interceptors, fast JSON throughput, native OpenAPI decorator generation. *(Bare Fastify acceptable only if lead strongly prefers minimal framework.)* | Express lacks modern perf/schema speed; microservices rejected (`ADR-001`); Django splits language stack. |
 | **API Contract & Docs** | **OpenAPI 3.1** + **`zod` / `class-validator` strict DTOs** + generated typed client (`openapi-typescript`) | OpenAPI `3.1` | Single source of truth preventing frontend/backend contract drift (`NFR-018`). | GraphQL introduces query-cost DoS risks and weakens simple HTTP caching/idempotency for REST webhooks. |
 | **Primary Database** | **PostgreSQL 16** | `16.x` (managed minor updates) | ACID transactions, native RLS, composite FKs, `FOR UPDATE` slot locking, JSONB config versioning, PITR backups (`ADR-002`). | MongoDB weaker for double-entry ledger; MySQL lacks native RLS. |
-| **ORM & Migrations** | **Prisma ORM** *or* **Drizzle ORM** *(Recommend **Drizzle ORM** or **Prisma + raw SQL RLS migrations**)* | Stable release | *Trade-off:* **Drizzle** gives closer SQL transparency for composite FKs, RLS `SET LOCAL`, `FOR UPDATE`, CTEs, and ledger queries. **Prisma** offers faster CRUD ergonomics & schema visual clarity. Both require **versioned SQL migrations** for RLS policies, triggers, and `CHECK` constraints! | TypeORM suffers maintenance churn and leaky abstractions. |
+| **ORM & Migrations** | **Drizzle ORM** *(**LOCKED `2026-12-22`** — paired with versioned raw SQL migrations for RLS, triggers, & `CHECK` constraints)* | Stable release | Closer SQL transparency for composite FKs, RLS `SET LOCAL`, `FOR UPDATE`, CTEs, and double-entry ledger queries. | **Prisma ORM** *(declined for RLS/locking abstraction friction)*; **TypeORM** *(maintenance churn & leaky abstractions)*. |
 | **Cache & Queues** | **Redis 7** (or Valkey 7+ drop-in) + **BullMQ** | Stable `7.x` | Mature Node/TS job queue with retries, backoff, rate limits, delayed jobs, DLQ, and worker concurrency control (`ADR-005`). | Kafka/RabbitMQ premature (`ADR-012`); cron-only scripts drop transient tasks. |
 | **File / Object Storage** | **Private S3-compatible bucket** (AWS S3 / Cloudflare R2 / DigitalOcean Spaces — chosen per `DEC-017` residency) | Standard S3 API | Zero public ACLs, AES-256/KMS encryption, expiring signed URLs (`ADR-010`). | DB `BYTEA` blobs inflate backups; local disk breaks stateless API. |
 | **Malware Scanning** | **ClamAV container/worker** (MVP baseline) behind `MalwareScannerPort` | Active signature feed | Free open-source baseline scanning uploads before promotion out of quarantine; upgradeable to managed cloud AV later. | Unscanned uploads expose staff workstations to malicious CSV/PDF payloads. |
@@ -68,6 +68,4 @@
 
 ## 4. Recommended Stack Summary Decision (`DEC-013`)
 
-**Proposed Canonical Stack:** `pnpm` monorepo · `TypeScript` · `Next.js App Router` + `Tailwind` + `Radix` + `TanStack` · `NestJS (Fastify)` + `OpenAPI 3.1` · `PostgreSQL 16` + `Drizzle ORM` (with SQL RLS migrations) · `Redis 7` + `BullMQ` · `S3-Compatible Storage` + `ClamAV` · `Argon2id` + `TOTP MFA` · `Pino` + `OpenTelemetry` + `Sentry` · `Vitest` + `Playwright` + `k6` · `GitHub Actions` + `Docker`.
-
-*(Note: Final selection between Drizzle ORM vs Prisma ORM is a low-risk Technical Lead preference to confirm at Phase 2 kickoff; all architecture guarantees work identically with either provided SQL migrations manage RLS, triggers, and constraints.)*
+**Approved Canonical Stack (`2026-12-22`):** `pnpm` *(note: Windows Device Guard blocks native `pnpm.exe` v12 binary — confirm pure-JS `pnpm` or alternate runner before Phase 1 scaffold)* · `TypeScript` · `Next.js App Router` + `Tailwind` + `Radix` + `TanStack` · `NestJS (Fastify)` + `OpenAPI 3.1` · `PostgreSQL 16` + **`Drizzle ORM` (LOCKED)** (with SQL RLS migrations) · `Redis 7` + `BullMQ` · `S3-Compatible Storage` + `ClamAV` · `Argon2id` + `TOTP MFA` · `Pino` + `OpenTelemetry` + `Sentry` · `Vitest` + `Playwright` + `k6` · `GitHub Actions` + `Docker`.

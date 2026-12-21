@@ -58,7 +58,7 @@ Deliver the smallest **secure, auditable, clinically responsible, and financiall
 ### Gate A — Pre-Development & Synthetic Sandbox Complete
 *(Required before inviting pilot stakeholders to click through a staging/demo environment — **100% synthetic data only**)*
 
-- [ ] **Brand/Naming Check (`DEC-001`):** Founder decision recorded on `Ally Care` vs. `ALLYCare` (BAS Group) conflict.
+- [ ] **Brand/Naming Posture (`DEC-001`):** Working name transitioned to **`AP Care`** (`AP Care Health Technologies Limited`; configurable in app code while formal CAC & Trademarks Registry clearance proceeds — never abbreviate to standalone `APC`).
 - [ ] **Design System Token Approval (`DEC-008`):** WCAG 2.2 AA contrast token approved for `#54C1C9` on light canvases.
 - [ ] **Architecture & Tech Stack Approved:** Modular monolith foundation, database, hosting region, PSP candidate, and SMS/email providers approved.
 - [ ] **Core Functional & Security Suites Passing:**
