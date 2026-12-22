@@ -12,4 +12,8 @@ export class ProgrammeFacade {
   async getPublishedVersionForBooking(actor: SessionActor, versionId: string) {
     return this.service.getPublishedVersionForBooking(actor, versionId);
   }
+
+  async getVersionClinicalConfig(actor: SessionActor, versionId: string) {
+    return this.service.getVersionClinicalConfig(actor, versionId);
+  }
 }

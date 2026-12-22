@@ -57,6 +57,7 @@ export const appointments = pgTable("appointments", {
     .notNull()
     .references(() => tenants.id),
   studentId: uuid("student_id").notNull(),
+  studentUserId: uuid("student_user_id").references(() => users.id),
   programmeVersionId: uuid("programme_version_id").notNull(),
   partnerLabId: uuid("partner_lab_id")
     .notNull()

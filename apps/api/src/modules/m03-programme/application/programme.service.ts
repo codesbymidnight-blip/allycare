@@ -185,4 +185,32 @@ export class ProgrammeService {
     }
     return found;
   }
+
+  async getVersionClinicalConfig(actor: SessionActor, versionId: string) {
+    const internalActor: SessionActor = {
+      userId: actor.userId,
+      role: "SYSTEM_WORKER",
+      activeTenantId: actor.activeTenantId,
+      providerLabId: actor.providerLabId,
+      mfaVerified: actor.mfaVerified
+    };
+    const found = await this.repo.findVersionWithProgrammeAndAssignments(internalActor, versionId);
+    if (!found) {
+      throw new DomainError({
+        code: ERROR_CODES.ERR_RESOURCE_NOT_FOUND,
+        status: 404,
+        title: "Programme Not Available",
+        message: "Programme version could not be found."
+      });
+    }
+    return {
+      programmeVersionId: found.version.id,
+      status: found.version.status,
+      programmeType: found.programme.programmeType,
+      requiresDualControlMls: found.version.requiresDualControlMls,
+      confirmatoryMethod: found.version.confirmatoryMethod,
+      primaryLabIds: found.assignments.filter((a) => a.serviceRole === "primary").map((a) => a.partnerLabId),
+      confirmatoryLabIds: found.assignments.filter((a) => a.serviceRole === "confirmatory").map((a) => a.partnerLabId)
+    };
+  }
 }

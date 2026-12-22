@@ -5,6 +5,8 @@ import { ProgrammeModule } from "./modules/m03-programme/programme.module.js";
 import { OnboardingModule } from "./modules/m04-onboarding/onboarding.module.js";
 import { ProviderModule } from "./modules/m05-provider/provider.module.js";
 import { SchedulingModule } from "./modules/m06-scheduling/scheduling.module.js";
+import { ScreeningModule } from "./modules/m07-screening/screening.module.js";
+import { ResultsModule } from "./modules/m08-results/results.module.js";
 import { QualityAuditModule } from "./modules/m12-quality-audit/quality-audit.module.js";
 import { DatabaseModule } from "./shared/database/database.module.js";
 import { HealthController } from "./shared/observability/health.controller.js";
@@ -18,6 +20,8 @@ import { HealthController } from "./shared/observability/health.controller.js";
     ProgrammeModule,
     OnboardingModule,
     SchedulingModule,
+    ScreeningModule,
+    ResultsModule,
     QualityAuditModule
   ],
   controllers: [HealthController]

@@ -216,6 +216,7 @@ export class SchedulingRepository {
             id: apptId,
             tenantId,
             studentId: params.studentId,
+            studentUserId: actor.userId,
             programmeVersionId: slot.programme_version_id,
             partnerLabId: slot.partner_lab_id,
             labLocationId: slot.lab_location_id,
@@ -341,6 +342,7 @@ export class SchedulingRepository {
             id: newApptId,
             tenantId,
             studentId: oldAppt.studentId,
+            studentUserId: oldAppt.studentUserId,
             programmeVersionId: newSlot.programme_version_id,
             partnerLabId: newSlot.partner_lab_id,
             labLocationId: newSlot.lab_location_id,
@@ -455,6 +457,30 @@ export class SchedulingRepository {
           .select({ id: appointmentSlots.id, programmeVersionId: appointmentSlots.programmeVersionId })
           .from(appointmentSlots)
           .where(and(eq(appointmentSlots.id, slotId), eq(appointmentSlots.tenantId, tenantId)))
+          .limit(1);
+        return row ?? null;
+      }
+    );
+  }
+
+  async findAppointmentForOrder(actor: SessionActor, appointmentId: string) {
+    const tenantId = actor.activeTenantId!;
+    return withTenantTransaction(
+      this.appConn,
+      { tenantId, userId: actor.userId, role: actor.role, labId: actor.providerLabId },
+      async (tx) => {
+        const [row] = await tx
+          .select({
+            id: appointments.id,
+            tenantId: appointments.tenantId,
+            studentId: appointments.studentId,
+            studentUserId: appointments.studentUserId,
+            programmeVersionId: appointments.programmeVersionId,
+            partnerLabId: appointments.partnerLabId,
+            status: appointments.status
+          })
+          .from(appointments)
+          .where(and(eq(appointments.id, appointmentId), eq(appointments.tenantId, tenantId)))
           .limit(1);
         return row ?? null;
       }

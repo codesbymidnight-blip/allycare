@@ -12,4 +12,8 @@ export class OnboardingFacade {
   async assertStudentBookingReady(actor: SessionActor, programmeVersionId: string): Promise<string> {
     return this.service.assertStudentBookingReady(actor, programmeVersionId);
   }
+
+  async resolveAuthorisationForOrder(actor: SessionActor, studentId: string, programmeVersionId: string) {
+    return this.service.resolveAuthorisationForOrder(actor, studentId, programmeVersionId);
+  }
 }

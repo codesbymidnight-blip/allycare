@@ -160,6 +160,42 @@ export const SYNTHETIC_USERS: readonly SyntheticUserFixture[] = [
     tenantId: SYNTHETIC_TENANTS.A.id,
     providerLabId: SYNTHETIC_LABS.CONFIRMATORY.id,
     mfaEnabled: true
+  },
+  // Phase 3 synthetic clinical roles (MLS dual-control + confirmatory MLS + Uni clinical viewer)
+  {
+    id: "01950000-0000-7000-8000-000000000111",
+    email: "syn.lab.mls1@example.invalid",
+    displayName: "Synthetic Lab Scientist One Primary",
+    role: "LAB_SCIENTIST_MLS",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    providerLabId: SYNTHETIC_LABS.PRIMARY.id,
+    mfaEnabled: true
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000112",
+    email: "syn.lab.mls2@example.invalid",
+    displayName: "Synthetic Lab Scientist Two Primary",
+    role: "LAB_SCIENTIST_MLS",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    providerLabId: SYNTHETIC_LABS.PRIMARY.id,
+    mfaEnabled: true
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000113",
+    email: "syn.lab.conf.mls@example.invalid",
+    displayName: "Synthetic Lab Scientist Confirmatory",
+    role: "LAB_SCIENTIST_MLS",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    providerLabId: SYNTHETIC_LABS.CONFIRMATORY.id,
+    mfaEnabled: true
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000114",
+    email: "syn.uni.clinical@example.invalid",
+    displayName: "Synthetic University Clinical Viewer",
+    role: "UNI_CLINICAL_AUTH_VIEWER",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    mfaEnabled: true
   }
 ];
 
