@@ -1,0 +1,223 @@
+# AP Care — Central Implementation Plan, Progress Report & Governance Hub
+
+| Field | Value |
+|---|---|
+| **Document ID** | `HUB-001` |
+| **Product (Working Name)** | **AP Care** *(formerly working name `Ally Care` in `SRC-001`/`SRC-002`; never abbreviate to standalone `APC`)* |
+| **Parent Organisation** | Ally Partners |
+| **Proposed Operating Entity** | AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — [`DEC-001`](docs/14-governance/DECISION_REGISTER.md))* |
+| **Initial Market** | Nigerian tertiary educational institutions (universities, polytechnics, colleges of education) |
+| **Last Updated** | `2026-12-22` |
+| **`main` Branch** | `ddbe4bc` (`ddbe4bcb1e5bbe88f9eb273564e0f53eac0f00f2`) — Phase 2 merged cleanly (`phase-2-core-workflows` CI Run `50949598952` **`success`**) |
+| **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
+| **Active Development Branch** | `phase-3-clinical-safety` *(branched off `main` @ `ddbe4bc`)* |
+| **Live Test & Security Baseline** | **`49/49` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`21/21` operational tables `FORCE RLS`** · **`40` canonical OpenAPI 3.1 paths** · **`0` high/critical audit advisories** (`2` moderate) |
+| **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
+
+> **Purpose:** Single central source of truth showing **what AP Care is building**, **what has been completed and verified**, **what comes next**, **what is blocked (with suggested fixes)**, and **where every canonical specification and audit report lives**.
+
+---
+
+## 1. Master Phase Status Board
+
+| Phase | Scope | Status | Git / CI Evidence | Key Blockers / Notes |
+|---|---|---|---|---|
+| **Pre-Dev** | Product discovery, market/naming research (`12` competitors, `ALLYCare`/BAS conflict), brand/WCAG design system, `50`-screen inventory, `55` FR / `22` NFR, `ADR-001`–`012`, `44`-table DB blueprint, OpenAPI/security/clinical docs, `AGENTS.md`/`GEMINI.md` & `12` Agent Skills | **`COMPLETED`** | Preserved in `docs/` & `source-materials/` | Working name `AP Care` adopted; formal CAC/TM clearance remains tracked under `DEC-001`. |
+| **Phase 0** | Readiness audit, Gate A approvals (`DEC-007`, `DEC-008`, `DEC-011`, `DEC-012`, `DEC-013` [Drizzle ORM], `DEC-015`, `DEC-025`), cross-doc route & `SCR-*` reconciliation (`/institution/*`, `/auth/sign-in`, `/api/v1/institution/*`) | **`COMPLETED`** | Updated in `DECISION_REGISTER.md` (`2026-12-22`) | Zero drift remaining across `IA`, `USER_STORIES.md`, `SCREEN_INVENTORY.md`, and API specs. |
+| **Phase 1** | `pnpm@10` monorepo scaffold, TS strict, Docker PG16/Redis stack, CI skeleton, `M01`/`M02`/`M12` spine, 5 static workspace UI shells, `SYNTHETIC DEMO DATA` banner, Pino redaction, OpenAPI spine | **`COMPLETED` *(SUPERSEDED BY PHASE 1B HARDENING)*** | `3fba277` *(preserved in `main` ancestry)* | Initial live PG16 verification flagged 11 findings (5 HIGH) — resolved completely in Phase 1b. |
+| **Phase 1b** | Security remediation of all 11 findings (5 HIGH, 5 MEDIUM, 1 LOW), complete `FORCE RLS` on 8/8 tables, 4 least-privilege DB roles (`NOBYPASSRLS`), anti-escalation trigger, POST/CSRF auth forms, Windows CLI & Docker port `55432` fixes, `M01`/`M02`/`M12` live Drizzle persistence | **`COMPLETED & MERGED INTO main`** | `fbcc9b7` (from `phase-1b-security-remediation` @ `63230f7`) · CI Runs `50944668122` & `50946806930` (`success`) | Residual items `R-01`–`R-04`, `R-07`–`R-09` tracked in §4.3 (`R-05` & `R-06` now CLOSED). |
+| **Phase 2** | Core Workflows: `M05` Provider Network, `M03` Programme Management, `M04` Student Onboarding/CSV/Consent, `M06` Scheduling (`FOR UPDATE` locking, atomic reschedule), plus `R-05` column-level `users` `UPDATE`, `D-02` shared `AuthGuard`, `23505` → `409`, `updateMembershipRole` pre-fetch | **`COMPLETED & MERGED INTO main`** | `ddbe4bc` (from `phase-2-core-workflows` @ `897ae25`) · CI Run `50949598952` (`success`: 3/3 jobs) | All Phase 2 gates green. See [`PHASE_2_DELIVERY_REPORT.md`](PHASE_2_DELIVERY_REPORT.md). |
+| **Phase 3** | Clinical Safety & Results: `M07` Screening Orders, pseudonymised specimens, Chain-of-Custody (CoC), rejection/recollection, confirmatory referral; `M08` Draft entry, credentialed MLS single/dual-control auth, confirmatory link, immutable amendments (`v+1`), policy-scoped release + `students` RLS tightening | **`IN PROGRESS`** | `phase-3-clinical-safety` | Clinical SOP details (`DEC-021`) are **configurable flags** so synthetic dev is **not** blocked; real data remains blocked by Gate B. |
+| **Phase 4** | Financial Integrity & Ledger: `M09` configurable kobo `BIGINT` fee schedules (`10,000 bps`), invoices/waivers, vendor-neutral sandbox PSP adapter, HMAC webhook verify + replay guard, balanced immutable double-entry ledger, reconciliation, Maker/Checker refunds | **`NOT STARTED`** | — | **Sandbox dev unblocked**; live PSP vendor selection (`DEC-014`) required prior to live cutover/Gate B. |
+| **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, `FR-050` unlock, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` BullMQ outbox relay; Redis `R-01`; accessible 50-screen UI | **`NOT STARTED`** | — | Requires Redis-backed rate limits/TOTP replay (`R-01`), Next.js session middleware (`R-04`), and KMS secret encryption (`R-02`) before real accounts. |
+| **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`, `TC-ACC` (+ manual NVDA/TalkBack), `k6` `TC-PERF-01`–`07` on `10,000` synthetic students, OWASP baseline, DR backup/restore drill, independent pen-test prep (`DEC-024`) | **`NOT STARTED`** | — | Independent external pen-test vendor (`DEC-024`) `PROPOSED` — budget/book ahead of Phase 6/Gate B. |
+| **Gate B** | Production Pilot Launch — **FIRST real student record allowed** | **`BLOCKED — WITH SUGGESTED FIXES`** | Locked per [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B | Blocked on external legal/CAC/NDPA/DPIA/clinical/MLSCN/pilot-MSA gates (`DEC-001`, `016`–`019`, `021`, `022`). **See §4.1 for exact unblocking steps.** |
+
+```mermaid
+flowchart LR
+    PDEV["Pre-Dev Docs\nCOMPLETED"] --> P0["Phase 0\nCOMPLETED"]
+    P0 --> P1["Phase 1 (3fba277)\nCOMPLETED"]
+    P1 --> P1B["Phase 1b (fbcc9b7)\nMERGED TO MAIN"]
+    P1B --> P2["Phase 2 (ddbe4bc)\nMERGED TO MAIN"]
+    P2 --> P3["Phase 3: M07-M08\nIN PROGRESS"]
+    P3 --> P4["Phase 4: M09\nNOT STARTED"]
+    P4 --> P5["Phase 5: M10-M12 + UI\nNOT STARTED"]
+    P5 --> P6["Phase 6: Gate A\nNOT STARTED"]
+    P6 --> GB["Gate B: Live Pilot\nBLOCKED"]
+    EXT["External WS-4:\nCAC, NDPA, Clinical,\nMLSCN, Pilot MSA"] -.->|"Required to unblock"| GB
+```
+
+---
+
+## 2. What Has Been Done (Completed Phases Summary)
+
+### 2.1 Pre-Development Product & Architecture Foundation (`COMPLETED`)
+- Preserved original inputs verbatim in `source-materials/original-documents/` (`SRC-001` `.docx` & `SRC-002` `.zip`) and extracted brand assets into `source-materials/brand-assets/`.
+- Produced 16 structured documentation suites under `docs/` covering market/competitor research (`12` comparables + NDLEA/FME policy context), business strategy, `55` FRs / `22` NFRs, `15` journeys, `45` user stories, `50`-screen inventory, WCAG 2.2 AA contrast audit, `ADR-001`–`012`, `44`-table PostgreSQL 16 blueprint, OpenAPI/ledger/security specs, QA/load-test strategy, operations playbooks, governance registers (`DEC-001`–`025`), and agent foundation (`AGENTS.md`, `GEMINI.md`, `.agents/rules/`, `12` reusable skills in `.agents/skills/`).
+- Conducted comparative naming research superseding legacy `Ally Care` (active Nigerian conflict with BAS Group's `ALLYCare` / `ALLY Healthcare Limited`) and selecting **`AP Care`** (`4.60/5.00`) over `ap Care - App` (`2.53`) and `Ally Partner Care` (`2.50`).
+
+### 2.2 Phase 0 — Readiness & Reconciliation (`COMPLETED`)
+- Founder approved Gate A foundational decisions (`2026-12-22`): `DEC-007` (ADRs), `DEC-008` (`#1D6F77` / `#5E5399` accessible text tokens), `DEC-011` (typography/icons), `DEC-012` (mobile-first web + selective PWA), `DEC-013` (TS modular monolith + **Drizzle ORM locked**), `DEC-015` (agent prompts), and `DEC-025` (route & `SCR-*` reconciliation).
+- Standardised canonical UI routes on **`/institution/*`** and **`/auth/sign-in`**, REST prefix on **`/api/v1/institution/*`** (keeping `POST /api/v1/auth/login`), and all `50` `SCR-*` IDs 1:1 to [`SCREEN_INVENTORY.md`](docs/05-brand-and-design/SCREEN_INVENTORY.md).
+
+### 2.3 Phase 1 & Phase 1b — Foundations, Security Remediation & Live Persistence (`COMPLETED & MERGED`)
+- Initial Phase 1 established the `pnpm@10` monorepo (`packages/shared`, `packages/db`, `apps/api`, `apps/web`), Docker Compose stack (PG16 on `127.0.0.1:55432` to avoid host PostgreSQL 19 conflict on `5432`, Redis 7), static 5 workspace UI shells, and `SYNTHETIC DEMO DATA` banner (preserved at `3fba277`).
+- Live PG16 verification uncovered 11 findings (including 5 HIGH: `STUDENT` self-escalation on `tenant_memberships`, missing RLS on `users`/`tenants`/`auth_sessions`, student read access to `audit_events`, GET auth form risk, vacuous DB tests).
+- **Phase 1b remediated all 11 findings** (migration `0003_phase1b_security_hardening.sql`):
+  - Complete `FORCE ROW LEVEL SECURITY` on all 8 Phase 1 tables; fail-closed missing/empty context.
+  - 4 least-privilege DB roles (`ally_migrator`, `ally_app_rw`, `ally_auth_svc`, `ally_worker`, all `NOSUPERUSER / NOCREATEDB / NOCREATEROLE / NOBYPASSRLS`).
+  - Anti-escalation trigger `trg_tenant_memberships_guard` & immutable outbox payload trigger `trg_outbox_events_immutable_payload`.
+  - Secure `POST` auth forms with double-submit CSRF cookie + `Origin` validation, Argon2id hashing, single-use TOTP MFA, session token hashing & immediate revocation.
+  - Cross-platform Windows/Linux migration & forced-RLS synthetic seeding CLIs; CI hardened with `drizzle-orm >= 0.45.2`, `zod >= 4.6.6`, `postcss >= 8.5.18`, Gitleaks, and Semgrep.
+  - Merged into `main` at **`fbcc9b7`** (`CI Run 50946806930` — all jobs `success`).
+
+### 2.4 Phase 2 — Core Workflows (`M03`–`M06`) (`COMPLETED — AWAITING MERGE APPROVAL`)
+- **Early Phase 1b Hygiene Closures:**
+  - `D-02` closed: extracted shared `AuthGuard` to `apps/api/src/shared/security/auth.guard.ts` decoupled via `SESSION_VALIDATOR_TOKEN`.
+  - `R-05` closed: column-level `UPDATE` narrowing on `users` (`ally_app_rw`: `display_name, updated_at_utc, version`; `ally_auth_svc`: `failed_login_attempts, locked_until_utc, updated_at_utc`).
+  - `ProblemDetailsFilter` walks `err.cause` (Drizzle `0.45.4` wrapping) and maps PG `23505` → `409 ERR_CONCURRENCY_STALE`.
+  - `AuthService.updateMembershipRole` pre-fetches target membership and enforces `PolicyEngine` (`403 ERR_SELF_GRANT_FORBIDDEN`) prior to DB write.
+- **Migration `0004_phase2_core_workflows.sql` + 4 Backend Modules:**
+  - **`M05` Provider Network:** partner labs, locations, credentials, QA dual-control trigger (`trg_provider_credentials_sod`), and `ProviderFacade.assertLabReadyForRole` (`FR-022`; narrow internal `SYSTEM_WORKER` read returning `void` only so `UNI_PROG_ADMIN` never sees raw credential rows or storage keys).
+  - **`M03` Programme Management:** versioned programmes, `trg_programme_versions_freeze_published` (`FR-011`), confirmatory-lab publish gate (`FR-012`), tenant/lab assignments.
+  - **`M04` Student Onboarding:** CSV `dry_run`/`commit` with formula-injection neutralization, student claim anti-enum `404`, eligibility overrides, immutable privacy notices, strictly append-only `student_authorisations` (`FR-018`).
+  - **`M06` Scheduling:** WAT→UTC slot templates & generator, `FOR UPDATE` locking + `CHECK (booked_count <= capacity)`, partial unique active booking & idempotency key indexes, deadlock-free ascending-UUID atomic reschedule, cancel, and assigned-lab attendance marking.
+- **Verification Evidence (Local Live PG16 + Remote GitHub Actions CI):**
+  - Local `run-phase2-verify.ps1`: build, OpenAPI gen, Docker health (`6s`), fresh/rerun migrations (`0001..0004`), fresh/rerun synthetic seed (`2` tenants, `10` users, `3` labs), `REQUIRE_DB_TESTS=true` **`49/49` tests PASS** (`0` skipped), **`21/21` `FORCE RLS`**, lint, typecheck, OpenAPI drift (**`40` canonical paths**), and `pnpm audit --prod --audit-level=high` (`0` high/critical; `2` moderate) — **all exit `0`**.
+  - **15-way final-slot booking race (`phase2-workflows.integration.test.ts`):** exact **`3` `201` winners**, **`12` `409 ERR_SLOT_FULL`**, DB `booked_count === 3`, atomic reschedule verified, cross-lab attendance `404` anti-enum verified.
+  - **Remote GitHub Actions Run [`50949598952`](https://github.com/codesbymidnight-blip/allycare/actions/runs/50949598952) (`phase-2-core-workflows` @ `897ae25`):**
+    - `Migrate, Seed, Live RLS, Tests, Lint, Typecheck, OpenAPI & Build` (`157285448317`): **`success`**
+    - `SAST (Semgrep)` (`157285448707`): **`success`**
+    - `Secret Scan (Gitleaks)` (`157285448805`): **`success`**
+
+---
+
+## 3. How Upcoming Phases Will Be Carried Out
+
+Each phase follows the vertical-slice workflow (OpenAPI DTO → SQL migration + composite `(tenant_id, id)` FK + `FORCE RLS` + triggers → pure domain logic → service/controller + audit/outbox → automated tests → Stop & Confirm checkpoint).
+
+### 3.1 Phase 3 — Clinical Safety & Results (`M07`–`M08`) · *`NOT STARTED`*
+- **Scope:**
+  - **`M07` Screening Coordination:** `screening_orders` pinned to programme version, identity verification at check-in, pseudonymised non-PII specimen IDs, rejection reason codes + recollection flow (zero fee double-charge), append-only Chain-of-Custody (`chain_of_custody_events`), linked confirmatory referral (`GC-MS` / `LC-MS/MS`) triggered on `presumptive_positive`.
+  - **`M08` Results:** Scoped draft result entry (separate from release), strict preliminary enum (`negative`, `presumptive_positive`, `invalid`, `inconclusive` — never `"FAILED"`), credentialed MLS single/dual-control authorisation (`expires_at_utc` gate), confirmatory result linkage, optional MRO review flag, immutable versioned amendments (`v+1` preserving original history), policy-scoped release with **zero automated expulsion/admission-denial/disciplinary hooks**.
+  - **Phase 2 Security Follow-Up:** Tighten `students` RLS so `LAB_%` sees **only students with an assigned appointment/order for `app.current_lab_id`**, and replace direct unclaimed-row `STUDENT` `SELECT` with a narrow exact-match lookup function.
+- **Required Proofs:** Only assigned MLS with unexpired credential can authorise; `presumptive_positive` creates confirmatory pathway with zero adverse triggers; amendments preserve `v1` verbatim; cross-lab specimen access returns `404`.
+- **Stop Gate:** Report + RLS matrix + remote CI green → await founder approval for Phase 4.
+
+### 3.2 Phase 4 — Financial Integrity & Double-Entry Ledger (`M09`) · *`NOT STARTED`*
+- **Scope:** Effective-dated configurable kobo `BIGINT` fee schedules (`10,000 bps`, zero floats, zero hardcoded AE-FUNAI `₦30,000` or `30/70` splits), server-computed invoices & hardship waivers, vendor-neutral hosted PSP checkout adapters (`Paystack`/`Monnify`/`Flutterwave`/`Remita` — sandbox mode only; zero PAN/CVV), HMAC webhook verification + server-to-server verify + replay guard (`browser redirect NEVER proves payment`), immutable balanced double-entry ledger (`DEBIT == CREDIT` deferred constraint trigger; reversals only), reconciliation reports, dual-control Maker/Checker partial & full refunds.
+- **Required Proofs:** Duplicate & out-of-order webhook replay produces zero duplicate credits/settlements (`0 kobo` variance); imbalanced journal insert rejected by DB; Maker cannot self-approve refund.
+- **Stop Gate:** Report + ledger test evidence + remote CI green → await founder approval for Phase 5.
+
+### 3.3 Phase 5 — Full 5 Workspaces, Comms, Exports & Async Runtime (`M10`–`M12` + `apps/web`) · *`NOT STARTED`*
+- **Scope:**
+  - **`M10` Communications:** Versioned privacy-safe templates (in-app, email, SMS; **zero results/analytes/tokens in body/subject/URL**), adapter sink (mock/sandbox until `DEC-023`), delivery tracking & Ops DLQ.
+  - **`M11` Dashboards & Reports:** 5 workspace bootstrap endpoints, default University aggregate dashboards with server-side small-group suppression (`k` + complementary suppression), MFA + purpose-declared audited student-level unlock (`FR-050`), async large exports with dual-point AuthZ check (request + download) & private encrypted object storage (`S3` + `ClamAV` quarantine + signed URLs).
+  - **`M12` Support, QA & Break-Glass:** SLA-tracked support tickets & result disputes/appeals, Quality Incidents & CAPA register (`FR-054`), dual-approved expiring Break-Glass grants (`FR-055`) for internal Ops/QA.
+  - **Runtime Hardening:** Move `RateLimitService` & `lastUsedTotpStep` replay tracking to **Redis 7** (`R-01`), implement `apps/api/src/worker.ts` BullMQ outbox relay (`FOR UPDATE SKIP LOCKED`) & session sweeper (`R-03`), wire Next.js server-side session middleware (`R-04`) and responsive accessible **50-screen UI** (`360px`/3G, `#1D6F77`/`#5E5399` tokens, calm Lavender/Plum `presumptive_positive` cards).
+- **Required Proofs:** Playwright E2E across all 5 workspaces, `axe-core` scan (`0` critical/serious violations), `k`-suppression leak tests, Break-Glass expiry tests, `EICAR` upload quarantine.
+
+### 3.4 Phase 6 — Hardening, Load Testing & Gate A Exit · *`NOT STARTED`*
+- **Scope:** Full `TC-SEC-01`–`22`, `TC-ACC-01`–`10` (plus manual NVDA desktop + TalkBack Android checks), reproducible **`k6` `TC-PERF-01`–`07`** on `10,000` synthetic students (`500` concurrent sessions, `100 req/s` × `15m`, `2×` burst × `60s`, booking contention, webhook replay, cross-tenant load check), OWASP baseline, encrypted backup **isolated restore drill** (`0 kobo` ledger variance, target RTO), KMS envelope encryption for real TOTP secrets (`R-02`), independent external pen-test execution (`DEC-024`), and full **Gate A** sign-off ([`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part A).
+
+### 3.5 Gate B — Controlled Live Pilot Launch · *`BLOCKED` (See §4.1)*
+- Unlocks **only** after every engineering **and** non-engineering item in [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B is signed `PASS` with attached evidence (7-role unanimous Go/No-Go sign-off).
+
+---
+
+## 4. Blocked Items, Open Decisions & Residual Risks — With Suggested Fixes
+
+### 4.1 Hard Gate B Blockers (`BLOCKED` — Non-Engineering External Dependencies)
+
+> **Important:** None of these block synthetic development through Phase 6 (`Gate A`), **but ALL of them hard-block processing any real student health record (`Gate B`).**
+
+| ID | Item | Status | Impact | Suggested Fix / Exact Unblocking Action |
+|---|---|---|---|---|
+| **`DEC-001`** | **Brand & Legal Entity Name (`AP Care` / `AP Care Health Technologies Ltd`)** | `PROPOSED` *(Pre-CAC / Gate B blocker)* | Blocks CAC incorporation, trademark filing, final domain purchase, final vector wordmark (`DEC-009`), and pilot MSA signing. | Engage Nigerian IP counsel to run live **CAC reservation** + **Trademarks Registry search** (Nice Classes `35, 36, 42, 44`) + domain check (`apcare.ng`, `apcare.com.ng`, `apcare.com`). Keep `APP_BRAND_NAME` configurable until cleared; **never abbreviate to standalone `APC`**. |
+| **`DEC-016`** | **Pilot Institution Selection & Written Approval** | **`BLOCKED`** | Gate B cannot close; live pricing, cohort scope, and TSA/Remita requirement stay unconfirmed. | Target **one** partnerable tertiary institution (private universities often have faster procurement cycles than federal Public Procurement Act thresholds) willing to sign a **non-punitive, support-first pilot MSA** with explicit confirmatory pathway & fee schedule. |
+| **`DEC-017`** | **Production Cloud Region & NDPA 2023 Cross-Border Residency** | **`BLOCKED`** | Blocks production infrastructure provisioning & final `ObjectStoragePort` vendor lock. | Keep synthetic staging on low-cost global PaaS. Request written **NDPA/DPCO legal opinion** comparing Nigerian Tier-3 local cloud vs. AWS `af-south-1` / `eu-west-1` with SCCs + Transfer Impact Assessment (TIA) before provisioning prod. |
+| **`DEC-018`** | **NDPA 2023 Controller / Processor Split & Tripartite DPAs** | **`BLOCKED`** | Blocks legal readiness, privacy notice accuracy, and NDPC compliance posture. | Retain licensed Nigerian **DPCO / privacy counsel** to validate the baseline split (Institution = Controller; Partner Lab = Independent Controller for clinical records; AP Care = Processor + Security/Audit Controller) and execute MSA/Lab DPAs. |
+| **`DEC-019`** | **Consent / Lawful Basis, Under-18 Minor Rules & NDPA §28 DPIA** | **`BLOCKED`** | Blocks live student notice publishing (`SCR-STU-03` / `SCR-PUB-06`). Coerced checkbox consent risks NDPA invalidity. | Keep `authorisation_type` configurable in `M04` (`consent` vs. `institutional_policy_ack`). Commission counsel-redlined notice copy, minor (`< 18`) guardian SOP, published DPO contact, and signed **NDPA §28 DPIA**. |
+| **`DEC-021`** | **Clinical SOPs, Analytes, MRO Review, Dual-Control & Appeals SOP** | **`BLOCKED`** | Blocks live lab operations (`M07`–`M08`) and confirmatory turnaround commitments. | Build Phases 3 software with **toggleable programme-version flags** defaulting to strictest posture (dual-control ON for non-negatives & amendments; MRO gate built). Retain an **independent medical/clinical & MLSCN adviser** to sign off the final SOP package. |
+| **`DEC-022`** | **Data Retention Durations & Legal-Hold Policy** | **`BLOCKED`** | Blocks automated retention purge activation & DPIA final sign-off. | Store retention windows as **configurable policy records** (`SCR-QA-07`); never hardcode destructive deletion of clinical, custody, ledger, or audit rows. Obtain counsel + clinical + finance sign-off against Nigerian medical & FIRS tax minimums. |
+
+### 4.2 Proposed Commercial, Asset & QA Decisions (Timing Before Cutover)
+
+| ID | Item | Status | Suggested Fix / Recommended Timing |
+|---|---|---|---|
+| **`DEC-009`** | Master SVG vectorisation & unified cross geometry (`SRC-002` has JPEG payloads in 5/8 `.png`s) | `PROPOSED` | Commission clean `.svg` masters + optical favicon + `AP Care` wordmark **immediately after `DEC-001` clears** (avoids paying twice). |
+| **`DEC-014`** | Primary & backup Nigerian PSP (`Paystack` / `Monnify` / `Flutterwave` / `Remita`) | `PROPOSED` | Keep Phase 4 vendor-neutral via adapters. Shortlist **Paystack or Monnify** + verify whether pilot institution mandates **Remita/TSA** before Phase 4/live KYC. |
+| **`DEC-020`** | Small-group suppression floor (`k = 5` provisional) & zero-cell rule | `PROPOSED` | Enforce configurable `>= 5` platform minimum in Phase 5; confirm exact `k` (`5`, `10`, or `11`) with DPCO during `DEC-019` DPIA review. |
+| **`DEC-023`** | Nigerian DND SMS & transactional email vendors | `PROPOSED` | Select 1 DND-verified SMS vendor (`Termii` / `Africa's Talking` / `Infobip`) + 1 email vendor (`Resend` / `Postmark` / `SES` / `ZeptoMail`) with NDPA DPA & allow sender-ID registration lead time. |
+| **`DEC-024`** | Independent external penetration-test vendor & scope | `PROPOSED` | Budget and book an external tester ahead of Phase 6 covering IDOR, RLS, MFA, Break-Glass, webhooks, and OWASP Top 10 (`0` Critical/High required for Gate B). |
+| **`DEC-010`** | Tagline evolution beyond `Coordinated Campus Healthcare` | `DEFERRED` | Keep current tagline for tertiary launch; revisit only on non-campus vertical expansion (or bundle with `DEC-001` rebrand). |
+
+### 4.3 Technical Residual Risks (`R-01`–`R-09` + Phase 2 Follow-Ups)
+
+| ID | Item | Status | Target Phase | Suggested Fix |
+|---|---|---|---|---|
+| **`R-05`** | Table-wide `users` `UPDATE` grant | **`CLOSED` *(Phase 2)*** | Done (`0004`) | Narrowed to column-level grants (`ally_app_rw` & `ally_auth_svc`); verified live in PG16. |
+| **`R-06`** | Remote GitHub Actions CI run | **`CLOSED` *(Phase 1b & 2)*** | Done | Green on `main` (`50946806930`) & `phase-2-core-workflows` (`50949598952`). Enable GitHub branch protection requiring all 3 checks. |
+| **`D-02`** | Duplicate `AuthGuard` inside `m01-identity/api/` | **`CLOSED` *(Phase 2)*** | Done | Extracted to `apps/api/src/shared/security/auth.guard.ts` via `SESSION_VALIDATOR_TOKEN`. |
+| **`R-01`** | In-memory `RateLimitService` & `lastUsedTotpStep` replay map | **Open** *(blocks multi-replica staging/prod)* | Phase 5 (early) | Back both with **Redis 7** (`INCR/EXPIRE` + `SET NX EX`) so restarts/replicas cannot bypass rate limits or replay OTPs. |
+| **`R-02`** | Synthetic `mfa_secret_ref` (no KMS envelope encryption yet) | **Open** *(blocks real users)* | Phase 5 / Gate B | Integrate KMS/Vault `AES-256-GCM` envelope encryption for TOTP secrets (`synthetic:` marker already blocked when `APP_ENV === "production"`). |
+| **`R-03`** | Background worker runtime (`apps/api/src/worker.ts`) | **Open** | Phase 5 | Implement `FOR UPDATE SKIP LOCKED` outbox relay + BullMQ consumers + expired-session sweeper using existing `ally_worker` role. |
+| **`R-04`** | Web workspace route guards & live API wiring | **Open** | Phase 5 | Add Next.js server-side session verification/redirect middleware and live bootstrap fetches on all 5 workspace shells. |
+| **`P2-RLS-1`** | `students` RLS visibility (`LAB_%` & pre-claim `user_id IS NULL`) | **Open** *(defense-in-depth)* | Phase 3 (`M07`) | Restrict `LAB_%` `SELECT` on `students` strictly to assigned orders/appointments for `app.current_lab_id`; wrap unclaimed lookup in exact-match verifier function. |
+| **`P2-SEC-1`** | `ProviderService.assertLabReadyForRole` internal `SYSTEM_WORKER` read | **Open** *(optional hardening)* | Phase 3+ | Current control exposes `void` only (zero credential leakage). Optionally replace with a narrow SQL `SECURITY DEFINER` boolean function. |
+| **`DEP-MOD`** | `2` moderate `pnpm audit --prod` advisories (`0` high/critical) | **Open** *(informational)* | Phase 3 / 6 | Triage both moderate advisories via `pnpm audit --prod` during next dependency refresh. |
+| **`R-07`** | Non-fatal ESLint Next.js plugin warning in `next build` | **Open** *(informational)* | Phase 5 | Register `@next/eslint-plugin-next` in root `eslint.config.mjs`. |
+| **`R-08`** | OneDrive `apps/web/.next` `EINVAL readlink` flake on local rebuilds | **Open** *(local Windows dev only)* | Local dev | Delete `apps/web/.next` prior to local rebuilds or move repo clone outside OneDrive. |
+| **`R-09`** | Gate B legal/privacy/clinical/MLSCN blockers (`BLK-01`–`08`) | **`BLOCKED` *(Hard Stop)*** | Gate B | See §4.1 (`DEC-001`, `016`–`019`, `021`, `022`). |
+
+---
+
+## 5. Non-Negotiable Guardrails Quick Reference
+
+1. **Coordinator Only (15 Rules):** AP Care never owns labs, collects/tests specimens, or diagnoses/authorises results. Partner labs retain clinical accountability. `presumptive_positive` always routes to `GC-MS` / `LC-MS/MS` confirmation — **zero** automatic expulsion, admission denial, or disciplinary hooks. Fees are outcome-independent (`10,000 bps`, integer kobo `BIGINT`, never hardcoded AE-FUNAI defaults). Amendments preserve original history verbatim.
+2. **Exact 5 Workspaces:** (1) Student Portal, (2) Laboratory Portal, (3) University Dashboard (aggregate + `k`-suppression default; `FR-050` unlock), (4) AP Care Operations Console (no blanket clinical access; `FR-055` Break-Glass), (5) Quality & Audit Workspace.
+3. **Exact 12 Modules (Modular Monolith — `ADR-001`/`012`):** `M01`–`M12` inside one API deployable; **no** microservices, Kubernetes, Kafka, or data warehouse without measured triggers.
+4. **Database & Security:** PostgreSQL 16, `UUIDv7`, UTC `timestamptz`, composite `(tenant_id, id)` FKs, **`FORCE RLS` fail-closed**, `NOBYPASSRLS` roles, never trust browser-supplied `tenant_id`, anti-enumeration `404` on cross-tenant/peer lookups, zero PHI/tokens/results in URLs, logs, or SMS/email alerts.
+5. **Brand & WCAG 2.2 AA:** Preserve `SRC-002` palette (`#3B3E95`, `#54C1C9`, `#7A6FB8`, `#272968`, `#333333`, `#F4F7FB`). Never put raw `#54C1C9` text/links on light backgrounds — use **`#1D6F77` / `#5E5399`**. Always display `AP Care` (never standalone `APC`). Calm Lavender/Plum styling for `presumptive_positive` (never alarm red). Persistent `SYNTHETIC DEMO DATA` banner on non-prod shells.
+6. **Prohibited (`WNT-001`–`WNT-006`):** No auto-disciplinary actions, no outcome-linked pricing, no hardcoded `₦30,000`/`30/70`, no unapproved NDLEA/FME endorsement or integration claims, no raw PAN/CVV card storage, no real student data outside cleared Gate B production.
+
+---
+
+## 6. Central Reference Document Directory
+
+### 6.1 Phase Verification, Security & Audit Reports (Repo Root)
+- [`PHASE_2_DELIVERY_REPORT.md`](PHASE_2_DELIVERY_REPORT.md) — Phase 2 (`M03`–`M06`) deliverables, fixes, test/race results & exit codes
+- [`PHASE_2_SECURITY_AND_RLS_MATRIX.md`](PHASE_2_SECURITY_AND_RLS_MATRIX.md) — Complete 21-table `FORCE RLS` & grants matrix + `R-05` & Phase 3 `students` follow-up
+- [`PHASE_1B_REMEDIATION_REPORT.md`](PHASE_1B_REMEDIATION_REPORT.md) — Phase 1b remediation of all 11 findings
+- [`PHASE_1B_SECURITY_VERIFICATION.md`](PHASE_1B_SECURITY_VERIFICATION.md) — Live PG16 Phase 1b security verification evidence
+- [`PHASE_1B_DATABASE_ACCESS_MATRIX.md`](PHASE_1B_DATABASE_ACCESS_MATRIX.md) — Phase 1b 8-table access matrix & role grants
+- [`PHASE_1B_REMAINING_GAPS.md`](PHASE_1B_REMAINING_GAPS.md) — Original `R-01`–`R-09` residual risk register
+- [`PHASE_1B_REMOTE_CI_REPORT.md`](PHASE_1B_REMOTE_CI_REPORT.md) — Remote CI remediation log (`4bceffa`)
+- [`PHASE_1B_MERGE_READINESS.md`](PHASE_1B_MERGE_READINESS.md) — Independent Phase 1b diff & merge readiness audit
+- [`PHASE_1B_ARCHITECTURE_REVIEW.md`](PHASE_1B_ARCHITECTURE_REVIEW.md) — Architecture consistency review & `D-02` record
+- [`PHASE_1_FINAL_VERIFICATION_REPORT.md`](PHASE_1_FINAL_VERIFICATION_REPORT.md) — Baseline Phase 1 audit (`3fba277`)
+- [`PHASE_1_REMAINING_GAPS.md`](PHASE_1_REMAINING_GAPS.md) · [`PHASE_1_SECURITY_TEST_RESULTS.md`](PHASE_1_SECURITY_TEST_RESULTS.md)
+
+### 6.2 Canonical Product, Architecture, Governance & Agent Docs (`docs/` & Root)
+| Domain | Primary Reference Documents |
+|---|---|
+| **Overview & Index** | [`README.md`](README.md) · [`docs/00-foundation/DOCUMENTATION_INDEX.md`](docs/00-foundation/DOCUMENTATION_INDEX.md) · [`docs/00-foundation/source-register.md`](docs/00-foundation/source-register.md) · [`docs/00-foundation/PROJECT_CHARTER.md`](docs/00-foundation/PROJECT_CHARTER.md) · [`docs/FINAL_PROJECT_READINESS_REPORT.md`](docs/FINAL_PROJECT_READINESS_REPORT.md) |
+| **Governance & Decisions** | [`docs/14-governance/DECISION_REGISTER.md`](docs/14-governance/DECISION_REGISTER.md) (`DEC-001`–`025`) · [`docs/14-governance/OPEN_DECISIONS.md`](docs/14-governance/OPEN_DECISIONS.md) · [`docs/14-governance/RISK_REGISTER.md`](docs/14-governance/RISK_REGISTER.md) · [`docs/14-governance/REQUIREMENTS_TRACEABILITY.md`](docs/14-governance/REQUIREMENTS_TRACEABILITY.md) |
+| **Market & Naming** | [`docs/01-market-research/NAME_AND_TRADEMARK_RISK.md`](docs/01-market-research/NAME_AND_TRADEMARK_RISK.md) · [`docs/01-market-research/COMPETITIVE_LANDSCAPE.md`](docs/01-market-research/COMPETITIVE_LANDSCAPE.md) · [`docs/01-market-research/MARKET_OPPORTUNITY.md`](docs/01-market-research/MARKET_OPPORTUNITY.md) |
+| **Product & UX** | [`docs/03-product/PRODUCT_REQUIREMENTS.md`](docs/03-product/PRODUCT_REQUIREMENTS.md) · [`docs/03-product/MVP_DEFINITION.md`](docs/03-product/MVP_DEFINITION.md) · [`docs/04-user-experience/INFORMATION_ARCHITECTURE.md`](docs/04-user-experience/INFORMATION_ARCHITECTURE.md) · [`docs/04-user-experience/USER_STORIES.md`](docs/04-user-experience/USER_STORIES.md) |
+| **Brand & Design System** | [`docs/05-brand-and-design/BRAND_GUIDELINES.md`](docs/05-brand-and-design/BRAND_GUIDELINES.md) · [`docs/05-brand-and-design/DESIGN_SYSTEM.md`](docs/05-brand-and-design/DESIGN_SYSTEM.md) · [`docs/05-brand-and-design/DESIGN_TOKENS.md`](docs/05-brand-and-design/DESIGN_TOKENS.md) · [`docs/05-brand-and-design/SCREEN_INVENTORY.md`](docs/05-brand-and-design/SCREEN_INVENTORY.md) |
+| **Architecture, DB & API** | [`docs/07-system-architecture/SYSTEM_ARCHITECTURE.md`](docs/07-system-architecture/SYSTEM_ARCHITECTURE.md) · [`docs/07-system-architecture/ARCHITECTURE_DECISION_RECORDS.md`](docs/07-system-architecture/ARCHITECTURE_DECISION_RECORDS.md) · [`docs/07-system-architecture/TECH_STACK_RECOMMENDATION.md`](docs/07-system-architecture/TECH_STACK_RECOMMENDATION.md) · [`docs/08-data-and-integrations/DATABASE_DESIGN.md`](docs/08-data-and-integrations/DATABASE_DESIGN.md) · [`docs/08-data-and-integrations/API_SPECIFICATION.md`](docs/08-data-and-integrations/API_SPECIFICATION.md) · [`docs/08-data-and-integrations/FINANCIAL_LEDGER_DESIGN.md`](docs/08-data-and-integrations/FINANCIAL_LEDGER_DESIGN.md) |
+| **Security, Clinical & QA** | [`docs/09-security-and-compliance/SECURITY_ARCHITECTURE.md`](docs/09-security-and-compliance/SECURITY_ARCHITECTURE.md) · [`docs/09-security-and-compliance/ROLE_PERMISSION_MATRIX.md`](docs/09-security-and-compliance/ROLE_PERMISSION_MATRIX.md) · [`docs/09-security-and-compliance/CLINICAL_GOVERNANCE_REQUIREMENTS.md`](docs/09-security-and-compliance/CLINICAL_GOVERNANCE_REQUIREMENTS.md) · [`docs/10-quality-assurance/RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) |
+| **Roadmap & Handoff** | [`docs/13-delivery-roadmap/MVP_DELIVERY_PLAN.md`](docs/13-delivery-roadmap/MVP_DELIVERY_PLAN.md) · [`docs/13-delivery-roadmap/PRODUCT_ROADMAP.md`](docs/13-delivery-roadmap/PRODUCT_ROADMAP.md) · [`docs/15-development-handoff/DEVELOPMENT_HANDOFF.md`](docs/15-development-handoff/DEVELOPMENT_HANDOFF.md) |
+| **Agent Instructions** | [`AGENTS.md`](AGENTS.md) · [`GEMINI.md`](GEMINI.md) · [`.agents/rules/ally-care-core-constraints.md`](.agents/rules/ally-care-core-constraints.md) · `.agents/skills/` (`12` domain skills) |
+
+---
+
+## 7. Immediate Next Steps & Founder Decision Gate
+
+1. **Approve Phase 2 Merge:** Confirm merging `phase-2-core-workflows` (`897ae25`, CI Run `50949598952` green) into `main` via `--no-ff` merge commit (preserving `3fba277` and `fbcc9b7` in ancestry).
+2. **Authorise Phase 3 Kickoff (`M07`–`M08`):** Confirm starting Screening Orders, Chain-of-Custody, Draft/Authorised Results, Confirmatory Referral, Immutable Amendments, and the `students` RLS tightening (`P2-RLS-1`).
+3. **Run External `WS-4` Track in Parallel (Unblocks Gate B):** Initiate CAC/trademark search (`DEC-001`), NDPA/DPCO retainer (`DEC-017`, `018`, `019`, `022`), clinical/MLSCN adviser review (`DEC-021`), and pilot institution outreach (`DEC-016`) now so legal/regulatory lead times do not stall pilot launch once engineering finishes Phase 6.
+4. **Decide Tracking of This Hub:** Confirm whether to commit & push `IMPLEMENTATION_PLAN_AND_REPORT.md` to `phase-2-core-workflows` (or directly after merging to `main`).
+
+*(No merge, push, or Phase 3 coding has been initiated automatically.)*
