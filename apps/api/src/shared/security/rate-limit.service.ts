@@ -1,17 +1,28 @@
+import { Inject, Injectable, Optional } from "@nestjs/common";
 import { ERROR_CODES } from "@ap-care/shared";
 import { DomainError } from "../errors/domain-error.js";
+import { RedisSecurityStore } from "./redis-store.service.js";
 
 /**
- * Sliding-window in-memory rate limiter for auth endpoints (Phase 1b baseline).
- * Note: Replace backing store with Redis INCR/EXPIRE before multi-replica prod deployment.
+ * R-01 Closure: Distributed Redis-backed rate limiter for authentication endpoints.
+ * Falls back cleanly to deterministic in-memory state when REDIS_URL is unavailable in unit tests.
  */
+@Injectable()
 export class RateLimitService {
-  private readonly buckets = new Map<string, number[]>();
+  private readonly fallbackStore: RedisSecurityStore;
 
-  consume(key: string, maxRequests: number, windowMs: number, nowMs: number = Date.now()): void {
-    const cutoff = nowMs - windowMs;
-    const recent = (this.buckets.get(key) ?? []).filter((ts) => ts > cutoff);
-    if (recent.length >= maxRequests) {
+  constructor(@Optional() @Inject(RedisSecurityStore) store?: RedisSecurityStore) {
+    this.fallbackStore = store ?? RedisSecurityStore.forUrl("memory");
+  }
+
+  async consume(
+    key: string,
+    maxRequests: number,
+    windowMs: number,
+    nowMs: number = Date.now()
+  ): Promise<void> {
+    const result = await this.fallbackStore.consumeRateLimit(key, maxRequests, windowMs, nowMs);
+    if (!result.allowed) {
       throw new DomainError({
         code: ERROR_CODES.ERR_AUTH_ACCOUNT_LOCKED,
         status: 429,
@@ -20,11 +31,9 @@ export class RateLimitService {
         retryable: true
       });
     }
-    recent.push(nowMs);
-    this.buckets.set(key, recent);
   }
 
-  reset(key: string): void {
-    this.buckets.delete(key);
+  async reset(key: string): Promise<void> {
+    await this.fallbackStore.resetRateLimit(key);
   }
 }

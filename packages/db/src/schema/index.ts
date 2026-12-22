@@ -8,3 +8,6 @@ export * from "./m06-scheduling.js";
 export * from "./m07-screening.js";
 export * from "./m08-results.js";
 export * from "./m09-finance.js";
+export * from "./m10-comms.js";
+export * from "./m11-reporting.js";
+export * from "./m12-qa-support.js";

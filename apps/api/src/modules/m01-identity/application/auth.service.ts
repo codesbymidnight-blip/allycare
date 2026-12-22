@@ -11,6 +11,7 @@ import {
 import { PasswordService } from "../../../shared/security/password.service.js";
 import { PolicyEngine, type SessionActor } from "../../../shared/security/policy.engine.js";
 import { RateLimitService } from "../../../shared/security/rate-limit.service.js";
+import { RedisSecurityStore } from "../../../shared/security/redis-store.service.js";
 import { TotpService } from "../../../shared/security/totp.service.js";
 import { canSwitchContext, computeSessionExpiry, isMfaRequiredForRole } from "../domain/session.policy.js";
 import { AuthRepository } from "../infrastructure/auth.repository.js";
@@ -67,8 +68,6 @@ export interface IssuedSessionCookies {
 @Injectable()
 export class AuthService {
   private readonly env = loadEnv();
-  // Single-use TOTP replay guard (userId -> last matched 30s counter step).
-  private readonly lastUsedTotpStep = new Map<string, number>();
 
   constructor(
     @Inject(AuthRepository) private readonly authRepo: AuthRepository,
@@ -76,7 +75,8 @@ export class AuthService {
     @Inject(PasswordService) private readonly passwordSvc: PasswordService,
     @Inject(TotpService) private readonly totpSvc: TotpService,
     @Inject(PolicyEngine) private readonly policy: PolicyEngine,
-    @Inject(RateLimitService) private readonly rateLimiter: RateLimitService
+    @Inject(RateLimitService) private readonly rateLimiter: RateLimitService,
+    @Inject(RedisSecurityStore) private readonly redisStore: RedisSecurityStore
   ) {}
 
   private extractTotpSecret(mfaSecretRef: string | null): string | null {
@@ -108,7 +108,7 @@ export class AuthService {
       readonly mfaVerified: boolean;
     };
   }> {
-    this.rateLimiter.consume(`login:${clientKey}`, 20, 60_000);
+    await this.rateLimiter.consume(`login:${clientKey}`, 20, 60_000);
     const parsed = loginSchema.safeParse(input);
     if (!parsed.success) {
       throw this.invalidCredentialsError();
@@ -212,7 +212,7 @@ export class AuthService {
     readonly cookies: IssuedSessionCookies;
     readonly mfaVerified: true;
   }> {
-    this.rateLimiter.consume(`mfa:${actor.userId}`, 10, 60_000);
+    await this.rateLimiter.consume(`mfa:${actor.userId}`, 10, 60_000);
     const parsed = mfaVerifySchema.safeParse(input);
     if (!parsed.success) {
       throw new DomainError({
@@ -247,8 +247,8 @@ export class AuthService {
       });
     }
 
-    const prevStep = this.lastUsedTotpStep.get(actor.userId);
-    if (prevStep !== undefined && check.matchedStep <= prevStep) {
+    const claimed = await this.redisStore.claimTotpStep(actor.userId, check.matchedStep);
+    if (!claimed.claimed) {
       throw new DomainError({
         code: ERROR_CODES.ERR_MFA_INVALID_CODE,
         status: 403,
@@ -256,7 +256,6 @@ export class AuthService {
         message: "This verification code was already used. Please wait for the next code."
       });
     }
-    this.lastUsedTotpStep.set(actor.userId, check.matchedStep);
 
     // Rotate session token & CSRF token after privilege elevation (MFA step-up).
     const rawSessionToken = randomBytes(32).toString("base64url");

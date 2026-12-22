@@ -71,7 +71,28 @@ export type PolicyAction =
   | "finance:ledger_read"
   | "finance:refund_request"
   | "finance:refund_decide"
-  | "finance:reconcile";
+  | "finance:reconcile"
+  // Phase 5 actions (M10 comms, M11 workspaces/analytics/exports, M12 support/CAPA/break-glass)
+  | "comms:read_own"
+  | "comms:manage_prefs"
+  | "comms:dlq_manage"
+  | "comms:dispatch"
+  | "workspace:student"
+  | "workspace:lab"
+  | "workspace:institution"
+  | "workspace:ops"
+  | "workspace:qa"
+  | "analytics:institution_aggregate"
+  | "export:request"
+  | "export:download"
+  | "support:create"
+  | "support:read"
+  | "support:manage"
+  | "qa:incident_read"
+  | "qa:incident_manage"
+  | "qa:incident_close"
+  | "break_glass:request"
+  | "break_glass:decide";
 
 const PLATFORM_WIDE_ROLES = new Set<RoleCode>([
   "OPS_SUPPORT",
@@ -689,6 +710,175 @@ export class PolicyEngine {
           throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
         }
         if (actor.role === "OPS_FINANCE") return;
+        throw forbiddenError();
+
+      // --- Phase 5: M10 Communications ---
+      case "comms:read_own":
+      case "comms:manage_prefs":
+        if (!actor.activeTenantId && !PLATFORM_WIDE_ROLES.has(actor.role)) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        return;
+
+      case "comms:dlq_manage":
+      case "comms:dispatch":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "OPS_SUPPORT" || actor.role === "OPS_SUPER_ADMIN") return;
+        throw forbiddenError();
+
+      // --- Phase 5: M11 Workspace Bootstrap Endpoints (Exact 5 Workspaces) ---
+      case "workspace:student":
+        if (actor.role === "STUDENT" && actor.activeTenantId) return;
+        throw forbiddenError();
+
+      case "workspace:lab":
+        if (
+          (actor.role === "LAB_RECEPTION" ||
+            actor.role === "LAB_SCIENTIST_MLS" ||
+            actor.role === "LAB_DIRECTOR_AUTH") &&
+          actor.activeTenantId
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "workspace:institution":
+        if (
+          (actor.role === "UNI_PROG_ADMIN" ||
+            actor.role === "UNI_FINANCE_OBSERVER" ||
+            actor.role === "UNI_CLINICAL_AUTH_VIEWER") &&
+          actor.activeTenantId
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "workspace:ops":
+        if (
+          actor.role === "OPS_SUPPORT" ||
+          actor.role === "OPS_ONBOARDING" ||
+          actor.role === "OPS_FINANCE" ||
+          actor.role === "OPS_SUPER_ADMIN"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "workspace:qa":
+        if (actor.role === "QA_AUDITOR" || actor.role === "OPS_SUPER_ADMIN") return;
+        throw forbiddenError();
+
+      // --- Phase 5: M11 k-Suppressed Analytics & Dual-Point AuthZ Exports ---
+      case "analytics:institution_aggregate":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "UNI_PROG_ADMIN" ||
+          actor.role === "UNI_CLINICAL_AUTH_VIEWER" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "QA_AUDITOR"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "export:request":
+      case "export:download":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "UNI_PROG_ADMIN" ||
+          actor.role === "UNI_FINANCE_OBSERVER" ||
+          actor.role === "UNI_CLINICAL_AUTH_VIEWER" ||
+          actor.role === "OPS_FINANCE" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "QA_AUDITOR"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      // --- Phase 5: M12 Support, Confidential Appeals, CAPA & Break-Glass ---
+      case "support:create":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        return;
+
+      case "support:read":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "STUDENT" ||
+          actor.role === "OPS_SUPPORT" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "QA_AUDITOR" ||
+          actor.role === "UNI_CLINICAL_AUTH_VIEWER" ||
+          actor.role === "LAB_DIRECTOR_AUTH"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "support:manage":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "OPS_SUPPORT" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "QA_AUDITOR" ||
+          actor.role === "UNI_CLINICAL_AUTH_VIEWER" ||
+          actor.role === "LAB_DIRECTOR_AUTH"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "qa:incident_read":
+      case "qa:incident_manage":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "QA_AUDITOR" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "LAB_DIRECTOR_AUTH"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "qa:incident_close":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "QA_AUDITOR" || actor.role === "OPS_SUPER_ADMIN") return;
+        throw forbiddenError();
+
+      case "break_glass:request":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "OPS_SUPPORT" ||
+          actor.role === "OPS_ONBOARDING" ||
+          actor.role === "OPS_SUPER_ADMIN"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "break_glass:decide":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "QA_AUDITOR" || actor.role === "OPS_SUPER_ADMIN") return;
         throw forbiddenError();
 
       default:

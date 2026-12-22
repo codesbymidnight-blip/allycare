@@ -1,38 +1,54 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { PresumptivePositiveCard } from "@/components/presumptive-positive-card";
+import { StatusChip } from "@/components/status-chip";
+import { WorkspaceBootstrapView } from "@/components/workspace-bootstrap-view";
+import { WorkspaceShell } from "@/components/workspace-shell";
 
-export const metadata: Metadata = {
-  title: "Student Portal — AP Care"
-};
+const JOURNEY_STEPS = [
+  { step: "1. Eligibility", detail: "Confirm institution cohort enrolment and programme scope.", status: "Actionable" },
+  { step: "2. Authorisation", detail: "Review privacy notice and record voluntary authorisation.", status: "Required" },
+  { step: "3. Payment", detail: "Hosted checkout receipt verified server-to-server (zero raw card storage).", status: "Hosted PSP" },
+  { step: "4. Appointment", detail: "Select an available partner laboratory collection window.", status: "Scheduled" },
+  { step: "5. Updates & Support", detail: "Receive privacy-safe alerts and raise confidential inquiries.", status: "Private" }
+] as const;
 
 export default function StudentHomePage() {
-  const steps = ["Verification", "Authorisation", "Payment", "Appointment", "Specimen", "Result"];
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8">
-      <header className="mb-6 flex items-center justify-between border-b border-slate-200 pb-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#1D6F77]">
-            Workspace 1 · Student Portal
-          </p>
-          <h1 className="text-2xl font-bold text-[#3B3E95]">My Screening Journey</h1>
-        </div>
-        <Link href="/" className="min-h-[44px] content-center text-sm font-medium text-[#1D6F77] underline">
-          Overview
-        </Link>
-      </header>
-      <section className="rounded-lg border border-slate-200 bg-white p-5">
-        <h2 className="mb-3 text-base font-semibold text-[#272968]">Status Timeline (Synthetic Shell)</h2>
-        <ol className="space-y-3">
-          {steps.map((step, i) => (
-            <li key={step} className="flex items-center justify-between rounded-md bg-[#F4F7FB] px-3 py-2.5 text-sm">
-              <span className="font-medium text-[#333333]">
-                {i + 1}. {step}
-              </span>
-              <span className="text-xs font-semibold text-[#5E5399]">Pending Phase 2–3</span>
-            </li>
-          ))}
-        </ol>
+    <WorkspaceShell
+      workspaceTitle="Student Portal"
+      workspaceBadge="Mobile-First 360px"
+      description="View available institution-approved programmes, complete required authorisations, book partner laboratory appointments, and track privacy-safe updates. You can only access your own authorised records."
+      mobileBottomNav
+      navItems={[
+        { label: "Home", href: "/student/home" },
+        { label: "Support", href: "/student/home#support" },
+        { label: "Updates", href: "/student/home#updates" }
+      ]}
+    >
+      <WorkspaceBootstrapView
+        workspaceKey="student"
+        emptyHint="No active programme actions yet. Check back after your institution opens onboarding."
+      />
+
+      <section aria-label="Programme journey checklist" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {JOURNEY_STEPS.map((item) => (
+          <article key={item.step} className="rounded-xl border border-[#DCE2EC] bg-white p-4 shadow-xs">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-[#272968]">{item.step}</h2>
+              <StatusChip label={item.status} tone="teal" />
+            </div>
+            <p className="text-sm leading-6 text-[#333333]">{item.detail}</p>
+          </article>
+        ))}
       </section>
-    </main>
+
+      <PresumptivePositiveCard />
+
+      <section id="updates" className="rounded-xl border border-[#DCE2EC] bg-white p-4">
+        <h2 className="text-sm font-semibold text-[#272968]">Privacy-Safe Communications</h2>
+        <p className="mt-1 text-sm text-[#333333]">
+          SMS and email alerts never include clinical results, analyte names, or authentication tokens. Sign in to view protected updates.
+        </p>
+      </section>
+    </WorkspaceShell>
   );
 }

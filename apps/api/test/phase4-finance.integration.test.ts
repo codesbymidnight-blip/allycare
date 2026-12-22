@@ -19,6 +19,7 @@ import { ProblemDetailsFilter } from "../src/shared/errors/problem-details.filte
 import { registerRawBodyJsonParser } from "../src/shared/http/raw-body.js";
 import { enterCorrelation } from "../src/shared/observability/correlation.js";
 import { TotpService } from "../src/shared/security/totp.service.js";
+import { resetTestRedisSecurityKeys } from "./reset-redis-test-keys.js";
 
 const requireDb = process.env.REQUIRE_DB_TESTS === "true";
 const hasDb = Boolean(process.env.DATABASE_URL && process.env.DATABASE_AUTH_URL);
@@ -58,6 +59,7 @@ describeIfDb("Phase 4 Financial Integrity, Webhooks & Double-Entry Ledger E2E (M
   let totpOffset = 0;
 
   beforeAll(async () => {
+    await resetTestRedisSecurityKeys();
     app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter(), { logger: false });
     await app.register(cookie as unknown as Parameters<typeof app.register>[0], {
       secret: process.env.SESSION_SECRET ?? "synthetic_test_secret_0123456789_0123456789"

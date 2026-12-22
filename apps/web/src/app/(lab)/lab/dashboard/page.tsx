@@ -1,38 +1,40 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { StatusChip } from "@/components/status-chip";
+import { WorkspaceBootstrapView } from "@/components/workspace-bootstrap-view";
+import { WorkspaceShell } from "@/components/workspace-shell";
 
-export const metadata: Metadata = {
-  title: "Laboratory Portal — AP Care"
-};
+const QUEUES = [
+  { title: "Arrival Check-In Queue", detail: "Verify student identity and specimen booking before intake.", badge: "Reception" },
+  { title: "Specimen Custody (CoC)", detail: "Record pseudonymised specimen barcodes and append-only custody handoffs.", badge: "Chain of Custody" },
+  { title: "MLS Authorisation Queue", detail: "Credentialed Medical Laboratory Scientists authorise preliminary and confirmatory outcomes.", badge: "Dual-Control" },
+  { title: "Confirmatory Referrals", detail: "Track GC-MS / LC-MS/MS referrals triggered by presumptive positive screens.", badge: "Reference Lab" }
+] as const;
 
 export default function LabDashboardPage() {
   return (
-    <div className="flex min-h-[calc(100vh-36px)] flex-col md:flex-row">
-      <aside className="w-full bg-[#272968] p-5 text-white md:w-64">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#54C1C9]">
-          AP Care · Lab Portal
-        </p>
-        <p className="mt-1 text-sm font-medium text-white">Assigned Lab Workbench</p>
-        <nav aria-label="Laboratory navigation" className="mt-6 space-y-2 text-sm">
-          <p className="rounded bg-[#3B3E95] px-3 py-2 font-medium">Overview</p>
-          <p className="px-3 py-1.5 text-slate-200">Intake &amp; Specimens (Phase 3)</p>
-          <p className="px-3 py-1.5 text-slate-200">MLS Release Gate (Phase 3)</p>
-          <p className="px-3 py-1.5 text-slate-200">Confirmatory Referrals (Phase 3)</p>
-        </nav>
-      </aside>
-      <main className="flex-1 px-6 py-8">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-[#3B3E95]">Laboratory Workbench Overview</h1>
-          <Link href="/" className="text-sm font-medium text-[#1D6F77] underline">
-            Overview
-          </Link>
-        </div>
-        <div className="rounded-lg border border-[#7A6FB8] bg-[#F5F0FA] p-4 text-sm text-[#6B3FA0]">
-          Clinical boundary: Independent MLSCN-verified partner laboratories perform specimen
-          collection, processing, validation, and release. Preliminary positives are strictly{" "}
-          <strong>presumptive</strong> pending confirmatory testing.
-        </div>
-      </main>
-    </div>
+    <WorkspaceShell
+      workspaceTitle="Laboratory Portal"
+      workspaceBadge="Assigned Work Only"
+      description="Partner laboratories retain clinical responsibility for specimen collection, chain-of-custody, testing, professional validation, and release of results. Access is strictly scoped to assigned institutions and programmes."
+      navItems={[
+        { label: "Workbench", href: "/lab/dashboard" },
+        { label: "Queues", href: "/lab/dashboard#queues" }
+      ]}
+    >
+      <WorkspaceBootstrapView
+        workspaceKey="lab"
+        emptyHint="No assigned screening orders in your queue right now."
+      />
+      <section id="queues" className="grid gap-4 md:grid-cols-2">
+        {QUEUES.map((q) => (
+          <article key={q.title} className="rounded-xl border border-[#DCE2EC] bg-white p-5">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-[#272968]">{q.title}</h2>
+              <StatusChip label={q.badge} tone="purple" />
+            </div>
+            <p className="text-sm leading-6 text-[#333333]">{q.detail}</p>
+          </article>
+        ))}
+      </section>
+    </WorkspaceShell>
   );
 }

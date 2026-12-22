@@ -221,6 +221,23 @@ export const SYNTHETIC_USERS: readonly SyntheticUserFixture[] = [
     role: "UNI_FINANCE_OBSERVER",
     tenantId: SYNTHETIC_TENANTS.A.id,
     mfaEnabled: true
+  },
+  // Phase 5 synthetic roles (QA verifier for CAPA/Break-Glass SoD + Ops Support desk)
+  {
+    id: "01950000-0000-7000-8000-000000000118",
+    email: "syn.qa.verifier@example.invalid",
+    displayName: "Synthetic QA Verifier",
+    role: "QA_AUDITOR",
+    tenantId: null,
+    mfaEnabled: true
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000119",
+    email: "syn.ops.support@example.invalid",
+    displayName: "Synthetic Ops Support Agent",
+    role: "OPS_SUPPORT",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    mfaEnabled: true
   }
 ];
 
@@ -342,20 +359,27 @@ export async function seedSyntheticFixtures(migratorUrl: string): Promise<{
       );
     }
 
-    // Also grant synthetic OPS_ONBOARDING an explicit tenant-scoped assignment for TEN-SYN-A
-    // so multi-role context-switching into an institution tenant can be exercised cleanly.
-    await withSeedTx(
-      pool,
-      { tenantId: SYNTHETIC_TENANTS.A.id, role: "SYSTEM_WORKER", userId: BOOTSTRAP_ACTOR_ID },
-      async (c) => {
-        await c.query(
-          `INSERT INTO tenant_memberships (id, user_id, tenant_id, role_code, status)
-           VALUES ($1, $2, $3, 'OPS_ONBOARDING', 'active')
-           ON CONFLICT (user_id, tenant_id, role_code) DO NOTHING;`,
-          [generateUuidV7(), "01950000-0000-7000-8000-000000000106", SYNTHETIC_TENANTS.A.id]
-        );
-      }
-    );
+    // Also grant synthetic OPS_ONBOARDING, OPS_SUPER_ADMIN, QA_AUDITOR, and QA_VERIFIER explicit tenant-scoped
+    // assignments for TEN-SYN-A so multi-role context-switching into an institution tenant can be exercised cleanly.
+    for (const [uid, role] of [
+      ["01950000-0000-7000-8000-000000000106", "OPS_ONBOARDING"],
+      ["01950000-0000-7000-8000-000000000105", "OPS_SUPER_ADMIN"],
+      ["01950000-0000-7000-8000-000000000107", "QA_AUDITOR"],
+      ["01950000-0000-7000-8000-000000000118", "QA_AUDITOR"]
+    ] as const) {
+      await withSeedTx(
+        pool,
+        { tenantId: SYNTHETIC_TENANTS.A.id, role: "SYSTEM_WORKER", userId: BOOTSTRAP_ACTOR_ID },
+        async (c) => {
+          await c.query(
+            `INSERT INTO tenant_memberships (id, user_id, tenant_id, role_code, status)
+             VALUES ($1, $2, $3, $4, 'active')
+             ON CONFLICT (user_id, tenant_id, role_code) DO NOTHING;`,
+            [generateUuidV7(), uid, SYNTHETIC_TENANTS.A.id, role]
+          );
+        }
+      );
+    }
 
     // 4. Seed synthetic partner laboratories, locations & credentials (M05 — guarded if 0004 applied).
     const labTableCheck = await pool.query(`SELECT to_regclass('public.partner_labs') AS tbl`);
@@ -397,6 +421,61 @@ export async function seedSyntheticFixtures(migratorUrl: string): Promise<{
           );
         }
       });
+    }
+
+    // 5. Seed privacy-safe notification templates & sample student notifications (M10 — guarded if 0007 applied).
+    const notifTemplateCheck = await pool.query(`SELECT to_regclass('public.notification_templates') AS tbl`);
+    if (notifTemplateCheck.rows[0]?.tbl) {
+      await withSeedTx(pool, { role: "SYSTEM_WORKER", userId: BOOTSTRAP_ACTOR_ID }, async (c) => {
+        const templates: Array<[string, string, string, string, string, string]> = [
+          [
+            "01950000-0000-7000-8000-000000000501",
+            "RESULT_READY_IN_APP",
+            "in_app",
+            "result_ready",
+            "Your AP Care update is ready",
+            "Your AP Care programme status has been updated. Sign in to view details securely."
+          ],
+          [
+            "01950000-0000-7000-8000-000000000502",
+            "APPOINTMENT_REMINDER_SMS",
+            "sms",
+            "appointment",
+            "Appointment reminder",
+            "AP Care reminder: please check your portal for your upcoming programme appointment window."
+          ],
+          [
+            "01950000-0000-7000-8000-000000000503",
+            "PAYMENT_CONFIRMED_EMAIL",
+            "email",
+            "payment",
+            "Payment confirmation",
+            "Your AP Care payment transaction has been confirmed. Sign in to view your receipt."
+          ]
+        ];
+        for (const [id, code, channel, category, subject, body] of templates) {
+          await c.query(
+            `INSERT INTO notification_templates (id, template_code, version, channel, category, subject_template, body_template, status, created_by_user_id)
+             VALUES ($1, $2, 1, $3, $4, $5, $6, 'active', $7)
+             ON CONFLICT (template_code, version) DO NOTHING;`,
+            [id, code, channel, category, subject, body, "01950000-0000-7000-8000-000000000105"]
+          );
+        }
+      });
+
+      for (const [nid, tid, uid] of [
+        ["01950000-0000-7000-8000-000000000511", SYNTHETIC_TENANTS.A.id, "01950000-0000-7000-8000-000000000101"],
+        ["01950000-0000-7000-8000-000000000512", SYNTHETIC_TENANTS.B.id, "01950000-0000-7000-8000-000000000102"]
+      ] as const) {
+        await withSeedTx(pool, { tenantId: tid, role: "SYSTEM_WORKER", userId: BOOTSTRAP_ACTOR_ID }, async (c) => {
+          await c.query(
+            `INSERT INTO notifications (id, tenant_id, recipient_user_id, template_id, channel, category, subject, body, status, sent_at_utc)
+             VALUES ($1, $2, $3, '01950000-0000-7000-8000-000000000501', 'in_app', 'result_ready', 'Your AP Care update is ready', 'Your AP Care programme update is ready. Sign in to view.', 'delivered', now())
+             ON CONFLICT (id) DO NOTHING;`,
+            [nid, tid, uid]
+          );
+        });
+      }
     }
 
     return { tenants: 2, users: SYNTHETIC_USERS.length, labs: 3 };

@@ -11,7 +11,7 @@
 | **`main` Branch** | `86a89bb` — Phase 4 merged cleanly (`phase-4-finance-ledger` @ `b0feffb`, CI Run `50967521078` **`success`**) |
 | **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
 | **Active Development Branch** | `phase-5-workspaces-comms-exports` *(branched off `main` — Phase 5 in progress)* |
-| **Live Test & Security Baseline** | **`63/63` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`37/37` operational tables `FORCE RLS`** · **`64` canonical OpenAPI 3.1 paths** · **`0` high/critical audit advisories** (`2` moderate) |
+| **Live Test & Security Baseline** | **`79/79` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`0` high/critical audit advisories** (`2` moderate) |
 | **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
 
 > **Purpose:** Single central source of truth showing **what AP Care is building**, **what has been completed and verified**, **what comes next**, **what is blocked (with suggested fixes)**, and **where every canonical specification and audit report lives**.
@@ -29,7 +29,7 @@
 | **Phase 2** | Core Workflows: `M05` Provider Network, `M03` Programme Management, `M04` Student Onboarding/CSV/Consent, `M06` Scheduling (`FOR UPDATE` locking, atomic reschedule), plus `R-05` column-level `users` `UPDATE`, `D-02` shared `AuthGuard`, `23505` → `409`, `updateMembershipRole` pre-fetch | **`COMPLETED & MERGED INTO main`** | `ddbe4bc` (from `phase-2-core-workflows` @ `897ae25`) · CI Run `50949598952` (`success`: 3/3 jobs) | All Phase 2 gates green. See [`PHASE_2_DELIVERY_REPORT.md`](PHASE_2_DELIVERY_REPORT.md). |
 | **Phase 3** | Clinical Safety & Results: `M07` Screening Orders, pseudonymised specimens, Chain-of-Custody (CoC), rejection/recollection, confirmatory referral; `M08` Draft entry, credentialed MLS single/dual-control auth, confirmatory link, immutable amendments (`v+1`), policy-scoped release + `P2-RLS-1` `students` RLS tightening | **`COMPLETED & MERGED INTO main`** | `4c937a4` (from `phase-3-clinical-safety` @ `290b10e` / `cb24b46`) · CI Run `50953427035` (`success`: 3/3 jobs) | **`56/56` tests PASS**, **`27/27 FORCE RLS`**, **`52` OpenAPI paths**. See [`PHASE_3_DELIVERY_REPORT.md`](PHASE_3_DELIVERY_REPORT.md). |
 | **Phase 4** | Financial Integrity & Ledger: `M09` configurable kobo `BIGINT` fee schedules (`10,000 bps`), invoices/waivers, vendor-neutral sandbox PSP adapter, HMAC webhook verify + replay guard, balanced immutable double-entry ledger, reconciliation, Maker/Checker refunds | **`COMPLETED & MERGED INTO main`** | `86a89bb` (from `phase-4-finance-ledger` @ `b0feffb`) · CI Run `50967521078` (`success`: 3/3 jobs) | **`63/63` tests PASS**, **`37/37 FORCE RLS`**, **`64` OpenAPI paths**. See [`PHASE_4_DELIVERY_REPORT.md`](PHASE_4_DELIVERY_REPORT.md). *(Live PSP `DEC-014` still required for prod.)* |
-| **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, `FR-050` unlock, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` BullMQ outbox relay; Redis `R-01`; Next.js middleware `R-04`; accessible 5-workspace UI | **`IN PROGRESS`** | `phase-5-workspaces-comms-exports` | Closing `R-01` (Redis 7 rate-limit & TOTP replay), `R-03` (worker outbox relay & session sweeper), and `R-04` (Next.js route protection middleware); reaching **44/44** canonical `FORCE RLS` tables. |
+| **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` outbox relay (`R-03`); Redis `R-01`; Next.js middleware `R-04`; accessible 5-workspace UI | **`COMPLETED — AWAITING FOUNDER MERGE APPROVAL`** | `phase-5-workspaces-comms-exports` *(CI pending push)* | **`79/79` tests PASS**, **`44/44 FORCE RLS`**, **`86` OpenAPI paths**. Closed `R-01`, `R-03`, `R-04`. See [`PHASE_5_DELIVERY_REPORT.md`](PHASE_5_DELIVERY_REPORT.md). |
 | **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`, `TC-ACC` (+ manual NVDA/TalkBack), `k6` `TC-PERF-01`–`07` on `10,000` synthetic students, OWASP baseline, DR backup/restore drill, independent pen-test prep (`DEC-024`) | **`NOT STARTED`** | — | Independent external pen-test vendor (`DEC-024`) `PROPOSED` — budget/book ahead of Phase 6/Gate B. |
 | **Gate B** | Production Pilot Launch — **FIRST real student record allowed** | **`BLOCKED — WITH SUGGESTED FIXES`** | Locked per [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B | Blocked on external legal/CAC/NDPA/DPIA/clinical/MLSCN/pilot-MSA gates (`DEC-001`, `016`–`019`, `021`, `022`). **See §4.1 for exact unblocking steps.** |
 
@@ -41,7 +41,7 @@ flowchart LR
     P1B --> P2["Phase 2 (ddbe4bc)\nMERGED TO MAIN"]
     P2 --> P3["Phase 3 (4c937a4)\nMERGED TO MAIN"]
     P3 --> P4["Phase 4 (86a89bb)\nMERGED TO MAIN"]
-    P4 --> P5["Phase 5: M10-M12 + UI\nIN PROGRESS"]
+    P4 --> P5["Phase 5: M10-M12 + UI\nAWAITING MERGE"]
     P5 --> P6["Phase 6: Gate A\nNOT STARTED"]
     P6 --> GB["Gate B: Live Pilot\nBLOCKED"]
     EXT["External WS-4:\nCAC, NDPA, Clinical,\nMLSCN, Pilot MSA"] -.->|"Required to unblock"| GB
@@ -159,10 +159,10 @@ Each phase follows the vertical-slice workflow (OpenAPI DTO → SQL migration + 
 | **`R-05`** | Table-wide `users` `UPDATE` grant | **`CLOSED` *(Phase 2)*** | Done (`0004`) | Narrowed to column-level grants (`ally_app_rw` & `ally_auth_svc`); verified live in PG16. |
 | **`R-06`** | Remote GitHub Actions CI run | **`CLOSED` *(Phase 1b & 2)*** | Done | Green on `main` (`50946806930`) & `phase-2-core-workflows` (`50949598952`). Enable GitHub branch protection requiring all 3 checks. |
 | **`D-02`** | Duplicate `AuthGuard` inside `m01-identity/api/` | **`CLOSED` *(Phase 2)*** | Done | Extracted to `apps/api/src/shared/security/auth.guard.ts` via `SESSION_VALIDATOR_TOKEN`. |
-| **`R-01`** | In-memory `RateLimitService` & `lastUsedTotpStep` replay map | **Open** *(blocks multi-replica staging/prod)* | Phase 5 (early) | Back both with **Redis 7** (`INCR/EXPIRE` + `SET NX EX`) so restarts/replicas cannot bypass rate limits or replay OTPs. |
+| **`R-01`** | In-memory `RateLimitService` & `lastUsedTotpStep` replay map | **`CLOSED` *(Phase 5)*** | Done (`RedisSecurityStore`) | Backed by **Redis 7** (`INCR`/`PEXPIRE` + `SET ... PX ... NX`); verified live across two simulated replicas. |
 | **`R-02`** | Synthetic `mfa_secret_ref` (no KMS envelope encryption yet) | **Open** *(blocks real users)* | Phase 5 / Gate B | Integrate KMS/Vault `AES-256-GCM` envelope encryption for TOTP secrets (`synthetic:` marker already blocked when `APP_ENV === "production"`). |
-| **`R-03`** | Background worker runtime (`apps/api/src/worker.ts`) | **Open** | Phase 5 | Implement `FOR UPDATE SKIP LOCKED` outbox relay + BullMQ consumers + expired-session sweeper using existing `ally_worker` role. |
-| **`R-04`** | Web workspace route guards & live API wiring | **Open** | Phase 5 | Add Next.js server-side session verification/redirect middleware and live bootstrap fetches on all 5 workspace shells. |
+| **`R-03`** | Background worker runtime (`apps/api/src/worker.ts`) | **`CLOSED` *(Phase 5)*** | Done (`outbox-relay.service.ts`) | `FOR UPDATE SKIP LOCKED` outbox relay + expired-session sweeper using `ally_worker` (`NOBYPASSRLS`); verified live in PG16. |
+| **`R-04`** | Web workspace route guards & live API wiring | **`CLOSED` *(Phase 5)*** | Done (`middleware.ts` + 5 UIs) | Next.js session-guard middleware with open-redirect sanitization + live `/api/v1/workspaces/*/bootstrap` fetch across all 5 workspaces. |
 | **`P2-RLS-1`** | `students` RLS visibility (`LAB_%` & pre-claim `user_id IS NULL`) | **`CLOSED` *(Phase 3)*** | Done (`0005`) | Acyclic `student_user_id` ownership column; removed `OR user_id IS NULL` for `STUDENT`; `LAB_%` restricted to assigned appointments/orders. Verified live in PG16. |
 | **`P2-SEC-1`** | `ProviderService.assertLabReadyForRole` internal `SYSTEM_WORKER` read | **Open** *(optional hardening)* | Phase 3+ | Current control exposes `void` only (zero credential leakage). Optionally replace with a narrow SQL `SECURITY DEFINER` boolean function. |
 | **`DEP-MOD`** | `2` moderate `pnpm audit --prod` advisories (`0` high/critical) | **Open** *(informational)* | Phase 3 / 6 | Triage both moderate advisories via `pnpm audit --prod` during next dependency refresh. |
@@ -186,6 +186,8 @@ Each phase follows the vertical-slice workflow (OpenAPI DTO → SQL migration + 
 ## 6. Central Reference Document Directory
 
 ### 6.1 Phase Verification, Security & Audit Reports (Repo Root)
+- [`PHASE_5_DELIVERY_REPORT.md`](PHASE_5_DELIVERY_REPORT.md) — Phase 5 (`M10`–`M12`, 5 workspaces, `R-01`/`R-03`/`R-04` closures) deliverables, test counts & exit codes
+- [`PHASE_5_SECURITY_AND_RLS_MATRIX.md`](PHASE_5_SECURITY_AND_RLS_MATRIX.md) — Complete 44/44 `FORCE RLS` table inventory, SoD triggers, Redis, worker & middleware proofs
 - [`PHASE_4_DELIVERY_REPORT.md`](PHASE_4_DELIVERY_REPORT.md) — Phase 4 (`M09`) deliverables, webhook replay & double-entry ledger evidence & exit codes
 - [`PHASE_4_FINANCIAL_SECURITY_MATRIX.md`](PHASE_4_FINANCIAL_SECURITY_MATRIX.md) — Complete 37-table `FORCE RLS`, deferred balance trigger & Maker/Checker SoD matrix
 - [`PHASE_3_DELIVERY_REPORT.md`](PHASE_3_DELIVERY_REPORT.md) — Phase 3 (`M07`–`M08`) deliverables, clinical safety controls, test results & exit codes

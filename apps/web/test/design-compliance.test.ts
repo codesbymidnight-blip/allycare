@@ -19,15 +19,25 @@ describe("@ap-care/web Phase 1 design & compliance guards", () => {
     expect(css).toContain("--ui-lavender-text: #5E5399");
     expect(css).toContain("--status-presumptive-text: #6B3FA0");
 
-    const studentPage = readFileSync(join(srcDir, "app", "(student)", "student", "home", "page.tsx"), "utf8");
-    const instPage = readFileSync(join(srcDir, "app", "(institution)", "institution", "dashboard", "page.tsx"), "utf8");
-    const landingPage = readFileSync(join(srcDir, "app", "(public)", "page.tsx"), "utf8");
+    const filesToCheck = [
+      join(srcDir, "app", "(student)", "student", "home", "page.tsx"),
+      join(srcDir, "app", "(lab)", "lab", "dashboard", "page.tsx"),
+      join(srcDir, "app", "(institution)", "institution", "dashboard", "page.tsx"),
+      join(srcDir, "app", "(ops)", "ops", "dashboard", "page.tsx"),
+      join(srcDir, "app", "(qa)", "qa", "dashboard", "page.tsx"),
+      join(srcDir, "app", "(public)", "page.tsx"),
+      join(srcDir, "components", "workspace-shell.tsx"),
+      join(srcDir, "components", "status-chip.tsx"),
+      join(srcDir, "components", "presumptive-positive-card.tsx"),
+      join(srcDir, "components", "workspace-bootstrap-view.tsx")
+    ];
 
-    for (const content of [studentPage, instPage, landingPage]) {
-      expect(content).not.toContain("text-[#54C1C9]");
-      expect(content).not.toContain("/university/");
-      expect(content).not.toContain("/auth/login");
-      expect(content).not.toMatch(/\bAPC\b/);
+    for (const file of filesToCheck) {
+      const content = readFileSync(file, "utf8");
+      expect(content, file).not.toContain("text-[#54C1C9]");
+      expect(content, file).not.toContain("/university/");
+      expect(content, file).not.toContain("/auth/login");
+      expect(content, file).not.toMatch(/\bAPC\b/);
     }
   });
 
