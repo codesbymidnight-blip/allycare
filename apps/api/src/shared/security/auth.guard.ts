@@ -1,22 +1,21 @@
 import { Inject, Injectable, type CanActivate, type ExecutionContext } from "@nestjs/common";
-import { ERROR_CODES } from "@ap-care/shared";
-import { loadEnv } from "../../../shared/config/env.js";
-import { DomainError } from "../../../shared/errors/domain-error.js";
-import type { AuthenticatedRequest } from "../../../shared/security/actor.decorator.js";
-import { TotpService } from "../../../shared/security/totp.service.js";
-import { isMfaRequiredForRole } from "../domain/session.policy.js";
-import { AuthRepository } from "../infrastructure/auth.repository.js";
+import { ERROR_CODES, ROLE_POLICY_METADATA } from "@ap-care/shared";
+import { loadEnv } from "../config/env.js";
+import { DomainError } from "../errors/domain-error.js";
+import type { AuthenticatedRequest } from "./actor.decorator.js";
+import { SESSION_VALIDATOR_TOKEN, type SessionValidatorPort } from "./session-validator.port.js";
+import { TotpService } from "./totp.service.js";
 
 /**
- * Verifies HttpOnly DB-backed session cookie via narrow `ally_auth_svc` role
- * and attaches `SessionActor` for downstream `PolicyEngine` checks.
+ * Shared cookie-session authentication guard decoupled via `SESSION_VALIDATOR_TOKEN`
+ * so M02–M12 never import directly from M01 (fixes architecture discrepancy D-02).
  */
 @Injectable()
 export class AuthGuard implements CanActivate {
   private readonly env = loadEnv();
 
   constructor(
-    @Inject(AuthRepository) private readonly authRepo: AuthRepository,
+    @Inject(SESSION_VALIDATOR_TOKEN) private readonly sessionValidator: SessionValidatorPort,
     @Inject(TotpService) private readonly totpSvc: TotpService
   ) {}
 
@@ -35,7 +34,7 @@ export class AuthGuard implements CanActivate {
     }
 
     const tokenHash = this.totpSvc.hashToken(rawToken);
-    const session = await this.authRepo.findActiveSessionByTokenHash(tokenHash);
+    const session = await this.sessionValidator.findActiveSessionByTokenHash(tokenHash);
     if (!session || session.userStatus !== "active" || session.expiresAtUtc.getTime() <= Date.now()) {
       throw new DomainError({
         code: ERROR_CODES.ERR_AUTH_SESSION_REVOKED,
@@ -45,7 +44,7 @@ export class AuthGuard implements CanActivate {
       });
     }
 
-    await this.authRepo.touchSession(session.sessionId);
+    await this.sessionValidator.touchSession(session.sessionId);
 
     req.actor = {
       userId: session.userId,
@@ -58,7 +57,7 @@ export class AuthGuard implements CanActivate {
       sessionId: session.sessionId,
       tokenHash,
       activeMembershipId: session.activeMembershipId,
-      mfaRequired: isMfaRequiredForRole(session.activeRole)
+      mfaRequired: ROLE_POLICY_METADATA[session.activeRole].mfaRequired
     };
     return true;
   }

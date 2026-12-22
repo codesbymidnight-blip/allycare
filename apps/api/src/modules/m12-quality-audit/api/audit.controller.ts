@@ -1,8 +1,8 @@
 import { Controller, Get, Inject, Query, UseGuards } from "@nestjs/common";
 import { ApiOperation, ApiQuery, ApiTags } from "@nestjs/swagger";
 import { CurrentActor } from "../../../shared/security/actor.decorator.js";
+import { AuthGuard } from "../../../shared/security/auth.guard.js";
 import type { SessionActor } from "../../../shared/security/policy.engine.js";
-import { AuthGuard } from "../../m01-identity/api/auth.guard.js";
 import { AuditService } from "../application/audit.service.js";
 
 @ApiTags("qa-audit")

@@ -6,8 +6,7 @@ import { Pool, type PoolClient } from "pg";
 
 /**
  * 100% SYNTHETIC FIXTURE CONSTANTS (WNT-006).
- * Only `.invalid` domains and fabricated tenant codes (`TEN-SYN-A`, `TEN-SYN-B`).
- * NEVER real student data or production credentials.
+ * Only `.invalid` domains and fabricated codes (`TEN-SYN-*`, `LAB-SYN-*`).
  */
 export const SYNTHETIC_TENANTS = {
   A: {
@@ -28,6 +27,42 @@ export const SYNTHETIC_TENANTS = {
   }
 } as const;
 
+export const SYNTHETIC_LABS = {
+  PRIMARY: {
+    id: "01950000-0000-7000-8000-000000000201",
+    code: "LAB-SYN-PRI",
+    legalName: "Synthetic Alpha Diagnostics Ltd",
+    displayName: "Alpha Primary Lab (Synthetic)",
+    locationId: "01950000-0000-7000-8000-000000000211",
+    locationCode: "LOC-SYN-PRI-1",
+    locationName: "Alpha Main Collection Centre (Synthetic)",
+    supportsPrimary: true,
+    supportsConfirmatory: false
+  },
+  CONFIRMATORY: {
+    id: "01950000-0000-7000-8000-000000000202",
+    code: "LAB-SYN-CONF",
+    legalName: "Synthetic Beta Reference Toxicology Ltd",
+    displayName: "Beta Confirmatory Reference Lab (Synthetic)",
+    locationId: "01950000-0000-7000-8000-000000000212",
+    locationCode: "LOC-SYN-CONF-1",
+    locationName: "Beta Reference GC-MS Hub (Synthetic)",
+    supportsPrimary: false,
+    supportsConfirmatory: true
+  },
+  EXPIRED: {
+    id: "01950000-0000-7000-8000-000000000203",
+    code: "LAB-SYN-EXP",
+    legalName: "Synthetic Expired Lab Ltd",
+    displayName: "Expired Credential Lab (Synthetic)",
+    locationId: "01950000-0000-7000-8000-000000000213",
+    locationCode: "LOC-SYN-EXP-1",
+    locationName: "Expired Branch (Synthetic)",
+    supportsPrimary: true,
+    supportsConfirmatory: false
+  }
+} as const;
+
 export const SYNTHETIC_SEED_PASSWORD = "SyntheticPassphrase!2026";
 export const SYNTHETIC_TOTP_SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP";
 const BOOTSTRAP_ACTOR_ID = "01950000-0000-7000-8000-000000000090";
@@ -38,6 +73,7 @@ export interface SyntheticUserFixture {
   readonly displayName: string;
   readonly role: RoleCode;
   readonly tenantId: string | null;
+  readonly providerLabId?: string | null;
   readonly mfaEnabled: boolean;
 }
 
@@ -97,12 +133,39 @@ export const SYNTHETIC_USERS: readonly SyntheticUserFixture[] = [
     role: "QA_AUDITOR",
     tenantId: null,
     mfaEnabled: true
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000108",
+    email: "syn.lab.reception@example.invalid",
+    displayName: "Synthetic Lab Reception Primary",
+    role: "LAB_RECEPTION",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    providerLabId: SYNTHETIC_LABS.PRIMARY.id,
+    mfaEnabled: false
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000109",
+    email: "syn.lab.director@example.invalid",
+    displayName: "Synthetic Lab Director Primary",
+    role: "LAB_DIRECTOR_AUTH",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    providerLabId: SYNTHETIC_LABS.PRIMARY.id,
+    mfaEnabled: true
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000110",
+    email: "syn.lab.other@example.invalid",
+    displayName: "Synthetic Lab Director Confirmatory",
+    role: "LAB_DIRECTOR_AUTH",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    providerLabId: SYNTHETIC_LABS.CONFIRMATORY.id,
+    mfaEnabled: true
   }
 ];
 
 async function withSeedTx(
   pool: Pool,
-  ctx: { tenantId?: string | null; role: RoleCode; userId?: string | null },
+  ctx: { tenantId?: string | null; role: RoleCode; userId?: string | null; labId?: string | null },
   fn: (client: PoolClient) => Promise<void>
 ): Promise<void> {
   const client = await pool.connect();
@@ -111,6 +174,7 @@ async function withSeedTx(
     await client.query("SELECT set_config('app.current_tenant_id', $1, true)", [ctx.tenantId ?? ""]);
     await client.query("SELECT set_config('app.current_user_id', $1, true)", [ctx.userId ?? ""]);
     await client.query("SELECT set_config('app.current_role', $1, true)", [ctx.role]);
+    await client.query("SELECT set_config('app.current_lab_id', $1, true)", [ctx.labId ?? ""]);
     await fn(client);
     await client.query("COMMIT");
   } catch (err) {
@@ -128,6 +192,7 @@ async function withSeedTx(
 export async function seedSyntheticFixtures(migratorUrl: string): Promise<{
   tenants: number;
   users: number;
+  labs: number;
 }> {
   assertSyntheticOnlyEnvironment(
     process.env.APP_ENV ?? "development",
@@ -186,11 +251,11 @@ export async function seedSyntheticFixtures(migratorUrl: string): Promise<{
       );
     }
 
-    // 3. Seed synthetic users & memberships inside SYSTEM_WORKER bootstrap tx (distinct actor ID).
+    // 3. Seed synthetic users & memberships inside SYSTEM_WORKER bootstrap tx.
     for (const u of SYNTHETIC_USERS) {
       await withSeedTx(
         pool,
-        { tenantId: u.tenantId, role: "SYSTEM_WORKER", userId: BOOTSTRAP_ACTOR_ID },
+        { tenantId: u.tenantId, role: "SYSTEM_WORKER", userId: BOOTSTRAP_ACTOR_ID, labId: u.providerLabId ?? null },
         async (c) => {
           await c.query(
             `INSERT INTO users (id, email_normalized, password_hash, display_name, status, mfa_enabled, mfa_secret_ref, is_synthetic)
@@ -207,16 +272,73 @@ export async function seedSyntheticFixtures(migratorUrl: string): Promise<{
           );
 
           await c.query(
-            `INSERT INTO tenant_memberships (id, user_id, tenant_id, role_code, status)
-             VALUES ($1, $2, $3, $4, 'active')
+            `INSERT INTO tenant_memberships (id, user_id, tenant_id, provider_lab_id, role_code, status)
+             VALUES ($1, $2, $3, $4, $5, 'active')
              ON CONFLICT (user_id, tenant_id, role_code) DO NOTHING;`,
-            [generateUuidV7(), u.id, u.tenantId, u.role]
+            [generateUuidV7(), u.id, u.tenantId, u.providerLabId ?? null, u.role]
           );
         }
       );
     }
 
-    return { tenants: 2, users: SYNTHETIC_USERS.length };
+    // Also grant synthetic OPS_ONBOARDING an explicit tenant-scoped assignment for TEN-SYN-A
+    // so multi-role context-switching into an institution tenant can be exercised cleanly.
+    await withSeedTx(
+      pool,
+      { tenantId: SYNTHETIC_TENANTS.A.id, role: "SYSTEM_WORKER", userId: BOOTSTRAP_ACTOR_ID },
+      async (c) => {
+        await c.query(
+          `INSERT INTO tenant_memberships (id, user_id, tenant_id, role_code, status)
+           VALUES ($1, $2, $3, 'OPS_ONBOARDING', 'active')
+           ON CONFLICT (user_id, tenant_id, role_code) DO NOTHING;`,
+          [generateUuidV7(), "01950000-0000-7000-8000-000000000106", SYNTHETIC_TENANTS.A.id]
+        );
+      }
+    );
+
+    // 4. Seed synthetic partner laboratories, locations & credentials (M05 — guarded if 0004 applied).
+    const labTableCheck = await pool.query(`SELECT to_regclass('public.partner_labs') AS tbl`);
+    if (labTableCheck.rows[0]?.tbl) {
+      const submitterId = "01950000-0000-7000-8000-000000000106"; // OPS_ONBOARDING
+      const verifierId = "01950000-0000-7000-8000-000000000107"; // QA_AUDITOR (distinct from submitter!)
+      const futureExpiry = "2028-12-31T23:59:59Z";
+      const pastExpiry = "2025-01-01T00:00:00Z";
+
+      await withSeedTx(pool, { role: "SYSTEM_WORKER", userId: BOOTSTRAP_ACTOR_ID }, async (c) => {
+        for (const lab of [SYNTHETIC_LABS.PRIMARY, SYNTHETIC_LABS.CONFIRMATORY, SYNTHETIC_LABS.EXPIRED]) {
+          await c.query(
+            `INSERT INTO partner_labs (id, code, legal_name, display_name, status, supports_primary, supports_confirmatory, is_synthetic)
+             VALUES ($1, $2, $3, $4, 'active', $5, $6, true)
+             ON CONFLICT (code) DO NOTHING;`,
+            [lab.id, lab.code, lab.legalName, lab.displayName, lab.supportsPrimary, lab.supportsConfirmatory]
+          );
+          await c.query(
+            `INSERT INTO lab_locations (id, partner_lab_id, code, name, address_line, state_code, status)
+             VALUES ($1, $2, $3, $4, '1 Synthetic Way (Test Fixture)', 'FC', 'active')
+             ON CONFLICT (code) DO NOTHING;`,
+            [lab.locationId, lab.id, lab.locationCode, lab.locationName]
+          );
+        }
+
+        // Non-expired verified credentials for PRIMARY & CONFIRMATORY; expired credential for EXPIRED lab.
+        const creds: Array<[string, string, string, string, string, string]> = [
+          ["01950000-0000-7000-8000-000000000221", SYNTHETIC_LABS.PRIMARY.id, "mlscn_facility_licence", "SYN-MLSCN-PRI-001", "verified", futureExpiry],
+          ["01950000-0000-7000-8000-000000000222", SYNTHETIC_LABS.CONFIRMATORY.id, "mlscn_facility_licence", "SYN-MLSCN-CONF-001", "verified", futureExpiry],
+          ["01950000-0000-7000-8000-000000000223", SYNTHETIC_LABS.CONFIRMATORY.id, "confirmatory_method_accreditation", "SYN-ISO-GCMS-001", "verified", futureExpiry],
+          ["01950000-0000-7000-8000-000000000224", SYNTHETIC_LABS.EXPIRED.id, "mlscn_facility_licence", "SYN-MLSCN-EXP-001", "verified", pastExpiry]
+        ];
+        for (const [id, labId, cType, licNo, status, exp] of creds) {
+          await c.query(
+            `INSERT INTO provider_credentials (id, partner_lab_id, credential_type, licence_number, verification_status, submitted_by_user_id, verified_by_user_id, verified_at_utc, expires_at_utc)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, now(), $8)
+             ON CONFLICT (id) DO NOTHING;`,
+            [id, labId, cType, licNo, status, submitterId, verifierId, exp]
+          );
+        }
+      });
+    }
+
+    return { tenants: 2, users: SYNTHETIC_USERS.length, labs: 3 };
   } finally {
     await pool.end();
   }
@@ -241,7 +363,7 @@ if (isExecutedDirectly()) {
   seedSyntheticFixtures(url)
     .then((summary) => {
       console.log(
-        `Seeded synthetic fixtures cleanly (${summary.tenants} tenants, ${summary.users} synthetic users; TEN-SYN-A & TEN-SYN-B).`
+        `Seeded synthetic fixtures cleanly (${summary.tenants} tenants, ${summary.users} synthetic users, ${summary.labs} synthetic partner labs; TEN-SYN-A & TEN-SYN-B).`
       );
     })
     .catch((err: unknown) => {

@@ -428,6 +428,16 @@ export class AuthService {
       });
     }
 
+    const existing = await this.membershipRepo.findMembershipById(actor, membershipId);
+    if (!existing) {
+      throw notFoundAntiEnumError();
+    }
+    this.policy.assertCan(actor, "membership:manage", {
+      targetUserId: existing.userId,
+      targetTenantId: existing.tenantId,
+      targetRole: parsed.data.roleCode
+    });
+
     const updated = await this.membershipRepo.updateMembershipRole(
       actor,
       membershipId,

@@ -29,7 +29,27 @@ export type PolicyAction =
   | "membership:manage"
   | "audit_log:read"
   | "role:grant_clinical_viewer"
-  | "clinical_result:read_raw";
+  | "clinical_result:read_raw"
+  // Phase 2 actions (M03–M06, SEC-006)
+  | "provider:read"
+  | "provider:manage"
+  | "credential:submit"
+  | "credential:verify"
+  | "programme:read"
+  | "programme:write"
+  | "programme:transition"
+  | "programme:assign_lab"
+  | "roster:import"
+  | "student:cohort_read"
+  | "student:claim"
+  | "student:authorise"
+  | "student:override_eligibility"
+  | "privacy_notice:manage"
+  | "scheduling:template_manage"
+  | "scheduling:slot_read"
+  | "scheduling:book"
+  | "scheduling:reschedule"
+  | "scheduling:attendance";
 
 const PLATFORM_WIDE_ROLES = new Set<RoleCode>([
   "OPS_SUPPORT",
@@ -67,10 +87,6 @@ export class PolicyEngine {
     }
   }
 
-  /**
-   * Never trust client-supplied tenant_id! Reject mismatches AND missing
-   * active tenant context for non-platform roles with HTTP 403 (F-07a).
-   */
   assertTenantContextMatch(actor: SessionActor, clientSuppliedTenantId?: string | null): void {
     if (!PLATFORM_WIDE_ROLES.has(actor.role) && !actor.activeTenantId) {
       throw forbiddenError(
@@ -86,9 +102,6 @@ export class PolicyEngine {
     }
   }
 
-  /**
-   * Resource-level anti-enumeration: cross-tenant lookups return HTTP 404 (DAT-005 §3).
-   */
   assertResourceTenantOwnership(actor: SessionActor, resourceTenantId: string): void {
     if (actor.activeTenantId !== resourceTenantId) {
       throw notFoundAntiEnumError();
@@ -237,7 +250,6 @@ export class PolicyEngine {
         throw forbiddenError();
 
       case "role:grant_clinical_viewer":
-        // Segregation of Duties: nobody may self-grant elevated clinical access!
         if (context?.targetUserId && context.targetUserId === actor.userId) {
           throw forbiddenError(
             ERROR_CODES.ERR_SELF_GRANT_FORBIDDEN,
@@ -248,19 +260,19 @@ export class PolicyEngine {
         throw forbiddenError();
 
       case "clinical_result:read_raw":
-        // AP Care Ops has ZERO blanket clinical access (FR-055)!
-        // Requires structured, unexpired, resource-scoped break-glass grant (F-07b).
         if (
           actor.role === "OPS_SUPPORT" ||
           actor.role === "OPS_ONBOARDING" ||
           actor.role === "OPS_FINANCE" ||
           actor.role === "OPS_SUPER_ADMIN"
         ) {
-          if (this.hasValidBreakGlass(actor, {
-            targetTenantId: context?.targetTenantId ?? undefined,
-            targetResourceId: context?.targetResourceId,
-            nowMs: context?.nowMs
-          })) {
+          if (
+            this.hasValidBreakGlass(actor, {
+              targetTenantId: context?.targetTenantId ?? undefined,
+              targetResourceId: context?.targetResourceId,
+              nowMs: context?.nowMs
+            })
+          ) {
             return;
           }
           throw forbiddenError(
@@ -291,6 +303,146 @@ export class PolicyEngine {
         }
         if (actor.role === "LAB_SCIENTIST_MLS" || actor.role === "LAB_DIRECTOR_AUTH") {
           if (context?.resourceLabId !== undefined && (!actor.providerLabId || context.resourceLabId !== actor.providerLabId)) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        throw forbiddenError();
+
+      // --- Phase 2: M05 Provider Network ---
+      case "provider:read":
+        if (
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "OPS_ONBOARDING" ||
+          actor.role === "OPS_SUPPORT" ||
+          actor.role === "QA_AUDITOR" ||
+          actor.role === "UNI_PROG_ADMIN" ||
+          actor.role === "UNI_CLINICAL_AUTH_VIEWER" ||
+          actor.role === "LAB_DIRECTOR_AUTH" ||
+          actor.role === "LAB_SCIENTIST_MLS" ||
+          actor.role === "LAB_RECEPTION"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "provider:manage":
+        if (actor.role === "OPS_SUPER_ADMIN" || actor.role === "OPS_ONBOARDING") return;
+        throw forbiddenError();
+
+      case "credential:submit":
+        if (actor.role === "OPS_SUPER_ADMIN" || actor.role === "OPS_ONBOARDING") return;
+        if (actor.role === "LAB_DIRECTOR_AUTH") {
+          if (context?.resourceLabId && actor.providerLabId !== context.resourceLabId) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        throw forbiddenError();
+
+      case "credential:verify":
+        if (actor.role === "QA_AUDITOR") return;
+        throw forbiddenError();
+
+      // --- Phase 2: M03 Programme Management ---
+      case "programme:read":
+        if (!actor.activeTenantId && !PLATFORM_WIDE_ROLES.has(actor.role)) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        return;
+
+      case "programme:write":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "OPS_SUPER_ADMIN" || actor.role === "OPS_ONBOARDING" || actor.role === "UNI_PROG_ADMIN") {
+          return;
+        }
+        throw forbiddenError();
+
+      case "programme:transition":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "OPS_SUPER_ADMIN" || actor.role === "UNI_PROG_ADMIN") return;
+        throw forbiddenError();
+
+      case "programme:assign_lab":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "OPS_SUPER_ADMIN" || actor.role === "OPS_ONBOARDING") return;
+        throw forbiddenError();
+
+      // --- Phase 2: M04 Student Onboarding ---
+      case "roster:import":
+      case "student:cohort_read":
+      case "student:override_eligibility":
+      case "privacy_notice:manage":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "UNI_PROG_ADMIN" || actor.role === "OPS_ONBOARDING" || actor.role === "OPS_SUPER_ADMIN") {
+          return;
+        }
+        throw forbiddenError();
+
+      case "student:claim":
+      case "student:authorise":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "STUDENT") return;
+        throw forbiddenError();
+
+      // --- Phase 2: M06 Scheduling ---
+      case "scheduling:template_manage":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "OPS_SUPER_ADMIN" || actor.role === "OPS_ONBOARDING") return;
+        if (actor.role === "LAB_DIRECTOR_AUTH") {
+          if (context?.resourceLabId && actor.providerLabId !== context.resourceLabId) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        throw forbiddenError();
+
+      case "scheduling:slot_read":
+        if (!actor.activeTenantId && !PLATFORM_WIDE_ROLES.has(actor.role)) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        return;
+
+      case "scheduling:book":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "STUDENT") return;
+        throw forbiddenError();
+
+      case "scheduling:reschedule":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "STUDENT" ||
+          actor.role === "LAB_RECEPTION" ||
+          actor.role === "LAB_DIRECTOR_AUTH" ||
+          actor.role === "OPS_SUPPORT" ||
+          actor.role === "OPS_SUPER_ADMIN"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "scheduling:attendance":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "LAB_RECEPTION" || actor.role === "LAB_DIRECTOR_AUTH") {
+          if (context?.resourceLabId && actor.providerLabId !== context.resourceLabId) {
             throw notFoundAntiEnumError();
           }
           return;

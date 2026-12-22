@@ -1,12 +1,25 @@
 import { Module } from "@nestjs/common";
 import { IdentityModule } from "./modules/m01-identity/identity.module.js";
 import { TenantModule } from "./modules/m02-tenant/tenant.module.js";
+import { ProgrammeModule } from "./modules/m03-programme/programme.module.js";
+import { OnboardingModule } from "./modules/m04-onboarding/onboarding.module.js";
+import { ProviderModule } from "./modules/m05-provider/provider.module.js";
+import { SchedulingModule } from "./modules/m06-scheduling/scheduling.module.js";
 import { QualityAuditModule } from "./modules/m12-quality-audit/quality-audit.module.js";
 import { DatabaseModule } from "./shared/database/database.module.js";
 import { HealthController } from "./shared/observability/health.controller.js";
 
 @Module({
-  imports: [DatabaseModule, IdentityModule, TenantModule, QualityAuditModule],
+  imports: [
+    DatabaseModule,
+    IdentityModule,
+    TenantModule,
+    ProviderModule,
+    ProgrammeModule,
+    OnboardingModule,
+    SchedulingModule,
+    QualityAuditModule
+  ],
   controllers: [HealthController]
 })
 export class AppModule {}

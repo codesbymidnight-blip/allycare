@@ -6,10 +6,10 @@ import {
   CurrentActor,
   type AuthenticatedRequest
 } from "../../../shared/security/actor.decorator.js";
+import { AuthGuard } from "../../../shared/security/auth.guard.js";
 import { CsrfGuard } from "../../../shared/security/csrf.guard.js";
 import type { SessionActor } from "../../../shared/security/policy.engine.js";
 import { AuthService, type IssuedSessionCookies } from "../application/auth.service.js";
-import { AuthGuard } from "./auth.guard.js";
 
 class LoginRequestDto {
   @ApiProperty({ example: "syn.admin.a@example.invalid" })

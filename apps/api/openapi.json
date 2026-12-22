@@ -326,6 +326,773 @@
         ]
       }
     },
+    "/api/v1/ops/labs": {
+      "get": {
+        "operationId": "ProviderController_listLabs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List partner laboratories",
+        "tags": [
+          "providers"
+        ]
+      },
+      "post": {
+        "operationId": "ProviderController_createLab",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLabDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Onboard independent partner laboratory entity",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/ops/labs/{id}/status": {
+      "patch": {
+        "operationId": "ProviderController_updateLabStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Activate, suspend, or offboard partner laboratory",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/ops/labs/{id}/locations": {
+      "post": {
+        "operationId": "ProviderController_createLocation",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLocationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add collection or processing branch location",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/lab/credentials": {
+      "post": {
+        "operationId": "ProviderController_submitCredential",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitCredentialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Submit MLSCN/EQA credential metadata for QA verification",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/qa/credentials/{id}/verify": {
+      "post": {
+        "operationId": "ProviderController_verifyCredential",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyCredentialDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "QA independent verification/rejection of lab credential (SoD enforced)",
+        "tags": [
+          "providers"
+        ]
+      }
+    },
+    "/api/v1/programmes": {
+      "get": {
+        "operationId": "ProgrammeController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List programmes in active tenant",
+        "tags": [
+          "programmes"
+        ]
+      },
+      "post": {
+        "operationId": "ProgrammeController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProgrammeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create programme with initial draft version",
+        "tags": [
+          "programmes"
+        ]
+      }
+    },
+    "/api/v1/programmes/{id}/versions": {
+      "post": {
+        "operationId": "ProgrammeController_createVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create new draft version for an existing programme",
+        "tags": [
+          "programmes"
+        ]
+      }
+    },
+    "/api/v1/programme-versions/{id}": {
+      "patch": {
+        "operationId": "ProgrammeController_patchVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchVersionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Edit draft programme version (published versions immutable)",
+        "tags": [
+          "programmes"
+        ]
+      }
+    },
+    "/api/v1/programme-versions/{id}/transitions": {
+      "post": {
+        "operationId": "ProgrammeController_transition",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransitionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Execute server-validated lifecycle transition (FR-011/FR-012)",
+        "tags": [
+          "programmes"
+        ]
+      }
+    },
+    "/api/v1/programme-versions/{id}/lab-assignments": {
+      "post": {
+        "operationId": "ProgrammeController_assignLab",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignLabDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Assign verified partner lab to programme version (FR-022/FR-023)",
+        "tags": [
+          "programmes"
+        ]
+      }
+    },
+    "/api/v1/institution/imports": {
+      "post": {
+        "operationId": "OnboardingController_importRoster",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportRosterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "CSV cohort roster import (dry_run or atomic commit; formula-injection guarded)",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/institution/imports/{batchId}": {
+      "get": {
+        "operationId": "OnboardingController_getImportBatch",
+        "parameters": [
+          {
+            "name": "batchId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retrieve import batch summary and sanitised row errors",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/institution/cohorts/students": {
+      "get": {
+        "operationId": "OnboardingController_listCohortStudents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List tenant cohort students (zero clinical result values)",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/students/{id}/eligibility-override": {
+      "post": {
+        "operationId": "OnboardingController_overrideEligibility",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OverrideEligibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Audited manual eligibility exception resolution",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/institution/privacy-notices": {
+      "post": {
+        "operationId": "OnboardingController_publishNotice",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishNoticeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Publish new immutable privacy notice version (FR-018)",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/student/privacy-notice/active": {
+      "get": {
+        "operationId": "OnboardingController_getActiveNotice",
+        "parameters": [
+          {
+            "name": "programmeVersionId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retrieve active privacy notice for programme version",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/student/claim": {
+      "post": {
+        "operationId": "OnboardingController_claim",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClaimStudentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Anti-enumeration cohort record claim using institutionalRef + verifier",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/student/authorisations": {
+      "post": {
+        "operationId": "OnboardingController_authorise",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthoriseDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Record append-only consent/lawful-basis acknowledgment (FR-018)",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/student/accommodations": {
+      "patch": {
+        "operationId": "OnboardingController_updateAccommodation",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccommodationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update optional non-clinical check-in accommodation note",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/lab/slot-templates": {
+      "post": {
+        "operationId": "SchedulingController_createTemplate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSlotTemplateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create appointment slot template for assigned lab location",
+        "tags": [
+          "scheduling"
+        ]
+      }
+    },
+    "/api/v1/lab/slots/generate": {
+      "post": {
+        "operationId": "SchedulingController_generateSlots",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateSlotsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Deterministically materialise WAT slots to UTC from template",
+        "tags": [
+          "scheduling"
+        ]
+      }
+    },
+    "/api/v1/scheduling/slots": {
+      "get": {
+        "operationId": "SchedulingController_listOpenSlots",
+        "parameters": [
+          {
+            "name": "labLocationId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromUtc",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "toUtc",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List open appointment slots in active tenant",
+        "tags": [
+          "scheduling"
+        ]
+      }
+    },
+    "/api/v1/student/appointments": {
+      "post": {
+        "operationId": "SchedulingController_book",
+        "parameters": [
+          {
+            "name": "idempotency-key",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookAppointmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Concurrency-safe FOR UPDATE appointment booking (FR-025, NFR-010)",
+        "tags": [
+          "scheduling"
+        ]
+      }
+    },
+    "/api/v1/appointments/{id}/reschedule": {
+      "post": {
+        "operationId": "SchedulingController_reschedule",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RescheduleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Deadlock-free atomic reschedule swapping slot capacities (FR-026)",
+        "tags": [
+          "scheduling"
+        ]
+      }
+    },
+    "/api/v1/appointments/{id}/cancel": {
+      "post": {
+        "operationId": "SchedulingController_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Cancel booked appointment and free slot capacity atomically",
+        "tags": [
+          "scheduling"
+        ]
+      }
+    },
+    "/api/v1/lab/appointments/{id}/attendance": {
+      "post": {
+        "operationId": "SchedulingController_markAttendance",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Mark attended or no_show for assigned lab appointment (FR-027)",
+        "tags": [
+          "scheduling"
+        ]
+      }
+    },
     "/api/v1/qa/audit-logs": {
       "get": {
         "operationId": "AuditController_listAuditLogs",
@@ -588,6 +1355,430 @@
         },
         "required": [
           "suppressionFloorK"
+        ]
+      },
+      "CreateLabDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "LAB-SYN-NEW"
+          },
+          "legalName": {
+            "type": "string",
+            "example": "Synthetic New Diagnostics Ltd"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "New Lab (Synthetic)"
+          },
+          "supportsPrimary": {
+            "type": "boolean",
+            "example": true
+          },
+          "supportsConfirmatory": {
+            "type": "boolean",
+            "example": false
+          }
+        },
+        "required": [
+          "code",
+          "legalName",
+          "displayName",
+          "supportsPrimary",
+          "supportsConfirmatory"
+        ]
+      },
+      "LabStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "suspended",
+              "offboarded"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "CreateLocationDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "LOC-SYN-2"
+          },
+          "name": {
+            "type": "string",
+            "example": "Branch 2 (Synthetic)"
+          },
+          "addressLine": {
+            "type": "string",
+            "example": "2 Synthetic Ave"
+          },
+          "stateCode": {
+            "type": "string",
+            "example": "LA"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "addressLine",
+          "stateCode"
+        ]
+      },
+      "SubmitCredentialDto": {
+        "type": "object",
+        "properties": {
+          "partnerLabId": {
+            "type": "string"
+          },
+          "credentialType": {
+            "type": "string"
+          },
+          "licenceNumber": {
+            "type": "string",
+            "example": "SYN-MLSCN-009"
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "example": "2028-12-31T23:59:59Z"
+          }
+        },
+        "required": [
+          "partnerLabId",
+          "credentialType",
+          "licenceNumber",
+          "expiresAtUtc"
+        ]
+      },
+      "VerifyCredentialDto": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "rejected"
+            ]
+          },
+          "rejectionReason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "CreateProgrammeDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "PROG-SYN-2026"
+          },
+          "name": {
+            "type": "string",
+            "example": "2026 Synthetic Wellness & Screening"
+          },
+          "programmeType": {
+            "type": "string",
+            "example": "drug_screening"
+          },
+          "confirmatoryMethod": {
+            "type": "string",
+            "example": "gc_ms"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "programmeType"
+        ]
+      },
+      "PatchVersionDto": {
+        "type": "object",
+        "properties": {
+          "confirmatoryMethod": {
+            "type": "string"
+          },
+          "requiresDualControlMls": {
+            "type": "boolean"
+          },
+          "rescheduleCutoffHours": {
+            "type": "number"
+          }
+        }
+      },
+      "TransitionDto": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "submit",
+              "approve",
+              "request_changes",
+              "pause",
+              "resume",
+              "close"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "AssignLabDto": {
+        "type": "object",
+        "properties": {
+          "partnerLabId": {
+            "type": "string"
+          },
+          "serviceRole": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "confirmatory"
+            ]
+          }
+        },
+        "required": [
+          "partnerLabId",
+          "serviceRole"
+        ]
+      },
+      "ImportRosterDto": {
+        "type": "object",
+        "properties": {
+          "programmeVersionId": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "dry_run",
+              "commit"
+            ]
+          },
+          "csvText": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "programmeVersionId",
+          "mode",
+          "csvText"
+        ]
+      },
+      "OverrideEligibilityDto": {
+        "type": "object",
+        "properties": {
+          "newStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "eligible",
+              "ineligible",
+              "exception_review"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "newStatus",
+          "reason"
+        ]
+      },
+      "PublishNoticeDto": {
+        "type": "object",
+        "properties": {
+          "programmeVersionId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "bodyMarkdown": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "programmeVersionId",
+          "title",
+          "bodyMarkdown"
+        ]
+      },
+      "ClaimStudentDto": {
+        "type": "object",
+        "properties": {
+          "institutionalRef": {
+            "type": "string"
+          },
+          "secondaryVerifier": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "institutionalRef",
+          "secondaryVerifier"
+        ]
+      },
+      "AuthoriseDto": {
+        "type": "object",
+        "properties": {
+          "privacyNoticeId": {
+            "type": "string"
+          },
+          "lawfulBasis": {
+            "type": "string",
+            "enum": [
+              "consent",
+              "institutional_policy_ack"
+            ],
+            "default": "consent"
+          }
+        },
+        "required": [
+          "privacyNoticeId",
+          "lawfulBasis"
+        ]
+      },
+      "AccommodationDto": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "note"
+        ]
+      },
+      "CreateSlotTemplateDto": {
+        "type": "object",
+        "properties": {
+          "programmeVersionId": {
+            "type": "string"
+          },
+          "partnerLabId": {
+            "type": "string"
+          },
+          "labLocationId": {
+            "type": "string"
+          },
+          "dayOfWeekMask": {
+            "example": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "startMinuteWat": {
+            "type": "number",
+            "example": 480
+          },
+          "endMinuteWat": {
+            "type": "number",
+            "example": 960
+          },
+          "slotDurationMinutes": {
+            "type": "number",
+            "example": 30
+          },
+          "capacityPerSlot": {
+            "type": "number",
+            "example": 5
+          },
+          "blackoutDates": {
+            "example": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "programmeVersionId",
+          "partnerLabId",
+          "labLocationId",
+          "dayOfWeekMask",
+          "startMinuteWat",
+          "endMinuteWat",
+          "slotDurationMinutes",
+          "capacityPerSlot"
+        ]
+      },
+      "GenerateSlotsDto": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string"
+          },
+          "fromDateIso": {
+            "type": "string",
+            "example": "2027-01-11"
+          },
+          "toDateIso": {
+            "type": "string",
+            "example": "2027-01-15"
+          }
+        },
+        "required": [
+          "templateId",
+          "fromDateIso",
+          "toDateIso"
+        ]
+      },
+      "BookAppointmentDto": {
+        "type": "object",
+        "properties": {
+          "slotId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slotId"
+        ]
+      },
+      "RescheduleDto": {
+        "type": "object",
+        "properties": {
+          "newSlotId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "newSlotId"
+        ]
+      },
+      "AttendanceDto": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "attended",
+              "no_show"
+            ]
+          }
+        },
+        "required": [
+          "outcome"
         ]
       }
     }
