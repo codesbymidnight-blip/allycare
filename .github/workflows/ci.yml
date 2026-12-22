@@ -2,7 +2,7 @@ name: AP Care CI
 
 on:
   push:
-    branches: [main, phase-1b-security-remediation]
+    branches: [main, phase-1b-security-remediation, phase-2-core-workflows]
   pull_request:
 
 permissions:
