@@ -7,6 +7,7 @@ import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { AppModule } from "./app.module.js";
 import { loadEnv } from "./shared/config/env.js";
 import { ProblemDetailsFilter } from "./shared/errors/problem-details.filter.js";
+import { registerRawBodyJsonParser } from "./shared/http/raw-body.js";
 import { enterCorrelation } from "./shared/observability/correlation.js";
 import { createRedactedLogger } from "./shared/observability/logger.js";
 
@@ -65,6 +66,8 @@ async function bootstrap(): Promise<void> {
     SwaggerModule.setup("api/docs", app, openApiDoc);
   }
 
+  await app.init();
+  registerRawBodyJsonParser(app);
   await app.listen(env.API_PORT, env.API_HOST);
   logger.info({ port: env.API_PORT, appEnv: env.APP_ENV }, "AP Care API listening");
 }

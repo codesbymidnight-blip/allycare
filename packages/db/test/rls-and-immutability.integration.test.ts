@@ -387,7 +387,7 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
       WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname <> 'schema_migrations'
       ORDER BY c.relname
     `);
-    expect(rlsTables.rows).toHaveLength(27);
+    expect(rlsTables.rows).toHaveLength(37);
     for (const row of rlsTables.rows) {
       expect(row.rls_enabled).toBe(true);
       expect(row.force_rls).toBe(true);
@@ -424,12 +424,14 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
       withWorkerTransaction(workerConn, (tx) => tx.execute(sql`SELECT 1 FROM users`)),
       /permission denied/i
     );
-    // Append-only Phase 2 & Phase 3 tables deny UPDATE/DELETE on runtime role
+    // Append-only Phase 2, 3 & 4 tables deny UPDATE/DELETE on runtime role
     for (const immutTable of [
       "student_authorisations",
       "chain_of_custody_events",
       "result_versions",
-      "result_releases"
+      "result_releases",
+      "webhook_events",
+      "ledger_entries"
     ]) {
       await expectPgReject(
         withTenantTransaction(appConn, { tenantId: tenantA, role: "OPS_SUPER_ADMIN", userId: opsAdmin.id }, (tx) =>
@@ -495,6 +497,77 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
         `)
       ),
       /chk_result_versions_outcome_taxonomy|check constraint/i
+    );
+  });
+
+  it("enforces Phase 4 DB invariants: deferred balance trigger, fee split CHECK & Maker/Checker SoD", async () => {
+    const fin1 = SYNTHETIC_USERS.find((u) => u.email === "syn.ops.fin1@example.invalid")!;
+
+    // 1. Deferred double-entry balance trigger MUST reject unbalanced posted journal!
+    const badJrnId = generateUuidV7();
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: fin1.id, role: "SYSTEM_WORKER" }, async (tx) => {
+        await tx.execute(sql`
+          INSERT INTO ledger_journals (id, tenant_id, source_event_type, source_event_id, status, description, correlation_id)
+          VALUES (${badJrnId}, ${tenantA}, 'test_unbalanced', ${badJrnId}, 'draft', 'Should fail at commit', ${generateUuidV7()})
+        `);
+        await tx.execute(sql`
+          INSERT INTO ledger_entries (id, tenant_id, journal_id, account_code, component_tag, entry_side, amount_kobo, counterparty_ref)
+          VALUES
+            (${generateUuidV7()}, ${tenantA}, ${badJrnId}, '1020', 'NET_SETTLEMENT', 'DEBIT', 1000, 'test'),
+            (${generateUuidV7()}, ${tenantA}, ${badJrnId}, '2000', 'GROSS_AMOUNT', 'CREDIT', 999, 'test')
+        `);
+        await tx.execute(sql`UPDATE ledger_journals SET status = 'posted' WHERE id = ${badJrnId}`);
+      }),
+      /ERR_LEDGER_IMBALANCE/i
+    );
+
+    // 2. fee_schedules bps sum != 10000 rejected by CHECK constraint
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: fin1.id, role: "SYSTEM_WORKER" }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO fee_schedules (
+            id, tenant_id, programme_version_id, version_number, gross_amount_kobo,
+            lab_share_bps, institution_share_bps, ally_care_share_bps, tax_share_bps, created_by_user_id
+          ) VALUES (
+            ${generateUuidV7()}, ${tenantA}, ${generateUuidV7()}, 1, 2000000,
+            5000, 1000, 1000, 1000, ${fin1.id}
+          )
+        `)
+      ),
+      /chk_fee_split_sum_10000|check constraint/i
+    );
+
+    // 3. settlement_batches rejects variance != 0 when status = 'approved_payout'
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: fin1.id, role: "SYSTEM_WORKER" }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO settlement_batches (
+            id, tenant_id, batch_ref, period_start_utc, period_end_utc, statement_sha256,
+            expected_net_kobo, bank_net_kobo, variance_kobo, status, maker_user_id
+          ) VALUES (
+            ${generateUuidV7()}, ${tenantA}, ${`BAD-${generateUuidV7().slice(-6)}`}, now(), now(), 'abc',
+            1000, 900, -100, 'approved_payout', ${fin1.id}
+          )
+        `)
+      ),
+      /chk_settlement_zero_variance_to_approve|check constraint/i
+    );
+
+    // 4. settlement_batches SoD rejects maker_user_id == checker_user_id
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: fin1.id, role: "SYSTEM_WORKER" }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO settlement_batches (
+            id, tenant_id, batch_ref, period_start_utc, period_end_utc, statement_sha256,
+            expected_net_kobo, bank_net_kobo, variance_kobo, status, maker_user_id, checker_user_id
+          ) VALUES (
+            ${generateUuidV7()}, ${tenantA}, ${`SOD-${generateUuidV7().slice(-6)}`}, now(), now(), 'abc',
+            1000, 1000, 0, 'balanced', ${fin1.id}, ${fin1.id}
+          )
+        `)
+      ),
+      /DUAL_CONTROL_VIOLATION/i
     );
   });
 

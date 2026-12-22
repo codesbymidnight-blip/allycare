@@ -196,6 +196,31 @@ export const SYNTHETIC_USERS: readonly SyntheticUserFixture[] = [
     role: "UNI_CLINICAL_AUTH_VIEWER",
     tenantId: SYNTHETIC_TENANTS.A.id,
     mfaEnabled: true
+  },
+  // Phase 4 synthetic finance roles (Maker/Checker OPS_FINANCE + read-only UNI_FINANCE_OBSERVER)
+  {
+    id: "01950000-0000-7000-8000-000000000115",
+    email: "syn.ops.fin1@example.invalid",
+    displayName: "Synthetic Ops Finance Maker",
+    role: "OPS_FINANCE",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    mfaEnabled: true
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000116",
+    email: "syn.ops.fin2@example.invalid",
+    displayName: "Synthetic Ops Finance Checker",
+    role: "OPS_FINANCE",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    mfaEnabled: true
+  },
+  {
+    id: "01950000-0000-7000-8000-000000000117",
+    email: "syn.uni.finance@example.invalid",
+    displayName: "Synthetic University Finance Observer",
+    role: "UNI_FINANCE_OBSERVER",
+    tenantId: SYNTHETIC_TENANTS.A.id,
+    mfaEnabled: true
   }
 ];
 

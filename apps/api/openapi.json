@@ -1362,6 +1362,270 @@
         ]
       }
     },
+    "/api/v1/ops/finance/fee-schedules": {
+      "get": {
+        "operationId": "FinanceController_listFeeSchedules",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List configurable kobo fee schedules (FR-040)",
+        "tags": [
+          "finance"
+        ]
+      },
+      "post": {
+        "operationId": "FinanceController_createFeeSchedule",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create effective-dated outcome-independent fee schedule (10,000 bps)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/student/invoices": {
+      "post": {
+        "operationId": "FinanceController_createInvoice",
+        "parameters": [
+          {
+            "name": "idempotency-key",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create server-computed kobo invoice from active fee schedule (FR-041)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/student/payments/initiate": {
+      "post": {
+        "operationId": "FinanceController_initiatePayment",
+        "parameters": [
+          {
+            "name": "idempotency-key",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Initiate hosted PSP checkout session (zero raw card data, FR-041)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/student/payments/{txnId}/status": {
+      "get": {
+        "operationId": "FinanceController_getPaymentStatus",
+        "parameters": [
+          {
+            "name": "txnId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Poll server-verified payment status (browser redirect never settles!)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/ops/finance/ledger/journals": {
+      "get": {
+        "operationId": "FinanceController_listJournals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List immutable double-entry journals and trial balance delta (FR-043)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/ops/finance/refunds": {
+      "post": {
+        "operationId": "FinanceController_requestRefund",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Request partial/full refund (Maker step, FR-044)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/ops/finance/refunds/{id}/decision": {
+      "post": {
+        "operationId": "FinanceController_decideRefund",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Approve/reject refund and post reversal journal (Checker != Maker)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/ops/finance/reconciliation/runs": {
+      "post": {
+        "operationId": "FinanceController_runReconciliation",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Execute 3-way reconciliation run against bank statement (DAT-009)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/ops/finance/reconciliation/exceptions": {
+      "get": {
+        "operationId": "FinanceController_listExceptions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List open/resolved reconciliation exceptions",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/ops/finance/reconciliation/exceptions/{id}": {
+      "patch": {
+        "operationId": "FinanceController_resolveException",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Resolve reconciliation exception (Checker != Maker)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/ops/finance/settlement-batches/{id}/approve": {
+      "post": {
+        "operationId": "FinanceController_approveSettlementBatch",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Approve payout batch (requires 0 kobo variance & Checker != Maker)",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/webhooks/payments/{provider}": {
+      "post": {
+        "operationId": "PaymentWebhookController_handleWebhook",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ap-care-signature",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Verify HMAC-SHA512 PSP webhook & post atomic balanced ledger journals",
+        "tags": [
+          "webhooks"
+        ]
+      }
+    },
     "/api/v1/qa/audit-logs": {
       "get": {
         "operationId": "AuditController_listAuditLogs",
