@@ -8,9 +8,9 @@
 | **Proposed Operating Entity** | AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — [`DEC-001`](docs/14-governance/DECISION_REGISTER.md))* |
 | **Initial Market** | Nigerian tertiary educational institutions (universities, polytechnics, colleges of education) |
 | **Last Updated** | `2026-12-22` |
-| **`main` Branch** | `86a89bb` — Phase 4 merged cleanly (`phase-4-finance-ledger` @ `b0feffb`, CI Run `50967521078` **`success`**) |
+| **`main` Branch** | `b653759` — Phase 5 merged cleanly (`phase-5-workspaces-comms-exports` @ `5ce427b`, CI Run `50996768656` **`success`**) |
 | **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
-| **Active Development Branch** | `phase-5-workspaces-comms-exports` *(branched off `main` — Phase 5 in progress)* |
+| **Active Development Branch** | `phase-6-hardening-gate-a` *(branched off `main` — Phase 6 in progress)* |
 | **Live Test & Security Baseline** | **`79/79` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`0` high/critical audit advisories** (`2` moderate) |
 | **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
 
@@ -29,8 +29,8 @@
 | **Phase 2** | Core Workflows: `M05` Provider Network, `M03` Programme Management, `M04` Student Onboarding/CSV/Consent, `M06` Scheduling (`FOR UPDATE` locking, atomic reschedule), plus `R-05` column-level `users` `UPDATE`, `D-02` shared `AuthGuard`, `23505` → `409`, `updateMembershipRole` pre-fetch | **`COMPLETED & MERGED INTO main`** | `ddbe4bc` (from `phase-2-core-workflows` @ `897ae25`) · CI Run `50949598952` (`success`: 3/3 jobs) | All Phase 2 gates green. See [`PHASE_2_DELIVERY_REPORT.md`](PHASE_2_DELIVERY_REPORT.md). |
 | **Phase 3** | Clinical Safety & Results: `M07` Screening Orders, pseudonymised specimens, Chain-of-Custody (CoC), rejection/recollection, confirmatory referral; `M08` Draft entry, credentialed MLS single/dual-control auth, confirmatory link, immutable amendments (`v+1`), policy-scoped release + `P2-RLS-1` `students` RLS tightening | **`COMPLETED & MERGED INTO main`** | `4c937a4` (from `phase-3-clinical-safety` @ `290b10e` / `cb24b46`) · CI Run `50953427035` (`success`: 3/3 jobs) | **`56/56` tests PASS**, **`27/27 FORCE RLS`**, **`52` OpenAPI paths**. See [`PHASE_3_DELIVERY_REPORT.md`](PHASE_3_DELIVERY_REPORT.md). |
 | **Phase 4** | Financial Integrity & Ledger: `M09` configurable kobo `BIGINT` fee schedules (`10,000 bps`), invoices/waivers, vendor-neutral sandbox PSP adapter, HMAC webhook verify + replay guard, balanced immutable double-entry ledger, reconciliation, Maker/Checker refunds | **`COMPLETED & MERGED INTO main`** | `86a89bb` (from `phase-4-finance-ledger` @ `b0feffb`) · CI Run `50967521078` (`success`: 3/3 jobs) | **`63/63` tests PASS**, **`37/37 FORCE RLS`**, **`64` OpenAPI paths**. See [`PHASE_4_DELIVERY_REPORT.md`](PHASE_4_DELIVERY_REPORT.md). *(Live PSP `DEC-014` still required for prod.)* |
-| **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` outbox relay (`R-03`); Redis `R-01`; Next.js middleware `R-04`; accessible 5-workspace UI | **`COMPLETED — AWAITING FOUNDER MERGE APPROVAL`** | `phase-5-workspaces-comms-exports` *(CI pending push)* | **`79/79` tests PASS**, **`44/44 FORCE RLS`**, **`86` OpenAPI paths**. Closed `R-01`, `R-03`, `R-04`. See [`PHASE_5_DELIVERY_REPORT.md`](PHASE_5_DELIVERY_REPORT.md). |
-| **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`, `TC-ACC` (+ manual NVDA/TalkBack), `k6` `TC-PERF-01`–`07` on `10,000` synthetic students, OWASP baseline, DR backup/restore drill, independent pen-test prep (`DEC-024`) | **`NOT STARTED`** | — | Independent external pen-test vendor (`DEC-024`) `PROPOSED` — budget/book ahead of Phase 6/Gate B. |
+| **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` outbox relay (`R-03`); Redis `R-01`; Next.js middleware `R-04`; accessible 5-workspace UI | **`COMPLETED & MERGED INTO main`** | `b653759` (from `phase-5-workspaces-comms-exports` @ `5ce427b`) · CI Run `50996768656` (`success`: 3/3 jobs) | **`79/79` tests PASS**, **`44/44 FORCE RLS`**, **`86` OpenAPI paths**. Closed `R-01`, `R-03`, `R-04`. See [`PHASE_5_DELIVERY_REPORT.md`](PHASE_5_DELIVERY_REPORT.md). |
+| **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`, `TC-ACC`, `10,000`-student synthetic scale seed + `k6` `TC-PERF-01`–`07` suite, live DR encrypted restore drill, `R-02` KMS envelope encryption, `DEP-MOD` closure, security headers & `X-Ally-Env` guard | **`IN PROGRESS`** | `phase-6-hardening-gate-a` | Closing `R-02` & `DEP-MOD`; independent external pen-test (`DEC-024`) & manual NVDA/TalkBack remain pre-Gate B requirements. |
 | **Gate B** | Production Pilot Launch — **FIRST real student record allowed** | **`BLOCKED — WITH SUGGESTED FIXES`** | Locked per [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B | Blocked on external legal/CAC/NDPA/DPIA/clinical/MLSCN/pilot-MSA gates (`DEC-001`, `016`–`019`, `021`, `022`). **See §4.1 for exact unblocking steps.** |
 
 ```mermaid
@@ -41,8 +41,8 @@ flowchart LR
     P1B --> P2["Phase 2 (ddbe4bc)\nMERGED TO MAIN"]
     P2 --> P3["Phase 3 (4c937a4)\nMERGED TO MAIN"]
     P3 --> P4["Phase 4 (86a89bb)\nMERGED TO MAIN"]
-    P4 --> P5["Phase 5: M10-M12 + UI\nAWAITING MERGE"]
-    P5 --> P6["Phase 6: Gate A\nNOT STARTED"]
+    P4 --> P5["Phase 5 (b653759)\nMERGED TO MAIN"]
+    P5 --> P6["Phase 6: Gate A\nIN PROGRESS"]
     P6 --> GB["Gate B: Live Pilot\nBLOCKED"]
     EXT["External WS-4:\nCAC, NDPA, Clinical,\nMLSCN, Pilot MSA"] -.->|"Required to unblock"| GB
 ```
