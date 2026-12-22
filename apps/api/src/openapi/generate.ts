@@ -35,7 +35,7 @@ async function run(): Promise<void> {
   const generated = await generateOpenApiJson();
 
   if (mode === "check") {
-    const existing = await readFile(OUTPUT_PATH, "utf8");
+    const existing = (await readFile(OUTPUT_PATH, "utf8")).replace(/\r\n/g, "\n");
     if (existing !== generated) {
       console.error("OPENAPI DRIFT DETECTED: run `pnpm openapi:generate` and commit updated apps/api/openapi.json.");
       process.exit(1);

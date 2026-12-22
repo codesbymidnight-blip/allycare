@@ -15,6 +15,7 @@
     "test": "pnpm -r test",
     "db:migrate": "pnpm --filter @ap-care/db migrate",
     "db:seed:synthetic": "pnpm --filter @ap-care/db seed:synthetic",
+    "db:seed:load": "pnpm --filter @ap-care/db seed:load",
     "openapi:generate": "pnpm --filter @ap-care/api openapi:generate",
     "openapi:check": "pnpm --filter @ap-care/api openapi:check"
   },
@@ -27,7 +28,9 @@
   },
   "pnpm": {
     "overrides": {
-      "postcss": ">=8.5.18"
+      "postcss": ">=8.5.18",
+      "semver": ">=7.8.6",
+      "cron-parser": ">=5.10.1"
     }
   }
 }

@@ -34,6 +34,12 @@ const envSchema = z
       .string()
       .min(32, "SESSION_SECRET must be at least 32 characters")
       .default("synthetic_dev_session_secret_do_not_use_in_production_0123456789"),
+    MFA_ENCRYPTION_KEY: z
+      .string()
+      .min(32, "MFA_ENCRYPTION_KEY must be at least 32 characters")
+      .default("synthetic_dev_mfa_key_32bytes_0123456789abcdef"),
+    MFA_ENCRYPTION_KEY_ID: z.string().min(1).max(32).default("k1"),
+    MFA_ENCRYPTION_KEY_PREV: z.string().min(32).optional(),
     SESSION_COOKIE_NAME: z.string().default("ap_care_session"),
     CSRF_COOKIE_NAME: z.string().default("ap_care_csrf"),
     LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
@@ -50,6 +56,7 @@ const envSchema = z
     if (cfg.APP_ENV === "production") {
       for (const [key, val] of [
         ["SESSION_SECRET", cfg.SESSION_SECRET],
+        ["MFA_ENCRYPTION_KEY", cfg.MFA_ENCRYPTION_KEY],
         ["DATABASE_URL", cfg.DATABASE_URL],
         ["DATABASE_AUTH_URL", cfg.DATABASE_AUTH_URL],
         ["DATABASE_WORKER_URL", cfg.DATABASE_WORKER_URL]
