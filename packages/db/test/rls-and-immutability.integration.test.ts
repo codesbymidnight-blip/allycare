@@ -32,6 +32,32 @@ if (requireDb && (!appUrl || !authUrl || !workerUrl || !migratorUrl)) {
 
 const describeIfDb = appUrl && authUrl && workerUrl && migratorUrl ? describe : describe.skip;
 
+/**
+ * drizzle-orm 0.45+ wraps PostgreSQL errors inside `DrizzleQueryError.cause`.
+ * Walk the error/cause chain so assertions strictly verify the real PG error message.
+ */
+async function expectPgReject(promise: Promise<unknown>, pattern: RegExp): Promise<void> {
+  let caught: unknown;
+  try {
+    await promise;
+  } catch (err) {
+    caught = err;
+  }
+  expect(caught, `Expected query to reject matching ${pattern}`).toBeDefined();
+  const messages: string[] = [];
+  let cursor: unknown = caught;
+  for (let i = 0; i < 5 && cursor; i++) {
+    if (cursor instanceof Error) {
+      messages.push(cursor.message);
+      cursor = (cursor as { cause?: unknown }).cause;
+    } else {
+      messages.push(String(cursor));
+      break;
+    }
+  }
+  expect(messages.join("\n")).toMatch(pattern);
+}
+
 describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (Phase 1b)", () => {
   const appConn = createDatabasePool(appUrl ?? "", 4);
   const authConn = createDatabasePool(authUrl ?? "", 2);
@@ -152,11 +178,12 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
     ).rejects.toThrow();
 
     // DELETE revoked completely on runtime role
-    await expect(
+    await expectPgReject(
       withTenantTransaction(appConn, { tenantId: tenantA, role: "OPS_SUPER_ADMIN", userId: opsAdmin.id }, (tx) =>
         tx.execute(sql`DELETE FROM institution_org_units WHERE tenant_id = ${tenantA}`)
-      )
-    ).rejects.toThrow(/permission denied/i);
+      ),
+      /permission denied/i
+    );
   });
 
   it("blocks STUDENT from self-escalating roles, reading peers, or reading audit/users/tenants/sessions (P0)", async () => {
@@ -290,23 +317,26 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
     });
 
     // Runtime role CANNOT UPDATE/DELETE audit_events or UPDATE outbox_events
-    await expect(
+    await expectPgReject(
       withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "OPS_SUPER_ADMIN" }, (tx) =>
         tx.execute(sql`UPDATE audit_events SET action = 'TAMPERED' WHERE id = ${eventId}`)
-      )
-    ).rejects.toThrow(/permission denied/i);
+      ),
+      /permission denied/i
+    );
 
-    await expect(
+    await expectPgReject(
       withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "OPS_SUPER_ADMIN" }, (tx) =>
         tx.execute(sql`DELETE FROM audit_events WHERE id = ${eventId}`)
-      )
-    ).rejects.toThrow(/permission denied/i);
+      ),
+      /permission denied/i
+    );
 
-    await expect(
+    await expectPgReject(
       withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "OPS_SUPER_ADMIN" }, (tx) =>
         tx.execute(sql`UPDATE outbox_events SET payload_json = '{"tampered":true}'::jsonb WHERE id = ${outboxId}`)
-      )
-    ).rejects.toThrow(/permission denied/i);
+      ),
+      /permission denied/i
+    );
 
     // Worker role CAN advance outbox status, CANNOT mutate payload_json!
     await expect(
@@ -315,20 +345,23 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
       )
     ).resolves.toBeDefined();
 
-    await expect(
+    await expectPgReject(
       withWorkerTransaction(workerConn, (tx) =>
         tx.execute(sql`UPDATE outbox_events SET payload_json = '{"tampered":true}'::jsonb WHERE id = ${outboxId}`)
-      )
-    ).rejects.toThrow(/IMMUTABLE_RECORD/i);
+      ),
+      /IMMUTABLE_RECORD/i
+    );
 
     // Superuser trigger test proves trg_audit_events_immutable fires even bypassing RLS!
     if (suConn) {
-      await expect(
-        suConn.db.execute(sql`UPDATE audit_events SET action = 'TAMPERED' WHERE id = ${eventId}`)
-      ).rejects.toThrow(/IMMUTABLE_RECORD/i);
-      await expect(
-        suConn.db.execute(sql`DELETE FROM audit_events WHERE id = ${eventId}`)
-      ).rejects.toThrow(/IMMUTABLE_RECORD/i);
+      await expectPgReject(
+        suConn.db.execute(sql`UPDATE audit_events SET action = 'TAMPERED' WHERE id = ${eventId}`),
+        /IMMUTABLE_RECORD/i
+      );
+      await expectPgReject(
+        suConn.db.execute(sql`DELETE FROM audit_events WHERE id = ${eventId}`),
+        /IMMUTABLE_RECORD/i
+      );
     }
   });
 
@@ -361,18 +394,22 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
     }
 
     // Narrow auth role CANNOT query tenant_configs, institution_org_units, or schema_migrations!
-    await expect(
-      withAuthServiceTransaction(authConn, {}, (tx) => tx.execute(sql`SELECT 1 FROM tenant_configs`))
-    ).rejects.toThrow(/permission denied/i);
-    await expect(
-      withAuthServiceTransaction(authConn, {}, (tx) => tx.execute(sql`SELECT 1 FROM institution_org_units`))
-    ).rejects.toThrow(/permission denied/i);
-    await expect(
-      withTenantTransaction(appConn, { role: "OPS_SUPER_ADMIN" }, (tx) => tx.execute(sql`SELECT 1 FROM schema_migrations`))
-    ).rejects.toThrow(/permission denied/i);
-    await expect(
-      withWorkerTransaction(workerConn, (tx) => tx.execute(sql`SELECT 1 FROM users`))
-    ).rejects.toThrow(/permission denied/i);
+    await expectPgReject(
+      withAuthServiceTransaction(authConn, {}, (tx) => tx.execute(sql`SELECT 1 FROM tenant_configs`)),
+      /permission denied/i
+    );
+    await expectPgReject(
+      withAuthServiceTransaction(authConn, {}, (tx) => tx.execute(sql`SELECT 1 FROM institution_org_units`)),
+      /permission denied/i
+    );
+    await expectPgReject(
+      withTenantTransaction(appConn, { role: "OPS_SUPER_ADMIN" }, (tx) => tx.execute(sql`SELECT 1 FROM schema_migrations`)),
+      /permission denied/i
+    );
+    await expectPgReject(
+      withWorkerTransaction(workerConn, (tx) => tx.execute(sql`SELECT 1 FROM users`)),
+      /permission denied/i
+    );
   });
 });
 
