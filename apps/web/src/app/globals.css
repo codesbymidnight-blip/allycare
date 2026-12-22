@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* AP Care Design Tokens — SRC-002 untouched hexes + APPROVED DEC-008 accessible UI extensions */
+:root {
+  --brand-indigo: #3B3E95;
+  --brand-teal: #54C1C9;        /* Graphics & dark surfaces (#272968) ONLY — never light-canvas text! */
+  --brand-lavender: #7A6FB8;
+  --brand-dark: #272968;
+  --brand-charcoal: #333333;
+  --brand-canvas: #F4F7FB;
+
+  /* APPROVED DEC-008 WCAG 2.2 AA light-surface text tokens */
+  --ui-teal-text: #1D6F77;      /* 5.85:1 on #FFFFFF */
+  --ui-lavender-text: #5E5399;  /* 6.62:1 on #FFFFFF */
+
+  /* Non-punitive presumptive positive tokens (never alarm red!) */
+  --status-presumptive-text: #6B3FA0;
+  --status-presumptive-bg: #F5F0FA;
+  --status-presumptive-border: #7A6FB8;
+
+  /* Synthetic non-prod banner */
+  --synthetic-bg: #FDE68A;
+  --synthetic-text: #272968;
+}
+
+body {
+  background-color: var(--brand-canvas);
+  color: var(--brand-charcoal);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-indigo);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Sign in (UI route: /auth/sign-in). Never reveals email existence.",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/mfa/verify": {
+      "post": {
+        "operationId": "AuthController_verifyMfa",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfaVerifyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Verify RFC 6238 TOTP MFA code for privileged session",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Revoke current session and clear HttpOnly cookie",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/context-switch": {
+      "post": {
+        "operationId": "AuthController_switchContext",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContextSwitchDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Switch active verified (tenant/provider, role) membership",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Return authenticated user context and active workspace",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/ops/tenants": {
+      "get": {
+        "operationId": "OpsTenantsController_listTenants",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List institution tenants (OPS/QA metadata only)",
+        "tags": [
+          "ops-tenants"
+        ]
+      },
+      "post": {
+        "operationId": "OpsTenantsController_createTenant",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTenantDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Onboard a new institution tenant (immutable tenant_id)",
+        "tags": [
+          "ops-tenants"
+        ]
+      }
+    },
+    "/api/v1/institution/org-units": {
+      "get": {
+        "operationId": "InstitutionController_listOrgUnits",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List campuses, faculties, departments, sessions & cohorts",
+        "tags": [
+          "institution"
+        ]
+      },
+      "post": {
+        "operationId": "InstitutionController_createOrgUnit",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrgUnitDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create org hierarchy unit within active tenant",
+        "tags": [
+          "institution"
+        ]
+      }
+    },
+    "/api/v1/institution/org-units/{id}": {
+      "patch": {
+        "operationId": "InstitutionController_updateOrgUnit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Rename or archive org hierarchy unit",
+        "tags": [
+          "institution"
+        ]
+      }
+    },
+    "/api/v1/institution/config": {
+      "get": {
+        "operationId": "InstitutionController_getConfig",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Read active tenant configuration version",
+        "tags": [
+          "institution"
+        ]
+      },
+      "post": {
+        "operationId": "InstitutionController_updateConfig",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TenantConfigDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create new versioned tenant config (enforces suppressionFloorK >= 5)",
+        "tags": [
+          "institution"
+        ]
+      }
+    },
+    "/api/v1/qa/audit-logs": {
+      "get": {
+        "operationId": "AuditController_listAuditLogs",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 50,
+              "type": "string"
+            }
+          },
+          {
+            "name": "correlationId",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Cursor-paginated read-only append-only audit log explorer (max 100)",
+        "tags": [
+          "qa-audit"
+        ]
+      }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Lightweight liveness probe (no DB check)",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "HealthController_ready",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Readiness probe (reports service status without leaking internals)",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "AP Care API",
+    "description": "Multi-tenant digital healthcare coordination platform API (/api/v1). Synthetic data only prior to Gate B.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "cookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "ap_care_session"
+      }
+    },
+    "schemas": {
+      "LoginRequestDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "syn.admin@example.invalid"
+          },
+          "password": {
+            "type": "string",
+            "example": "SyntheticPassphrase!2026"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "MfaVerifyDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "123456"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "ContextSwitchDto": {
+        "type": "object",
+        "properties": {
+          "membershipId": {
+            "type": "string",
+            "example": "01950000-0000-7000-8000-000000000010"
+          }
+        },
+        "required": [
+          "membershipId"
+        ]
+      },
+      "CreateTenantDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "TEN-SYN-C"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Synthetic College Gamma"
+          },
+          "institutionType": {
+            "type": "string",
+            "enum": [
+              "university",
+              "polytechnic",
+              "college_of_education",
+              "other_tertiary"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "displayName",
+          "institutionType"
+        ]
+      },
+      "CreateOrgUnitDto": {
+        "type": "object",
+        "properties": {
+          "unitType": {
+            "type": "string",
+            "example": "campus"
+          },
+          "code": {
+            "type": "string",
+            "example": "MAIN-SYN-A"
+          },
+          "name": {
+            "type": "string",
+            "example": "Alpha Main Campus (Synthetic)"
+          }
+        },
+        "required": [
+          "unitType",
+          "code",
+          "name"
+        ]
+      },
+      "TenantConfigDto": {
+        "type": "object",
+        "properties": {
+          "suppressionFloorK": {
+            "type": "number",
+            "example": 5,
+            "minimum": 5
+          }
+        },
+        "required": [
+          "suppressionFloorK"
+        ]
+      }
+    }
+  }
+}

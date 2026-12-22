@@ -22,7 +22,7 @@ ehthumbs.db
 *.bak
 *.log
 
-# Ignore local secrets / environment files (none should exist in docs repo)
+# Ignore local secrets / environment files
 .env
 .env.*
 !.env.example
@@ -31,10 +31,15 @@ ehthumbs.db
 *.p12
 *.pfx
 
-# Ignore future Node / build outputs (this workspace is documentation-only)
+# Ignore Node / build / test outputs
 node_modules/
+.pnpm-store/
 dist/
 build/
 .next/
 out/
 coverage/
+*.tsbuildinfo
+.turbo/
+playwright-report/
+test-results/

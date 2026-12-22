@@ -68,4 +68,4 @@
 
 ## 4. Recommended Stack Summary Decision (`DEC-013`)
 
-**Approved Canonical Stack (`2026-12-22`):** `pnpm` *(note: Windows Device Guard blocks native `pnpm.exe` v12 binary — confirm pure-JS `pnpm` or alternate runner before Phase 1 scaffold)* · `TypeScript` · `Next.js App Router` + `Tailwind` + `Radix` + `TanStack` · `NestJS (Fastify)` + `OpenAPI 3.1` · `PostgreSQL 16` + **`Drizzle ORM` (LOCKED)** (with SQL RLS migrations) · `Redis 7` + `BullMQ` · `S3-Compatible Storage` + `ClamAV` · `Argon2id` + `TOTP MFA` · `Pino` + `OpenTelemetry` + `Sentry` · `Vitest` + `Playwright` + `k6` · `GitHub Actions` + `Docker`.
+**Approved Canonical Stack (`2026-12-22`):** `pnpm@10.34.10` *(pure-JS; avoids Windows Device Guard block on native `pnpm@12` `pnpm.exe`)* · `TypeScript` · `Next.js App Router` + `Tailwind` + `Radix` + `TanStack` · `NestJS (Fastify)` + `OpenAPI 3.1` · `PostgreSQL 16` + **`Drizzle ORM` (LOCKED)** (with SQL RLS migrations) · `Redis 7` + `BullMQ` · `S3-Compatible Storage` + `ClamAV` · **`@node-rs/argon2` (Argon2id N-API)** + zero-dep RFC 6238 `TOTP MFA` · `Pino` + `OpenTelemetry` + `Sentry` · `Vitest` + `Playwright` + `k6` · `GitHub Actions` + `Docker`.

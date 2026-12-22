@@ -1,0 +1,62 @@
+# AP Care — Local Development Stack (100% SYNTHETIC DATA ONLY)
+# Optional ClamAV scanner: docker compose --profile security up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ap-care-postgres
+    environment:
+      POSTGRES_DB: ap_care_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: synthetic_root_pw_change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - ap_care_pg_data:/var/lib/postgresql/data
+      - ./infra/docker/postgres/init-roles.sql:/docker-entrypoint-initdb.d/00-init-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ap_care_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: ap-care-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: ap-care-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio_dev_key
+      MINIO_ROOT_PASSWORD: minio_dev_secret_change_me
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ap_care_minio_data:/data
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: ap-care-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  clamav:
+    image: clamav/clamav:stable
+    container_name: ap-care-clamav
+    profiles: ["security"]
+    ports:
+      - "3310:3310"
+
+volumes:
+  ap_care_pg_data:
+  ap_care_minio_data:

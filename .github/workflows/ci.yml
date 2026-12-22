@@ -1,0 +1,109 @@
+name: AP Care CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-security:
+    name: Lint, Typecheck, Tests, RLS, OpenAPI & Build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: ap_care_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: synthetic_root_ci_pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d ap_care_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      APP_ENV: test
+      NODE_ENV: test
+      APP_BRAND_NAME: AP Care
+      DATABASE_MIGRATOR_URL: postgresql://ally_migrator:synthetic_migrator_pw_change_me@localhost:5432/ap_care_test
+      DATABASE_URL: postgresql://ally_app_rw:synthetic_app_pw_change_me@localhost:5432/ap_care_test
+      REDIS_URL: redis://localhost:6379
+      SESSION_SECRET: ci_synthetic_session_secret_do_not_use_in_production_0123456789
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm 10
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies (frozen)
+        run: pnpm install --frozen-lockfile
+
+      - name: Bootstrap PostgreSQL least-privilege roles
+        run: |
+          PGPASSWORD=synthetic_root_ci_pw psql -h localhost -U postgres -d ap_care_test -f infra/docker/postgres/init-roles.sql
+
+      - name: Run SQL migrations (ally_migrator)
+        run: pnpm db:migrate
+
+      - name: Lint & module boundary checks
+        run: pnpm lint
+
+      - name: TypeScript strict typecheck
+        run: pnpm typecheck
+
+      - name: Run unit, security, redaction, contract & RLS integration tests
+        run: pnpm test
+
+      - name: Verify OpenAPI 3.1 contract drift
+        run: pnpm openapi:check
+
+      - name: Build all packages & apps
+        run: pnpm build
+
+      - name: Dependency audit (high/critical)
+        run: pnpm audit --prod --audit-level=high
+
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sast:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - run: semgrep scan --config p/typescript --config p/owasp-top-ten --exclude source-materials --exclude docs apps packages

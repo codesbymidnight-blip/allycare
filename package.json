@@ -1,0 +1,28 @@
+{
+  "name": "ap-care-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AP Care — Multi-tenant digital healthcare coordination platform (Phase 1 Foundations, synthetic data only)",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": "^10.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --sort build",
+    "lint": "eslint apps packages",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:migrate": "pnpm --filter @ap-care/db migrate",
+    "db:seed:synthetic": "pnpm --filter @ap-care/db seed:synthetic",
+    "openapi:generate": "pnpm --filter @ap-care/api openapi:generate",
+    "openapi:check": "pnpm --filter @ap-care/api openapi:check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "eslint": "^9.26.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.1",
+    "vitest": "^3.1.3"
+  }
+}

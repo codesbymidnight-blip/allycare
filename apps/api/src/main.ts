@@ -1,0 +1,73 @@
+import "reflect-metadata";
+import cookie from "@fastify/cookie";
+import helmet from "@fastify/helmet";
+import { NestFactory } from "@nestjs/core";
+import { FastifyAdapter, type NestFastifyApplication } from "@nestjs/platform-fastify";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { AppModule } from "./app.module.js";
+import { loadEnv } from "./shared/config/env.js";
+import { ProblemDetailsFilter } from "./shared/errors/problem-details.filter.js";
+import { runWithCorrelation } from "./shared/observability/correlation.js";
+import { createRedactedLogger } from "./shared/observability/logger.js";
+
+export function buildOpenApiDocument(app: NestFastifyApplication) {
+  const config = new DocumentBuilder()
+    .setTitle("AP Care API")
+    .setDescription(
+      "Multi-tenant digital healthcare coordination platform API (/api/v1). Synthetic data only prior to Gate B."
+    )
+    .setVersion("0.1.0")
+    .addCookieAuth("ap_care_session")
+    .build();
+
+  return SwaggerModule.createDocument(app, config, {
+    deepScanRoutes: true
+  });
+}
+
+async function bootstrap(): Promise<void> {
+  const env = loadEnv();
+  const logger = createRedactedLogger({ level: env.LOG_LEVEL });
+  const fastifyAdapter = new FastifyAdapter({ bodyLimit: 1_048_576 });
+
+  const app = await NestFactory.create<NestFastifyApplication>(AppModule, fastifyAdapter, {
+    logger: false
+  });
+
+  const fastifyInstance = app.getHttpAdapter().getInstance();
+  // @fastify/cookie augments FastifyInstance types across Nest's FastifyAdapter generics.
+  await app.register(helmet as unknown as Parameters<typeof app.register>[0], {
+    contentSecurityPolicy: true
+  });
+  await app.register(cookie as unknown as Parameters<typeof app.register>[0], {
+    secret: env.SESSION_SECRET
+  });
+
+  app.enableCors({
+    origin: env.WEB_ORIGIN,
+    credentials: true
+  });
+
+  app.useGlobalFilters(new ProblemDetailsFilter());
+
+  fastifyInstance.addHook("onRequest", (req, reply, done) => {
+    const incoming = typeof req.headers["x-correlation-id"] === "string" ? req.headers["x-correlation-id"] : undefined;
+    runWithCorrelation(incoming, () => {
+      reply.header("x-correlation-id", incoming ?? "generated");
+      done();
+    });
+  });
+
+  const openApiDoc = buildOpenApiDocument(app);
+  if (env.APP_ENV !== "production") {
+    SwaggerModule.setup("api/docs", app, openApiDoc);
+  }
+
+  await app.listen(env.API_PORT, env.API_HOST);
+  logger.info({ port: env.API_PORT, appEnv: env.APP_ENV }, "AP Care API listening");
+}
+
+bootstrap().catch((err: unknown) => {
+  console.error("API bootstrap failed:", err);
+  process.exit(1);
+});
