@@ -31,6 +31,18 @@ export default tseslint.config(
     }
   },
   {
+    // NestJS emitDecoratorMetadata requires runtime value imports for DI constructor classes.
+    files: [
+      "apps/api/src/**/*.controller.ts",
+      "apps/api/src/**/*.service.ts",
+      "apps/api/src/**/*.repository.ts",
+      "apps/api/src/**/*.guard.ts"
+    ],
+    rules: {
+      "@typescript-eslint/consistent-type-imports": "off"
+    }
+  },
+  {
     files: ["apps/api/src/modules/*/domain/**/*.ts"],
     rules: {
       "no-restricted-imports": [

@@ -106,6 +106,78 @@
         ]
       }
     },
+    "/api/v1/admin/memberships": {
+      "get": {
+        "operationId": "MembershipsController_listMemberships",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List memberships within authorised tenant/platform scope",
+        "tags": [
+          "memberships"
+        ]
+      },
+      "post": {
+        "operationId": "MembershipsController_grantMembership",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrantMembershipDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Grant membership (SoD enforced; self-grant strictly forbidden)",
+        "tags": [
+          "memberships"
+        ]
+      }
+    },
+    "/api/v1/admin/memberships/{id}": {
+      "patch": {
+        "operationId": "MembershipsController_updateMembership",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMembershipDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update membership role or revoke status (DB trigger guarded)",
+        "tags": [
+          "memberships"
+        ]
+      }
+    },
     "/api/v1/ops/tenants": {
       "get": {
         "operationId": "OpsTenantsController_listTenants",
@@ -195,12 +267,22 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrgUnitDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
           }
         },
-        "summary": "Rename or archive org hierarchy unit",
+        "summary": "Rename or archive org hierarchy unit (optimistic locking)",
         "tags": [
           "institution"
         ]
@@ -258,16 +340,20 @@
             }
           },
           {
-            "name": "correlationId",
-            "required": false,
-            "in": "query",
-            "schema": {}
-          },
-          {
             "name": "cursor",
             "required": false,
             "in": "query",
-            "schema": {}
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "correlationId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -305,7 +391,7 @@
             "description": ""
           }
         },
-        "summary": "Readiness probe (reports service status without leaking internals)",
+        "summary": "Readiness probe verifying PostgreSQL connectivity without leaking internals",
         "tags": [
           "health"
         ]
@@ -334,7 +420,7 @@
         "properties": {
           "email": {
             "type": "string",
-            "example": "syn.admin@example.invalid"
+            "example": "syn.admin.a@example.invalid"
           },
           "password": {
             "type": "string",
@@ -368,6 +454,51 @@
         },
         "required": [
           "membershipId"
+        ]
+      },
+      "GrantMembershipDto": {
+        "type": "object",
+        "properties": {
+          "targetUserId": {
+            "type": "string",
+            "example": "01950000-0000-7000-8000-000000000101"
+          },
+          "targetTenantId": {
+            "type": "object",
+            "example": "01950000-0000-7000-8000-000000000001",
+            "nullable": true
+          },
+          "targetRole": {
+            "type": "string",
+            "example": "UNI_FINANCE_OBSERVER"
+          }
+        },
+        "required": [
+          "targetUserId",
+          "targetTenantId",
+          "targetRole"
+        ]
+      },
+      "UpdateMembershipDto": {
+        "type": "object",
+        "properties": {
+          "roleCode": {
+            "type": "string",
+            "example": "UNI_FINANCE_OBSERVER"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "revoked",
+              "suspended"
+            ],
+            "default": "active"
+          }
+        },
+        "required": [
+          "roleCode",
+          "status"
         ]
       },
       "CreateTenantDto": {
@@ -419,6 +550,29 @@
           "name"
         ]
       },
+      "UpdateOrgUnitDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Updated Campus Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "expectedVersion": {
+            "type": "number",
+            "example": 1
+          }
+        },
+        "required": [
+          "expectedVersion"
+        ]
+      },
       "TenantConfigDto": {
         "type": "object",
         "properties": {
@@ -426,6 +580,10 @@
             "type": "number",
             "example": 5,
             "minimum": 5
+          },
+          "allowComplementarySuppression": {
+            "type": "boolean",
+            "example": true
           }
         },
         "required": [

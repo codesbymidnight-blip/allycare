@@ -1,6 +1,7 @@
+import { realpathSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { Pool } from "pg";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -49,15 +50,29 @@ export async function runMigrations(migratorUrl: string): Promise<string[]> {
   return applied;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+function isExecutedDirectly(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    return false;
+  }
+}
+
+if (isExecutedDirectly()) {
   const url = process.env.DATABASE_MIGRATOR_URL;
   if (!url) {
-    console.error("DATABASE_MIGRATOR_URL is required to run migrations.");
+    console.error("ERROR: DATABASE_MIGRATOR_URL is required to run migrations.");
     process.exit(1);
   }
   runMigrations(url)
     .then((list) => {
-      console.log(`Applied ${list.length} migration(s):`, list);
+      if (list.length === 0) {
+        console.log("Database migrations up to date (0 new migrations applied).");
+      } else {
+        console.log(`Applied ${list.length} migration(s): ${list.join(", ")}`);
+      }
     })
     .catch((err: unknown) => {
       console.error("Migration failed:", err);

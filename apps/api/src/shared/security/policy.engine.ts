@@ -1,6 +1,13 @@
 import { ERROR_CODES, ROLE_POLICY_METADATA, type RoleCode } from "@ap-care/shared";
 import { DomainError, forbiddenError, notFoundAntiEnumError } from "../errors/domain-error.js";
 
+export interface BreakGlassGrantContext {
+  readonly grantId: string;
+  readonly expiresAtMs: number;
+  readonly targetTenantId: string;
+  readonly targetResourceId: string;
+}
+
 export interface SessionActor {
   readonly userId: string;
   readonly role: RoleCode;
@@ -8,6 +15,7 @@ export interface SessionActor {
   readonly providerLabId: string | null;
   readonly mfaVerified: boolean;
   readonly hasActiveBreakGlass?: boolean;
+  readonly breakGlassGrant?: BreakGlassGrantContext;
 }
 
 export type PolicyAction =
@@ -17,9 +25,20 @@ export type PolicyAction =
   | "org_unit:write"
   | "tenant_config:read"
   | "tenant_config:write"
+  | "membership:read"
+  | "membership:manage"
   | "audit_log:read"
   | "role:grant_clinical_viewer"
   | "clinical_result:read_raw";
+
+const PLATFORM_WIDE_ROLES = new Set<RoleCode>([
+  "OPS_SUPPORT",
+  "OPS_ONBOARDING",
+  "OPS_FINANCE",
+  "OPS_SUPER_ADMIN",
+  "QA_AUDITOR",
+  "SYSTEM_WORKER"
+]);
 
 /**
  * Deny-by-default RBAC + ABAC Policy Engine (SEC-006, ADR-007).
@@ -49,10 +68,17 @@ export class PolicyEngine {
   }
 
   /**
-   * Never trust client-supplied tenant_id! Reject mismatches with HTTP 403.
+   * Never trust client-supplied tenant_id! Reject mismatches AND missing
+   * active tenant context for non-platform roles with HTTP 403 (F-07a).
    */
   assertTenantContextMatch(actor: SessionActor, clientSuppliedTenantId?: string | null): void {
-    if (clientSuppliedTenantId && actor.activeTenantId && clientSuppliedTenantId !== actor.activeTenantId) {
+    if (!PLATFORM_WIDE_ROLES.has(actor.role) && !actor.activeTenantId) {
+      throw forbiddenError(
+        ERROR_CODES.ERR_TENANT_MISMATCH,
+        "Authenticated session does not hold an active institution tenant context."
+      );
+    }
+    if (clientSuppliedTenantId && !PLATFORM_WIDE_ROLES.has(actor.role) && clientSuppliedTenantId !== actor.activeTenantId) {
       throw forbiddenError(
         ERROR_CODES.ERR_TENANT_MISMATCH,
         "Submitted tenant context does not match authenticated session."
@@ -69,10 +95,37 @@ export class PolicyEngine {
     }
   }
 
+  private hasValidBreakGlass(
+    actor: SessionActor,
+    context?: {
+      readonly targetTenantId?: string | undefined;
+      readonly targetResourceId?: string | undefined;
+      readonly nowMs?: number | undefined;
+    }
+  ): boolean {
+    if (actor.breakGlassGrant) {
+      const nowMs = context?.nowMs ?? Date.now();
+      if (actor.breakGlassGrant.expiresAtMs <= nowMs) return false;
+      if (context?.targetTenantId && actor.breakGlassGrant.targetTenantId !== context.targetTenantId) return false;
+      if (context?.targetResourceId && actor.breakGlassGrant.targetResourceId !== context.targetResourceId) return false;
+      return true;
+    }
+    return false;
+  }
+
   assertCan(
     actor: SessionActor,
     action: PolicyAction,
-    context?: { readonly targetUserId?: string; readonly targetRole?: RoleCode; readonly documentPurpose?: string }
+    context?: {
+      readonly targetUserId?: string;
+      readonly targetTenantId?: string | null;
+      readonly targetRole?: RoleCode;
+      readonly targetResourceId?: string;
+      readonly resourceStudentUserId?: string;
+      readonly resourceLabId?: string | null;
+      readonly documentPurpose?: string;
+      readonly nowMs?: number;
+    }
   ): void {
     this.assertMfaSatisfied(actor);
 
@@ -94,6 +147,9 @@ export class PolicyEngine {
 
       case "org_unit:read":
       case "tenant_config:read":
+        if (!actor.activeTenantId && !PLATFORM_WIDE_ROLES.has(actor.role)) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
         if (
           actor.role === "UNI_PROG_ADMIN" ||
           actor.role === "UNI_FINANCE_OBSERVER" ||
@@ -108,17 +164,80 @@ export class PolicyEngine {
 
       case "org_unit:write":
       case "tenant_config:write":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
         if (actor.role === "UNI_PROG_ADMIN" || actor.role === "OPS_ONBOARDING" || actor.role === "OPS_SUPER_ADMIN") {
           return;
         }
         throw forbiddenError();
+
+      case "membership:read":
+        if (
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "OPS_ONBOARDING" ||
+          actor.role === "OPS_SUPPORT" ||
+          actor.role === "QA_AUDITOR" ||
+          (actor.role === "UNI_PROG_ADMIN" && Boolean(actor.activeTenantId))
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "membership:manage": {
+        if (context?.targetUserId && context.targetUserId === actor.userId) {
+          throw forbiddenError(
+            ERROR_CODES.ERR_SELF_GRANT_FORBIDDEN,
+            "You cannot grant or escalate memberships on your own account."
+          );
+        }
+        const targetRole = context?.targetRole;
+        const privilegedRoles: ReadonlySet<RoleCode> = new Set([
+          "OPS_SUPER_ADMIN",
+          "UNI_CLINICAL_AUTH_VIEWER",
+          "QA_AUDITOR",
+          "LAB_DIRECTOR_AUTH",
+          "SYSTEM_WORKER"
+        ]);
+        if (actor.role === "OPS_SUPER_ADMIN") return;
+        if (actor.role === "OPS_ONBOARDING") {
+          if (targetRole && privilegedRoles.has(targetRole)) {
+            throw forbiddenError(
+              ERROR_CODES.ERR_ACCESS_DENIED,
+              "Only OPS_SUPER_ADMIN may assign this privileged role."
+            );
+          }
+          return;
+        }
+        if (actor.role === "UNI_PROG_ADMIN") {
+          if (
+            !actor.activeTenantId ||
+            (context?.targetTenantId !== undefined && context.targetTenantId !== actor.activeTenantId)
+          ) {
+            throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Cannot manage memberships outside active tenant.");
+          }
+          if (
+            targetRole &&
+            targetRole !== "STUDENT" &&
+            targetRole !== "UNI_FINANCE_OBSERVER" &&
+            targetRole !== "UNI_PROG_ADMIN"
+          ) {
+            throw forbiddenError(
+              ERROR_CODES.ERR_ACCESS_DENIED,
+              "UNI_PROG_ADMIN cannot assign elevated clinical or platform roles."
+            );
+          }
+          return;
+        }
+        throw forbiddenError();
+      }
 
       case "audit_log:read":
         if (actor.role === "QA_AUDITOR" || actor.role === "OPS_SUPER_ADMIN") return;
         throw forbiddenError();
 
       case "role:grant_clinical_viewer":
-        // Segregation of Duties: UNI_PROG_ADMIN cannot self-grant elevated clinical access!
+        // Segregation of Duties: nobody may self-grant elevated clinical access!
         if (context?.targetUserId && context.targetUserId === actor.userId) {
           throw forbiddenError(
             ERROR_CODES.ERR_SELF_GRANT_FORBIDDEN,
@@ -130,16 +249,23 @@ export class PolicyEngine {
 
       case "clinical_result:read_raw":
         // AP Care Ops has ZERO blanket clinical access (FR-055)!
+        // Requires structured, unexpired, resource-scoped break-glass grant (F-07b).
         if (
           actor.role === "OPS_SUPPORT" ||
           actor.role === "OPS_ONBOARDING" ||
           actor.role === "OPS_FINANCE" ||
           actor.role === "OPS_SUPER_ADMIN"
         ) {
-          if (actor.hasActiveBreakGlass) return;
+          if (this.hasValidBreakGlass(actor, {
+            targetTenantId: context?.targetTenantId ?? undefined,
+            targetResourceId: context?.targetResourceId,
+            nowMs: context?.nowMs
+          })) {
+            return;
+          }
           throw forbiddenError(
             ERROR_CODES.ERR_ACCESS_DENIED,
-            "Internal operations staff do not have blanket clinical record access. Use an approved break-glass request."
+            "Internal operations staff do not have blanket clinical record access. Use an approved, unexpired break-glass grant."
           );
         }
         if (actor.role === "UNI_PROG_ADMIN" || actor.role === "UNI_FINANCE_OBSERVER") {
@@ -157,7 +283,16 @@ export class PolicyEngine {
           }
           return;
         }
-        if (actor.role === "LAB_SCIENTIST_MLS" || actor.role === "LAB_DIRECTOR_AUTH" || actor.role === "STUDENT") {
+        if (actor.role === "STUDENT") {
+          if (context?.resourceStudentUserId && context.resourceStudentUserId !== actor.userId) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        if (actor.role === "LAB_SCIENTIST_MLS" || actor.role === "LAB_DIRECTOR_AUTH") {
+          if (context?.resourceLabId !== undefined && (!actor.providerLabId || context.resourceLabId !== actor.providerLabId)) {
+            throw notFoundAntiEnumError();
+          }
           return;
         }
         throw forbiddenError();

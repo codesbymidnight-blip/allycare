@@ -2,7 +2,7 @@ name: AP Care CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, phase-1b-security-remediation]
   pull_request:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   quality-and-security:
-    name: Lint, Typecheck, Tests, RLS, OpenAPI & Build
+    name: Migrate, Seed, Live RLS, Tests, Lint, Typecheck, OpenAPI & Build
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -40,19 +40,21 @@ jobs:
       APP_ENV: test
       NODE_ENV: test
       APP_BRAND_NAME: AP Care
-      DATABASE_MIGRATOR_URL: postgresql://ally_migrator:synthetic_migrator_pw_change_me@localhost:5432/ap_care_test
-      DATABASE_URL: postgresql://ally_app_rw:synthetic_app_pw_change_me@localhost:5432/ap_care_test
-      REDIS_URL: redis://localhost:6379
+      REQUIRE_DB_TESTS: "true"
+      DATABASE_SUPERUSER_URL: postgresql://postgres:synthetic_root_ci_pw@127.0.0.1:5432/ap_care_test
+      DATABASE_MIGRATOR_URL: postgresql://ally_migrator:synthetic_migrator_pw_change_me@127.0.0.1:5432/ap_care_test
+      DATABASE_URL: postgresql://ally_app_rw:synthetic_app_pw_change_me@127.0.0.1:5432/ap_care_test
+      DATABASE_AUTH_URL: postgresql://ally_auth_svc:synthetic_auth_pw_change_me@127.0.0.1:5432/ap_care_test
+      DATABASE_WORKER_URL: postgresql://ally_worker:synthetic_worker_pw_change_me@127.0.0.1:5432/ap_care_test
+      REDIS_URL: redis://127.0.0.1:6379
       SESSION_SECRET: ci_synthetic_session_secret_do_not_use_in_production_0123456789
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup pnpm 10
+      - name: Setup pnpm (from package.json packageManager)
         uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Setup Node.js 22 LTS
         uses: actions/setup-node@v4
@@ -63,26 +65,38 @@ jobs:
       - name: Install dependencies (frozen)
         run: pnpm install --frozen-lockfile
 
-      - name: Bootstrap PostgreSQL least-privilege roles
-        run: |
-          PGPASSWORD=synthetic_root_ci_pw psql -h localhost -U postgres -d ap_care_test -f infra/docker/postgres/init-roles.sql
+      - name: Wait for PostgreSQL 16 readiness
+        run: pg_isready -h 127.0.0.1 -p 5432 -U postgres -d ap_care_test
 
-      - name: Run SQL migrations (ally_migrator)
+      - name: Bootstrap PostgreSQL least-privilege roles (4 roles, all NOBYPASSRLS)
+        run: |
+          PGPASSWORD=synthetic_root_ci_pw psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U postgres -d ap_care_test -f infra/docker/postgres/init-roles.sql
+
+      - name: Build @ap-care/shared and @ap-care/db for migration & seed CLIs
+        run: pnpm --filter @ap-care/shared build && pnpm --filter @ap-care/db build
+
+      - name: Apply SQL migrations (ally_migrator)
         run: pnpm db:migrate
 
-      - name: Lint & module boundary checks
+      - name: Seed synthetic fixtures under FORCE RLS
+        run: pnpm db:seed:synthetic
+
+      - name: Execute live database RLS, escalation & immutability tests (zero skips)
+        run: pnpm --filter @ap-care/db test
+
+      - name: Run all unit, security, redaction, contract & live API tests
+        run: pnpm test
+
+      - name: Lint & modular-monolith boundary checks
         run: pnpm lint
 
       - name: TypeScript strict typecheck
         run: pnpm typecheck
 
-      - name: Run unit, security, redaction, contract & RLS integration tests
-        run: pnpm test
-
       - name: Verify OpenAPI 3.1 contract drift
         run: pnpm openapi:check
 
-      - name: Build all packages & apps
+      - name: Production build (all packages & apps)
         run: pnpm build
 
       - name: Dependency audit (high/critical)

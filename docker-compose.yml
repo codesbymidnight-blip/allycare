@@ -1,4 +1,6 @@
 # AP Care — Local Development Stack (100% SYNTHETIC DATA ONLY)
+# Default host PostgreSQL port is 55432 to avoid colliding with any host
+# PostgreSQL service bound to port 5432 (override via POSTGRES_HOST_PORT).
 # Optional ClamAV scanner: docker compose --profile security up -d
 services:
   postgres:
@@ -9,7 +11,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: synthetic_root_pw_change_me
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55432}:5432"
     volumes:
       - ap_care_pg_data:/var/lib/postgresql/data
       - ./infra/docker/postgres/init-roles.sql:/docker-entrypoint-initdb.d/00-init-roles.sql:ro
@@ -23,7 +25,7 @@ services:
     image: redis:7-alpine
     container_name: ap-care-redis
     ports:
-      - "6379:6379"
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -38,24 +40,29 @@ services:
       MINIO_ROOT_USER: minio_dev_key
       MINIO_ROOT_PASSWORD: minio_dev_secret_change_me
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     volumes:
       - ap_care_minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
 
   mailpit:
     image: axllent/mailpit:latest
     container_name: ap-care-mailpit
     ports:
-      - "1025:1025"
-      - "8025:8025"
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
   clamav:
     image: clamav/clamav:stable
     container_name: ap-care-clamav
     profiles: ["security"]
     ports:
-      - "3310:3310"
+      - "127.0.0.1:3310:3310"
 
 volumes:
   ap_care_pg_data:

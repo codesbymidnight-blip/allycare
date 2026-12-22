@@ -35,14 +35,26 @@ describe("PolicyEngine (deny-by-default RBAC + ABAC across 13 roles)", () => {
     );
   });
 
-  it("denies Ops blanket clinical result read unless active Break-Glass grant exists (FR-055)", () => {
+  it("denies Ops blanket clinical result read unless active, unexpired, scoped Break-Glass grant exists (FR-055)", () => {
     for (const opsRole of ["OPS_SUPPORT", "OPS_ONBOARDING", "OPS_FINANCE", "OPS_SUPER_ADMIN"] as const) {
-      const opsActor = makeActor({ role: opsRole, mfaVerified: true, hasActiveBreakGlass: false });
-      expect(() => engine.assertCan(opsActor, "clinical_result:read_raw")).toThrowError(
-        expect.objectContaining({ status: 403 })
-      );
-      const opsWithBg = makeActor({ role: opsRole, mfaVerified: true, hasActiveBreakGlass: true });
-      expect(() => engine.assertCan(opsWithBg, "clinical_result:read_raw")).not.toThrow();
+      const opsActor = makeActor({ role: opsRole, mfaVerified: true });
+      expect(() =>
+        engine.assertCan(opsActor, "clinical_result:read_raw", { targetTenantId: tenantA, targetResourceId: "res-1" })
+      ).toThrowError(expect.objectContaining({ status: 403 }));
+
+      const opsWithBg = makeActor({
+        role: opsRole,
+        mfaVerified: true,
+        breakGlassGrant: {
+          grantId: "bg-valid",
+          expiresAtMs: Date.now() + 60_000,
+          targetTenantId: tenantA,
+          targetResourceId: "res-1"
+        }
+      });
+      expect(() =>
+        engine.assertCan(opsWithBg, "clinical_result:read_raw", { targetTenantId: tenantA, targetResourceId: "res-1" })
+      ).not.toThrow();
     }
   });
 

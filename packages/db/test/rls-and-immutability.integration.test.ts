@@ -1,71 +1,422 @@
 import { generateUuidV7 } from "@ap-care/shared";
 import { sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { createDatabasePool, withTenantTransaction } from "../src/index.js";
+import {
+  SYNTHETIC_TENANTS,
+  SYNTHETIC_USERS,
+  createDatabasePool,
+  withAuthServiceTransaction,
+  withTenantTransaction,
+  withWorkerTransaction
+} from "../src/index.js";
 
 /**
- * Integration tests verifying FORCE RLS isolation, pooled SET LOCAL reset,
- * and append-only immutability trigger on `audit_events` (TC-SEC-01/14).
+ * Hardened Phase 1b PostgreSQL FORCE RLS, Privilege Escalation & Immutability Suite.
  *
- * Skips explicitly (never fakes PASS!) when PostgreSQL is unavailable locally
- * (e.g., Docker Desktop daemon stopped). Runs strictly in CI with postgres:16-alpine.
+ * - Fails LOUDLY when REQUIRE_DB_TESTS=true and required DB URLs are missing.
+ * - Asserts non-empty synthetic fixtures BEFORE checking isolation (no vacuous passes!).
+ * - Covers ALL 8 operational tables + schema_migrations + all 4 least-privilege roles.
  */
-const dbUrl = process.env.DATABASE_URL;
-const describeIfDb = dbUrl ? describe : describe.skip;
+const requireDb = process.env.REQUIRE_DB_TESTS === "true";
+const appUrl = process.env.DATABASE_URL;
+const authUrl = process.env.DATABASE_AUTH_URL;
+const workerUrl = process.env.DATABASE_WORKER_URL;
+const migratorUrl = process.env.DATABASE_MIGRATOR_URL;
+const superuserUrl = process.env.DATABASE_SUPERUSER_URL;
 
-describeIfDb("PostgreSQL FORCE RLS & Append-Only Integration (Phase 1)", () => {
-  const conn = createDatabasePool(dbUrl ?? "", 4);
-  const tenantA = "01950000-0000-7000-8000-000000000001";
-  const tenantB = "01950000-0000-7000-8000-000000000002";
+if (requireDb && (!appUrl || !authUrl || !workerUrl || !migratorUrl)) {
+  throw new Error(
+    "REQUIRE_DB_TESTS=true requires DATABASE_URL, DATABASE_AUTH_URL, DATABASE_WORKER_URL, and DATABASE_MIGRATOR_URL."
+  );
+}
+
+const describeIfDb = appUrl && authUrl && workerUrl && migratorUrl ? describe : describe.skip;
+
+/**
+ * drizzle-orm 0.45+ wraps PostgreSQL errors inside `DrizzleQueryError.cause`.
+ * Walk the error/cause chain so assertions strictly verify the real PG error message.
+ */
+async function expectPgReject(promise: Promise<unknown>, pattern: RegExp): Promise<void> {
+  let caught: unknown;
+  try {
+    await promise;
+  } catch (err) {
+    caught = err;
+  }
+  expect(caught, `Expected query to reject matching ${pattern}`).toBeDefined();
+  const messages: string[] = [];
+  let cursor: unknown = caught;
+  for (let i = 0; i < 5 && cursor; i++) {
+    if (cursor instanceof Error) {
+      messages.push(cursor.message);
+      cursor = (cursor as { cause?: unknown }).cause;
+    } else {
+      messages.push(String(cursor));
+      break;
+    }
+  }
+  expect(messages.join("\n")).toMatch(pattern);
+}
+
+describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (Phase 1b)", () => {
+  const appConn = createDatabasePool(appUrl ?? "", 4);
+  const authConn = createDatabasePool(authUrl ?? "", 2);
+  const workerConn = createDatabasePool(workerUrl ?? "", 2);
+  const migConn = createDatabasePool(migratorUrl ?? "", 2);
+  const suConn = superuserUrl ? createDatabasePool(superuserUrl, 1) : null;
+
+  const tenantA = SYNTHETIC_TENANTS.A.id;
+  const tenantB = SYNTHETIC_TENANTS.B.id;
+  const studentA = SYNTHETIC_USERS.find((u) => u.email === "syn.student.a@example.invalid")!;
+  const studentB = SYNTHETIC_USERS.find((u) => u.email === "syn.student.b@example.invalid")!;
+  const adminA = SYNTHETIC_USERS.find((u) => u.email === "syn.admin.a@example.invalid")!;
+  const opsAdmin = SYNTHETIC_USERS.find((u) => u.email === "syn.ops.admin@example.invalid")!;
+  const qaAuditor = SYNTHETIC_USERS.find((u) => u.email === "syn.qa.auditor@example.invalid")!;
 
   afterAll(async () => {
-    await conn.close();
+    await Promise.all([
+      appConn.close(),
+      authConn.close(),
+      workerConn.close(),
+      migConn.close(),
+      suConn?.close()
+    ]);
   });
 
-  it("isolates tenant_configs across tenants and fails closed when tenant_id is unset", async () => {
-    const rowsA = await withTenantTransaction(conn, { tenantId: tenantA, role: "UNI_PROG_ADMIN" }, (tx) =>
-      tx.execute(sql`SELECT tenant_id FROM tenant_configs`)
+  it("verifies non-empty synthetic fixtures exist for both tenants", async () => {
+    const tenantsRows = await withTenantTransaction(
+      appConn,
+      { role: "OPS_SUPER_ADMIN", userId: opsAdmin.id },
+      (tx) => tx.execute(sql`SELECT id, code FROM tenants ORDER BY code`)
     );
-    expect(rowsA.rows.every((r) => r.tenant_id === tenantA)).toBe(true);
+    expect(tenantsRows.rows.length).toBeGreaterThanOrEqual(2);
+    expect(tenantsRows.rows.map((r) => r.code)).toContain("TEN-SYN-A");
+    expect(tenantsRows.rows.map((r) => r.code)).toContain("TEN-SYN-B");
 
-    const rowsUnset = await withTenantTransaction(conn, { tenantId: null, role: "UNI_PROG_ADMIN" }, (tx) =>
-      tx.execute(sql`SELECT tenant_id FROM tenant_configs`)
-    );
-    expect(rowsUnset.rows).toHaveLength(0);
+    for (const [tid, expectedCode] of [
+      [tenantA, "MAIN-SYN-A"],
+      [tenantB, "MAIN-SYN-B"]
+    ] as const) {
+      const cfg = await withTenantTransaction(appConn, { tenantId: tid, role: "UNI_PROG_ADMIN", userId: adminA.id }, (tx) =>
+        tx.execute(sql`SELECT tenant_id, suppression_floor_k FROM tenant_configs`)
+      );
+      expect(cfg.rows.length).toBeGreaterThanOrEqual(1);
+      expect(cfg.rows.every((r) => r.tenant_id === tid)).toBe(true);
 
-    const rowsB = await withTenantTransaction(conn, { tenantId: tenantB, role: "UNI_PROG_ADMIN" }, (tx) =>
-      tx.execute(sql`SELECT tenant_id FROM tenant_configs`)
-    );
-    expect(rowsB.rows.every((r) => r.tenant_id === tenantB)).toBe(true);
+      const units = await withTenantTransaction(appConn, { tenantId: tid, role: "UNI_PROG_ADMIN", userId: adminA.id }, (tx) =>
+        tx.execute(sql`SELECT tenant_id, code FROM institution_org_units`)
+      );
+      expect(units.rows.length).toBeGreaterThanOrEqual(1);
+      expect(units.rows.some((r) => r.code === expectedCode)).toBe(true);
+      expect(units.rows.every((r) => r.tenant_id === tid)).toBe(true);
+    }
   });
 
-  it("blocks UPDATE and DELETE on immutable audit_events", async () => {
+  it("fails closed when tenant/user/role context is missing or empty across all 8 tables", async () => {
+    const tables = [
+      "tenants",
+      "institution_org_units",
+      "tenant_configs",
+      "users",
+      "auth_sessions",
+      "tenant_memberships",
+      "audit_events",
+      "outbox_events"
+    ];
+    for (const table of tables) {
+      const res = await withTenantTransaction(appConn, { tenantId: "", userId: "", role: "STUDENT" }, (tx) =>
+        tx.execute(sql.raw(`SELECT count(*)::int AS cnt FROM ${table}`))
+      );
+      expect(Number(res.rows[0]?.cnt)).toBe(0);
+    }
+
+    await expect(
+      withTenantTransaction(appConn, { tenantId: null, role: "UNI_PROG_ADMIN" }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO institution_org_units (id, tenant_id, unit_type, code, name)
+          VALUES (${generateUuidV7()}, ${tenantA}, 'campus', 'NO-CTX-FAIL', 'Should Fail')
+        `)
+      )
+    ).rejects.toThrow();
+  });
+
+  it("blocks cross-tenant SELECT, INSERT, UPDATE and resets SET LOCAL on pooled reuse", async () => {
+    const first = await withTenantTransaction(appConn, { tenantId: tenantA, role: "UNI_PROG_ADMIN", userId: adminA.id }, (tx) =>
+      tx.execute(sql`SELECT code FROM institution_org_units`)
+    );
+    expect(first.rows.map((r) => r.code)).toContain("MAIN-SYN-A");
+    expect(first.rows.map((r) => r.code)).not.toContain("MAIN-SYN-B");
+
+    const empty = await withTenantTransaction(appConn, { tenantId: "", role: "UNI_PROG_ADMIN" }, (tx) =>
+      tx.execute(sql`SELECT code FROM institution_org_units`)
+    );
+    expect(empty.rows).toHaveLength(0);
+
+    const crossSelect = await withTenantTransaction(appConn, { tenantId: tenantA, role: "UNI_PROG_ADMIN", userId: adminA.id }, (tx) =>
+      tx.execute(sql`SELECT * FROM institution_org_units WHERE tenant_id = ${tenantB}`)
+    );
+    expect(crossSelect.rows).toHaveLength(0);
+
+    const crossUpdate = await withTenantTransaction(appConn, { tenantId: tenantA, role: "UNI_PROG_ADMIN", userId: adminA.id }, (tx) =>
+      tx.execute(sql`UPDATE institution_org_units SET name = 'TAMPERED' WHERE tenant_id = ${tenantB}`)
+    );
+    expect(crossUpdate.rowCount ?? 0).toBe(0);
+
+    await expect(
+      withTenantTransaction(appConn, { tenantId: tenantA, role: "UNI_PROG_ADMIN", userId: adminA.id }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO institution_org_units (id, tenant_id, unit_type, code, name)
+          VALUES (${generateUuidV7()}, ${tenantB}, 'campus', 'CROSS-INJECT', 'Should Fail')
+        `)
+      )
+    ).rejects.toThrow();
+
+    await expect(
+      withTenantTransaction(appConn, { tenantId: tenantA, role: "UNI_PROG_ADMIN", userId: adminA.id }, (tx) =>
+        tx.execute(sql`UPDATE institution_org_units SET tenant_id = ${tenantB} WHERE tenant_id = ${tenantA}`)
+      )
+    ).rejects.toThrow();
+
+    // DELETE revoked completely on runtime role
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, role: "OPS_SUPER_ADMIN", userId: opsAdmin.id }, (tx) =>
+        tx.execute(sql`DELETE FROM institution_org_units WHERE tenant_id = ${tenantA}`)
+      ),
+      /permission denied/i
+    );
+  });
+
+  it("blocks STUDENT from self-escalating roles, reading peers, or reading audit/users/tenants/sessions (P0)", async () => {
+    // 1. STUDENT sees ONLY their own membership row
+    const studentMems = await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: studentA.id, role: "STUDENT" },
+      (tx) => tx.execute(sql`SELECT user_id, role_code FROM tenant_memberships`)
+    );
+    expect(studentMems.rows.length).toBeGreaterThanOrEqual(1);
+    expect(studentMems.rows.every((r) => r.user_id === studentA.id)).toBe(true);
+
+    // 2. STUDENT CANNOT self-escalate own role_code (RLS USING hides row from UPDATE -> 0 rows OR trigger throws!)
+    let escalationRowCount = 0;
+    let escalationThrew = false;
+    try {
+      const updateRes = await withTenantTransaction(
+        appConn,
+        { tenantId: tenantA, userId: studentA.id, role: "STUDENT" },
+        (tx) =>
+          tx.execute(sql`
+            UPDATE tenant_memberships
+            SET role_code = 'UNI_PROG_ADMIN'
+            WHERE user_id = ${studentA.id} AND tenant_id = ${tenantA}
+          `)
+      );
+      escalationRowCount = updateRes.rowCount ?? 0;
+    } catch {
+      escalationThrew = true;
+    }
+    expect(escalationThrew || escalationRowCount === 0).toBe(true);
+
+    // Confirm student is STILL STUDENT
+    const stillStudent = await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: studentA.id, role: "STUDENT" },
+      (tx) => tx.execute(sql`SELECT role_code FROM tenant_memberships WHERE user_id = ${studentA.id}`)
+    );
+    expect(stillStudent.rows[0]?.role_code).toBe("STUDENT");
+
+    // 3. STUDENT CANNOT insert membership for self or another user
+    await expect(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: studentA.id, role: "STUDENT" }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO tenant_memberships (id, user_id, tenant_id, role_code, status)
+          VALUES (${generateUuidV7()}, ${studentB.id}, ${tenantA}, 'UNI_PROG_ADMIN', 'active')
+        `)
+      )
+    ).rejects.toThrow();
+
+    // 4. STUDENT sees ONLY own user record & ONLY own active tenant
+    const visibleUsers = await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: studentA.id, role: "STUDENT" },
+      (tx) => tx.execute(sql`SELECT id FROM users`)
+    );
+    expect(visibleUsers.rows).toHaveLength(1);
+    expect(visibleUsers.rows[0]?.id).toBe(studentA.id);
+
+    const visibleTenants = await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: studentA.id, role: "STUDENT" },
+      (tx) => tx.execute(sql`SELECT id FROM tenants`)
+    );
+    expect(visibleTenants.rows).toHaveLength(1);
+    expect(visibleTenants.rows[0]?.id).toBe(tenantA);
+
+    // 5. STUDENT CANNOT read audit_events (0 rows, even inside own tenant!)
+    const auditId = generateUuidV7();
+    await withTenantTransaction(appConn, { tenantId: tenantA, userId: adminA.id, role: "UNI_PROG_ADMIN" }, (tx) =>
+      tx.execute(sql`
+        INSERT INTO audit_events (id, tenant_id, actor_user_id, actor_role, action, resource_type, correlation_id)
+        VALUES (${auditId}, ${tenantA}, ${adminA.id}, 'UNI_PROG_ADMIN', 'TEST_SEC_PROBE', 'tenant', ${generateUuidV7()})
+      `)
+    );
+    const studentAudit = await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: studentA.id, role: "STUDENT" },
+      (tx) => tx.execute(sql`SELECT id FROM audit_events`)
+    );
+    expect(studentAudit.rows).toHaveLength(0);
+
+    // 6. QA_AUDITOR CAN read audit_events
+    const qaAudit = await withTenantTransaction(
+      appConn,
+      { tenantId: null, userId: qaAuditor.id, role: "QA_AUDITOR" },
+      (tx) => tx.execute(sql`SELECT id FROM audit_events WHERE id = ${auditId}`)
+    );
+    expect(qaAudit.rows).toHaveLength(1);
+  });
+
+  it("enforces SoD on UNI_PROG_ADMIN self-grant while allowing legitimate OPS_SUPER_ADMIN grant", async () => {
+    // UNI_PROG_ADMIN cannot self-grant UNI_CLINICAL_AUTH_VIEWER
+    await expect(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: adminA.id, role: "UNI_PROG_ADMIN" }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO tenant_memberships (id, user_id, tenant_id, role_code, status)
+          VALUES (${generateUuidV7()}, ${adminA.id}, ${tenantA}, 'UNI_CLINICAL_AUTH_VIEWER', 'active')
+        `)
+      )
+    ).rejects.toThrow();
+
+    // Legitimate OPS_SUPER_ADMIN grant to ANOTHER user succeeds and rolls back cleanly inside test
+    const memId = generateUuidV7();
+    await expect(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "OPS_SUPER_ADMIN" }, async (tx) => {
+        await tx.execute(sql`
+          INSERT INTO tenant_memberships (id, user_id, tenant_id, role_code, status, granted_by_user_id)
+          VALUES (${memId}, ${studentA.id}, ${tenantA}, 'UNI_FINANCE_OBSERVER', 'active', ${opsAdmin.id})
+        `);
+        // Clean up by aborting test tx so fixture stays deterministic!
+        throw new Error("ROLLBACK_LEGIT_GRANT_TEST");
+      })
+    ).rejects.toThrow("ROLLBACK_LEGIT_GRANT_TEST");
+  });
+
+  it("enforces audit_events and outbox_events immutability", async () => {
     const eventId = generateUuidV7();
+    const outboxId = generateUuidV7();
     const corrId = generateUuidV7();
 
-    await withTenantTransaction(conn, { tenantId: tenantA, role: "SYSTEM_WORKER" }, async (tx) => {
+    await withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "OPS_SUPER_ADMIN" }, async (tx) => {
       await tx.execute(sql`
-        INSERT INTO audit_events (id, tenant_id, actor_role, action, resource_type, correlation_id)
-        VALUES (${eventId}, ${tenantA}, 'SYSTEM_WORKER', 'TEST_EVENT', 'tenant', ${corrId})
+        INSERT INTO audit_events (id, tenant_id, actor_user_id, actor_role, action, resource_type, correlation_id)
+        VALUES (${eventId}, ${tenantA}, ${opsAdmin.id}, 'OPS_SUPER_ADMIN', 'IMMUT_TEST', 'tenant', ${corrId})
+      `);
+      await tx.execute(sql`
+        INSERT INTO outbox_events (id, tenant_id, event_type, aggregate_type, aggregate_id, correlation_id, payload_json)
+        VALUES (${outboxId}, ${tenantA}, 'tenant.test', 'tenant', ${tenantA}, ${corrId}, '{}'::jsonb)
       `);
     });
 
-    await expect(
-      withTenantTransaction(conn, { tenantId: tenantA, role: "SYSTEM_WORKER" }, (tx) =>
+    // Runtime role CANNOT UPDATE/DELETE audit_events or UPDATE outbox_events
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "OPS_SUPER_ADMIN" }, (tx) =>
         tx.execute(sql`UPDATE audit_events SET action = 'TAMPERED' WHERE id = ${eventId}`)
-      )
-    ).rejects.toThrow();
+      ),
+      /permission denied/i
+    );
 
-    await expect(
-      withTenantTransaction(conn, { tenantId: tenantA, role: "SYSTEM_WORKER" }, (tx) =>
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "OPS_SUPER_ADMIN" }, (tx) =>
         tx.execute(sql`DELETE FROM audit_events WHERE id = ${eventId}`)
+      ),
+      /permission denied/i
+    );
+
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "OPS_SUPER_ADMIN" }, (tx) =>
+        tx.execute(sql`UPDATE outbox_events SET payload_json = '{"tampered":true}'::jsonb WHERE id = ${outboxId}`)
+      ),
+      /permission denied/i
+    );
+
+    // Worker role CAN advance outbox status, CANNOT mutate payload_json!
+    await expect(
+      withWorkerTransaction(workerConn, (tx) =>
+        tx.execute(sql`UPDATE outbox_events SET status = 'published', published_at_utc = now() WHERE id = ${outboxId}`)
       )
-    ).rejects.toThrow();
+    ).resolves.toBeDefined();
+
+    await expectPgReject(
+      withWorkerTransaction(workerConn, (tx) =>
+        tx.execute(sql`UPDATE outbox_events SET payload_json = '{"tampered":true}'::jsonb WHERE id = ${outboxId}`)
+      ),
+      /IMMUTABLE_RECORD/i
+    );
+
+    // Superuser trigger test proves trg_audit_events_immutable fires even bypassing RLS!
+    if (suConn) {
+      await expectPgReject(
+        suConn.db.execute(sql`UPDATE audit_events SET action = 'TAMPERED' WHERE id = ${eventId}`),
+        /IMMUTABLE_RECORD/i
+      );
+      await expectPgReject(
+        suConn.db.execute(sql`DELETE FROM audit_events WHERE id = ${eventId}`),
+        /IMMUTABLE_RECORD/i
+      );
+    }
+  });
+
+  it("enforces strict role separation across all 4 DB roles and FORCE RLS on all 8 operational tables", async () => {
+    const roles = await migConn.db.execute(sql`
+      SELECT rolname, rolsuper, rolcreatedb, rolcreaterole, rolbypassrls
+      FROM pg_roles
+      WHERE rolname IN ('ally_migrator', 'ally_app_rw', 'ally_auth_svc', 'ally_worker')
+      ORDER BY rolname
+    `);
+    expect(roles.rows).toHaveLength(4);
+    for (const r of roles.rows) {
+      expect(r.rolsuper).toBe(false);
+      expect(r.rolcreatedb).toBe(false);
+      expect(r.rolcreaterole).toBe(false);
+      expect(r.rolbypassrls).toBe(false);
+    }
+
+    const rlsTables = await migConn.db.execute(sql`
+      SELECT c.relname AS table_name, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS force_rls
+      FROM pg_class c
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname <> 'schema_migrations'
+      ORDER BY c.relname
+    `);
+    expect(rlsTables.rows).toHaveLength(8);
+    for (const row of rlsTables.rows) {
+      expect(row.rls_enabled).toBe(true);
+      expect(row.force_rls).toBe(true);
+    }
+
+    // Narrow auth role CANNOT query tenant_configs, institution_org_units, or schema_migrations!
+    await expectPgReject(
+      withAuthServiceTransaction(authConn, {}, (tx) => tx.execute(sql`SELECT 1 FROM tenant_configs`)),
+      /permission denied/i
+    );
+    await expectPgReject(
+      withAuthServiceTransaction(authConn, {}, (tx) => tx.execute(sql`SELECT 1 FROM institution_org_units`)),
+      /permission denied/i
+    );
+    await expectPgReject(
+      withTenantTransaction(appConn, { role: "OPS_SUPER_ADMIN" }, (tx) => tx.execute(sql`SELECT 1 FROM schema_migrations`)),
+      /permission denied/i
+    );
+    await expectPgReject(
+      withWorkerTransaction(workerConn, (tx) => tx.execute(sql`SELECT 1 FROM users`)),
+      /permission denied/i
+    );
   });
 });
 
 describe("SQL migration & safety guard static checks (always-on)", () => {
   it("exports tx-runner enforcing transaction-scoped context", () => {
     expect(typeof withTenantTransaction).toBe("function");
+    expect(typeof withAuthServiceTransaction).toBe("function");
+    expect(typeof withWorkerTransaction).toBe("function");
   });
 });

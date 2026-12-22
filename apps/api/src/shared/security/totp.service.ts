@@ -40,6 +40,7 @@ function base32Decode(input: string): Buffer {
 
 /**
  * Zero-dependency RFC 6238 TOTP MFA service (SHA-1, 6 digits, 30s step).
+ * Includes single-use step matching to prevent replay within the skew window (F-08).
  */
 export class TotpService {
   generateSecret(): string {
@@ -62,16 +63,29 @@ export class TotpService {
     return (code % 1_000_000).toString().padStart(6, "0");
   }
 
-  verifyCode(secret: string, submittedCode: string, atMs: number = Date.now(), windowSteps = 1): boolean {
-    if (!/^\d{6}$/.test(submittedCode)) return false;
+  verifyCodeWithStep(
+    secret: string,
+    submittedCode: string,
+    atMs: number = Date.now(),
+    windowSteps = 1,
+    stepSeconds = 30
+  ): { readonly valid: true; readonly matchedStep: number } | { readonly valid: false } {
+    if (!/^\d{6}$/.test(submittedCode)) return { valid: false };
     const submittedBuf = Buffer.from(submittedCode, "utf8");
+    const baseStep = Math.floor(atMs / 1000 / stepSeconds);
+
     for (let offset = -windowSteps; offset <= windowSteps; offset++) {
-      const candidate = this.generateCode(secret, atMs + offset * 30_000);
+      const step = baseStep + offset;
+      const candidate = this.generateCode(secret, step * stepSeconds * 1000, stepSeconds);
       if (timingSafeEqual(Buffer.from(candidate, "utf8"), submittedBuf)) {
-        return true;
+        return { valid: true, matchedStep: step };
       }
     }
-    return false;
+    return { valid: false };
+  }
+
+  verifyCode(secret: string, submittedCode: string, atMs: number = Date.now(), windowSteps = 1): boolean {
+    return this.verifyCodeWithStep(secret, submittedCode, atMs, windowSteps).valid;
   }
 
   hashToken(rawToken: string): string {
