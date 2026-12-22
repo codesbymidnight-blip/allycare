@@ -57,7 +57,7 @@ const envSchema = z
         const lower = val.toLowerCase();
         if (UNSAFE_PROD_MARKERS.some((marker) => lower.includes(marker))) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             path: [key],
             message: `${key} MUST NOT use a default or synthetic placeholder value in production.`
           });
