@@ -1,34 +1,40 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { StatusChip } from "@/components/status-chip";
+import { WorkspaceBootstrapView } from "@/components/workspace-bootstrap-view";
+import { WorkspaceShell } from "@/components/workspace-shell";
 
-export const metadata: Metadata = {
-  title: "Quality & Audit Workspace — AP Care"
-};
+const QA_PANELS = [
+  { title: "MLSCN Provider Verification", detail: "Dual-control verification of facility licences, EQA certificates, and confirmatory accreditation.", badge: "M05" },
+  { title: "Quality Incidents & CAPA", detail: "Owner != Verifier separation of duties enforced at both API and PostgreSQL trigger layers.", badge: "FR-054" },
+  { title: "Break-Glass Approvals", detail: "Review time-bounded emergency clinical access requests from Operations (Checker != Requester).", badge: "FR-055" },
+  { title: "Immutable Audit Trail", detail: "Append-only security, access, clinical release, and financial audit evidence.", badge: "M12" }
+] as const;
 
 export default function QaDashboardPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
-      <header className="mb-6 flex items-center justify-between border-b border-slate-200 pb-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#1D6F77]">
-            Workspace 5 · Quality &amp; Audit Workspace
-          </p>
-          <h1 className="text-2xl font-bold text-[#3B3E95]">Quality &amp; Compliance Overview</h1>
-        </div>
-        <Link href="/" className="text-sm font-medium text-[#1D6F77] underline">
-          Overview
-        </Link>
-      </header>
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
-        <h2 className="mb-2 text-base font-semibold text-[#272968]">
-          Read-Only Traceability &amp; Governance
-        </h2>
-        <p className="text-sm text-[#333333]">
-          Audit logs are strictly append-only. Use this workspace to verify partner laboratory
-          credentials, review rejected-specimen trends, oversee CAPAs, and audit break-glass
-          events.
-        </p>
+    <WorkspaceShell
+      workspaceTitle="Quality & Audit Workspace"
+      workspaceBadge="Traceability & SoD"
+      description="Oversee provider credential verification, confidential clinical appeals, quality incidents/CAPAs, expiring Break-Glass approvals, and immutable audit evidence."
+      navItems={[
+        { label: "Oversight", href: "/qa/dashboard" },
+        { label: "Controls", href: "/qa/dashboard#controls" }
+      ]}
+    >
+      <WorkspaceBootstrapView
+        workspaceKey="qa"
+        emptyHint="No open quality incidents or pending Break-Glass approvals."
+      />
+      <section id="controls" className="grid gap-4 md:grid-cols-2">
+        {QA_PANELS.map((p) => (
+          <article key={p.title} className="rounded-xl border border-[#DCE2EC] bg-white p-5">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-[#272968]">{p.title}</h2>
+              <StatusChip label={p.badge} tone="purple" />
+            </div>
+            <p className="text-sm leading-6 text-[#333333]">{p.detail}</p>
+          </article>
+        ))}
       </section>
-    </main>
+    </WorkspaceShell>
   );
 }

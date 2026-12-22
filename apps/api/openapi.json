@@ -1626,6 +1626,267 @@
         ]
       }
     },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "CommsController_listOwn",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List authenticated user's privacy-safe notifications",
+        "tags": [
+          "communications"
+        ]
+      }
+    },
+    "/api/v1/notifications/{id}/read": {
+      "patch": {
+        "operationId": "CommsController_markRead",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Mark own notification as read",
+        "tags": [
+          "communications"
+        ]
+      }
+    },
+    "/api/v1/notifications/preferences": {
+      "put": {
+        "operationId": "CommsController_updatePreferences",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update optional notification channel preferences (security/legal locked ON)",
+        "tags": [
+          "communications"
+        ]
+      }
+    },
+    "/api/v1/ops/comms/dispatch": {
+      "post": {
+        "operationId": "CommsController_dispatch",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Sandbox privacy-safe notification dispatch (blocks clinical/PHI text)",
+        "tags": [
+          "communications"
+        ]
+      }
+    },
+    "/api/v1/ops/comms/dlq": {
+      "get": {
+        "operationId": "CommsController_listDlq",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List failed/DLQ notifications in active tenant",
+        "tags": [
+          "communications"
+        ]
+      }
+    },
+    "/api/v1/ops/comms/dlq/{id}/retry": {
+      "post": {
+        "operationId": "CommsController_retryDlq",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Retry a DLQ notification within bounded retry budget",
+        "tags": [
+          "communications"
+        ]
+      }
+    },
+    "/api/v1/workspaces/student/bootstrap": {
+      "get": {
+        "operationId": "ReportingController_studentBootstrap",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Bootstrap payload for Student Portal workspace",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
+    "/api/v1/workspaces/lab/bootstrap": {
+      "get": {
+        "operationId": "ReportingController_labBootstrap",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Bootstrap payload for Laboratory Portal workspace",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
+    "/api/v1/workspaces/institution/bootstrap": {
+      "get": {
+        "operationId": "ReportingController_institutionBootstrap",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Bootstrap payload for University Dashboard workspace (k-suppressed aggregates)",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
+    "/api/v1/workspaces/ops/bootstrap": {
+      "get": {
+        "operationId": "ReportingController_opsBootstrap",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Bootstrap payload for AP Care Operations Console workspace",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
+    "/api/v1/workspaces/qa/bootstrap": {
+      "get": {
+        "operationId": "ReportingController_qaBootstrap",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Bootstrap payload for Quality & Audit workspace",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
+    "/api/v1/institution/analytics/cohorts": {
+      "get": {
+        "operationId": "ReportingController_cohortAnalytics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Aggregate-only k-suppressed cohort analytics (no individual clinical rows)",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
+    "/api/v1/exports": {
+      "post": {
+        "operationId": "ReportingController_requestExport",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Request watermarked async export (dual-point AuthZ, FR-051)",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
+    "/api/v1/exports/{jobId}": {
+      "get": {
+        "operationId": "ReportingController_getExportStatus",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Inspect export job metadata and expiry",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
+    "/api/v1/exports/{jobId}/download": {
+      "get": {
+        "operationId": "ReportingController_downloadExport",
+        "parameters": [
+          {
+            "name": "jobId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Download export CSV after re-verifying live active membership & role",
+        "tags": [
+          "workspaces-and-reporting"
+        ]
+      }
+    },
     "/api/v1/qa/audit-logs": {
       "get": {
         "operationId": "AuditController_listAuditLogs",
@@ -1664,6 +1925,186 @@
         "summary": "Cursor-paginated read-only append-only audit log explorer (max 100)",
         "tags": [
           "qa-audit"
+        ]
+      }
+    },
+    "/api/v1/support/tickets": {
+      "post": {
+        "operationId": "QaSupportController_createTicket",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create SLA-tracked support ticket or confidential clinical appeal",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      },
+      "get": {
+        "operationId": "QaSupportController_listTickets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List permitted support tickets (OPS_SUPPORT excluded from confidential appeals)",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      }
+    },
+    "/api/v1/support/tickets/{id}": {
+      "get": {
+        "operationId": "QaSupportController_getTicket",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Read single support ticket (anti-enum / blocks OPS_SUPPORT on confidential appeals)",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      },
+      "patch": {
+        "operationId": "QaSupportController_updateTicket",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update or resolve a permitted support ticket",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      }
+    },
+    "/api/v1/qa/incidents": {
+      "post": {
+        "operationId": "QaSupportController_createIncident",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Open a QA incident / CAPA record (FR-054)",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      },
+      "get": {
+        "operationId": "QaSupportController_listIncidents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List QA incidents & CAPAs in active tenant",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      }
+    },
+    "/api/v1/qa/incidents/{id}/close": {
+      "patch": {
+        "operationId": "QaSupportController_closeIncident",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Verify and close CAPA (Verifier != Owner SoD + evidence required)",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      }
+    },
+    "/api/v1/ops/break-glass/requests": {
+      "post": {
+        "operationId": "QaSupportController_requestBreakGlass",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Submit dual-approval Break-Glass access request (FR-055)",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      }
+    },
+    "/api/v1/qa/break-glass/requests": {
+      "get": {
+        "operationId": "QaSupportController_listBreakGlass",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List Break-Glass requests awaiting QA approval",
+        "tags": [
+          "support-qa-break-glass"
+        ]
+      }
+    },
+    "/api/v1/qa/break-glass/{id}/decision": {
+      "post": {
+        "operationId": "QaSupportController_decideBreakGlass",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Approve/reject Break-Glass request (Checker != Requester SoD)",
+        "tags": [
+          "support-qa-break-glass"
         ]
       }
     },

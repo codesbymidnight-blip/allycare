@@ -387,7 +387,7 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
       WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname <> 'schema_migrations'
       ORDER BY c.relname
     `);
-    expect(rlsTables.rows).toHaveLength(37);
+    expect(rlsTables.rows).toHaveLength(44);
     for (const row of rlsTables.rows) {
       expect(row.rls_enabled).toBe(true);
       expect(row.force_rls).toBe(true);
@@ -568,6 +568,84 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
         `)
       ),
       /DUAL_CONTROL_VIOLATION/i
+    );
+  });
+
+  it("enforces Phase 5 DB invariants: 44/44 FORCE RLS, confidential appeal block, CAPA & Break-Glass SoD, active template freeze", async () => {
+    const qa1 = SYNTHETIC_USERS.find((u) => u.email === "syn.qa.auditor@example.invalid")!;
+    const support = SYNTHETIC_USERS.find((u) => u.email === "syn.ops.support@example.invalid")!;
+
+    // 1. Active notification_templates content freeze
+    await expectPgReject(
+      withTenantTransaction(appConn, { role: "OPS_SUPER_ADMIN", userId: opsAdmin.id }, (tx) =>
+        tx.execute(sql`
+          UPDATE notification_templates
+          SET body_template = 'tampered'
+          WHERE template_code = 'RESULT_READY_IN_APP'
+        `)
+      ),
+      /IMMUTABLE_RECORD/i
+    );
+
+    // 2. OPS_SUPPORT cannot SELECT confidential clinical appeals even directly via SQL
+    const appealId = generateUuidV7();
+    await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: studentA.id, role: "STUDENT" },
+      (tx) =>
+        tx.execute(sql`
+          INSERT INTO support_tickets (
+            id, tenant_id, requester_user_id, category, is_confidential_clinical,
+            subject, description, sla_due_at_utc
+          ) VALUES (
+            ${appealId}, ${tenantA}, ${studentA.id}, 'result_dispute_appeal', true,
+            'Confidential DB RLS check', 'Should be invisible to OPS_SUPPORT', now() + interval '12 hours'
+          )
+        `)
+    );
+    const opsSupportSee = await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: support.id, role: "OPS_SUPPORT" },
+      (tx) => tx.execute(sql`SELECT id FROM support_tickets WHERE id = ${appealId}`)
+    );
+    expect(opsSupportSee.rows).toHaveLength(0);
+
+    // 3. CAPA trigger forbids owner_user_id == verifier_user_id
+    await expectPgReject(
+      withTenantTransaction(
+        appConn,
+        { tenantId: tenantA, userId: qa1.id, role: "QA_AUDITOR" },
+        (tx) =>
+          tx.execute(sql`
+            INSERT INTO quality_incidents_capas (
+              id, tenant_id, incident_type, severity, title, status,
+              owner_user_id, verifier_user_id, evidence_object_ref
+            ) VALUES (
+              ${generateUuidV7()}, ${tenantA}, 'tat_breach', 'low', 'SoD Test',
+              'verified_closed', ${qa1.id}, ${qa1.id}, 's3://ev-1'
+            )
+          `)
+      ),
+      /ERR_DUAL_CONTROL_VIOLATION/i
+    );
+
+    // 4. Break-Glass trigger forbids requester_user_id == approver_user_id
+    await expectPgReject(
+      withTenantTransaction(
+        appConn,
+        { tenantId: tenantA, userId: support.id, role: "OPS_SUPPORT" },
+        (tx) =>
+          tx.execute(sql`
+            INSERT INTO break_glass_requests (
+              id, tenant_id, requester_user_id, approver_user_id, target_resource_type,
+              target_resource_id, justification, status, duration_minutes, approved_at_utc, expires_at_utc
+            ) VALUES (
+              ${generateUuidV7()}, ${tenantA}, ${support.id}, ${support.id}, 'support_appeal',
+              ${appealId}, 'Self-approval attempt', 'approved', 30, now(), now() + interval '30 minutes'
+            )
+          `)
+      ),
+      /ERR_DUAL_CONTROL_VIOLATION/i
     );
   });
 
