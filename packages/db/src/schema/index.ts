@@ -5,3 +5,5 @@ export * from "./m05-provider.js";
 export * from "./m03-programme.js";
 export * from "./m04-onboarding.js";
 export * from "./m06-scheduling.js";
+export * from "./m07-screening.js";
+export * from "./m08-results.js";

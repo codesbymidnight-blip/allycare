@@ -145,9 +145,13 @@ export class OnboardingRepository {
 
   async claimStudentRecord(actor: SessionActor, institutionalRef: string, secondaryVerifierHash: string) {
     const tenantId = actor.activeTenantId!;
+    // P2-RLS-1: Unclaimed roster rows are hidden from STUDENT via RLS.
+    // Run the exact `(tenant_id, institutional_ref, secondary_verifier_hash, user_id IS NULL)`
+    // match + atomic claim under narrow internal SYSTEM_WORKER role so students can never
+    // enumerate unclaimed roster rows directly via SQL.
     return withTenantTransaction(
       this.appConn,
-      { tenantId, userId: actor.userId, role: actor.role },
+      { tenantId, userId: actor.userId, role: "SYSTEM_WORKER" },
       async (tx) => {
         const [candidate] = await tx
           .select({
@@ -433,6 +437,48 @@ export class OnboardingRepository {
           eligibilityStatus: student.eligibilityStatus,
           hasActiveNoticeAuthorisation: hasAuthorisation
         };
+      }
+    );
+  }
+
+  async getLatestAuthorisationForOrder(
+    actor: SessionActor,
+    studentId: string,
+    programmeVersionId: string
+  ): Promise<{ readonly authorisationId: string; readonly studentUserId: string | null } | null> {
+    const tenantId = actor.activeTenantId!;
+    return withTenantTransaction(
+      this.appConn,
+      { tenantId, userId: actor.userId, role: "SYSTEM_WORKER" },
+      async (tx) => {
+        const [student] = await tx
+          .select({ id: students.id, userId: students.userId })
+          .from(students)
+          .where(and(eq(students.tenantId, tenantId), eq(students.id, studentId)))
+          .limit(1);
+        if (!student) return null;
+
+        const [authRow] = await tx
+          .select({ id: studentAuthorisations.id })
+          .from(studentAuthorisations)
+          .innerJoin(
+            privacyNotices,
+            and(
+              eq(privacyNotices.tenantId, studentAuthorisations.tenantId),
+              eq(privacyNotices.id, studentAuthorisations.privacyNoticeId)
+            )
+          )
+          .where(
+            and(
+              eq(studentAuthorisations.tenantId, tenantId),
+              eq(studentAuthorisations.studentId, studentId),
+              eq(privacyNotices.programmeVersionId, programmeVersionId)
+            )
+          )
+          .orderBy(desc(studentAuthorisations.recordedAtUtc))
+          .limit(1);
+        if (!authRow) return null;
+        return { authorisationId: authRow.id, studentUserId: student.userId };
       }
     );
   }

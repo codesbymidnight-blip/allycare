@@ -234,4 +234,8 @@ export class OnboardingService {
     }
     return state.studentId;
   }
+
+  async resolveAuthorisationForOrder(actor: SessionActor, studentId: string, programmeVersionId: string) {
+    return this.repo.getLatestAuthorisationForOrder(actor, studentId, programmeVersionId);
+  }
 }

@@ -49,7 +49,19 @@ export type PolicyAction =
   | "scheduling:slot_read"
   | "scheduling:book"
   | "scheduling:reschedule"
-  | "scheduling:attendance";
+  | "scheduling:attendance"
+  // Phase 3 actions (M07–M08 clinical safety & results, SEC-005 / SEC-006)
+  | "screening_order:create"
+  | "screening_order:read"
+  | "screening_order:check_in"
+  | "specimen:collect"
+  | "specimen:custody_append"
+  | "referral:read"
+  | "result:draft"
+  | "result:authorise"
+  | "result:amend"
+  | "result:student_read"
+  | "result:uni_clinical_read";
 
 const PLATFORM_WIDE_ROLES = new Set<RoleCode>([
   "OPS_SUPPORT",
@@ -448,6 +460,140 @@ export class PolicyEngine {
           return;
         }
         throw forbiddenError();
+
+      // --- Phase 3: M07 Screening Coordination & CoC ---
+      case "screening_order:create":
+      case "screening_order:check_in":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "LAB_RECEPTION" ||
+          actor.role === "LAB_SCIENTIST_MLS" ||
+          actor.role === "LAB_DIRECTOR_AUTH"
+        ) {
+          if (context?.resourceLabId !== undefined && (!actor.providerLabId || actor.providerLabId !== context.resourceLabId)) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        throw forbiddenError();
+
+      case "screening_order:read":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "STUDENT") {
+          if (context?.resourceStudentUserId !== undefined && context.resourceStudentUserId !== actor.userId) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        if (
+          actor.role === "LAB_RECEPTION" ||
+          actor.role === "LAB_SCIENTIST_MLS" ||
+          actor.role === "LAB_DIRECTOR_AUTH"
+        ) {
+          if (context?.resourceLabId !== undefined && (!actor.providerLabId || actor.providerLabId !== context.resourceLabId)) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        if (
+          actor.role === "OPS_SUPPORT" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "QA_AUDITOR"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "specimen:collect":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "LAB_RECEPTION" ||
+          actor.role === "LAB_SCIENTIST_MLS" ||
+          actor.role === "LAB_DIRECTOR_AUTH"
+        ) {
+          if (context?.resourceLabId !== undefined && (!actor.providerLabId || actor.providerLabId !== context.resourceLabId)) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        throw forbiddenError();
+
+      case "specimen:custody_append":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "LAB_RECEPTION" ||
+          actor.role === "LAB_SCIENTIST_MLS" ||
+          actor.role === "LAB_DIRECTOR_AUTH"
+        ) {
+          if (context?.resourceLabId !== undefined && (!actor.providerLabId || actor.providerLabId !== context.resourceLabId)) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        throw forbiddenError();
+
+      case "referral:read":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "LAB_RECEPTION" ||
+          actor.role === "LAB_SCIENTIST_MLS" ||
+          actor.role === "LAB_DIRECTOR_AUTH"
+        ) {
+          if (!actor.providerLabId) throw forbiddenError();
+          return;
+        }
+        throw forbiddenError();
+
+      // --- Phase 3: M08 Results & Clinical Release ---
+      case "result:draft":
+      case "result:authorise":
+      case "result:amend":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "LAB_SCIENTIST_MLS" || actor.role === "LAB_DIRECTOR_AUTH") {
+          if (!actor.providerLabId) throw forbiddenError();
+          if (context?.resourceLabId !== undefined && actor.providerLabId !== context.resourceLabId) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        throw forbiddenError();
+
+      case "result:student_read":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "STUDENT") return;
+        throw forbiddenError();
+
+      case "result:uni_clinical_read":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "UNI_CLINICAL_AUTH_VIEWER") {
+          if (!context?.documentPurpose) {
+            throw forbiddenError(
+              ERROR_CODES.ERR_PURPOSE_REQUIRED,
+              "A documented access purpose (X-Access-Purpose) is required for student-level clinical views."
+            );
+          }
+          return;
+        }
+        throw forbiddenError(
+          ERROR_CODES.ERR_ACCESS_DENIED,
+          "Institutional dashboards default to aggregate reporting only."
+        );
 
       default:
         throw forbiddenError();

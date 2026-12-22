@@ -1093,6 +1093,275 @@
         ]
       }
     },
+    "/api/v1/lab/orders": {
+      "post": {
+        "operationId": "ScreeningController_createOrder",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Open screening order from booked/attended appointment (FR-029)",
+        "tags": [
+          "screening"
+        ]
+      }
+    },
+    "/api/v1/screening-orders/{id}": {
+      "get": {
+        "operationId": "ScreeningController_getOrder",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Read screening order with role-shaped non-clinical projection (FR-029)",
+        "tags": [
+          "screening"
+        ]
+      }
+    },
+    "/api/v1/lab/orders/{id}/check-in": {
+      "post": {
+        "operationId": "ScreeningController_checkIn",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Verify student ID and issue pseudonymised SP-* specimen code (FR-030)",
+        "tags": [
+          "screening"
+        ]
+      }
+    },
+    "/api/v1/lab/specimens/{id}/collection": {
+      "patch": {
+        "operationId": "ScreeningController_recordCollection",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Record specimen collected or rejected with fee-waived recollection (FR-031)",
+        "tags": [
+          "screening"
+        ]
+      }
+    },
+    "/api/v1/lab/specimens/{id}/custody-events": {
+      "post": {
+        "operationId": "ScreeningController_appendCustody",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Append immutable chain-of-custody handoff event (FR-032)",
+        "tags": [
+          "screening"
+        ]
+      }
+    },
+    "/api/v1/lab/referrals": {
+      "get": {
+        "operationId": "ScreeningController_listReferrals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List incoming confirmatory referrals for assigned lab (FR-033)",
+        "tags": [
+          "screening"
+        ]
+      }
+    },
+    "/api/v1/lab/orders/{id}/results/draft": {
+      "post": {
+        "operationId": "ResultsController_draftPreliminary",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Draft preliminary screening result (strict taxonomy, FR-034/FR-035)",
+        "tags": [
+          "results"
+        ]
+      }
+    },
+    "/api/v1/lab/referrals/{orderId}/results/draft": {
+      "post": {
+        "operationId": "ResultsController_draftConfirmatory",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Draft confirmatory GC-MS/LC-MS/MS result linked to preliminary (FR-037)",
+        "tags": [
+          "results"
+        ]
+      }
+    },
+    "/api/v1/lab/results/{id}/authorise": {
+      "post": {
+        "operationId": "ResultsController_authorise",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Credential-gated MLS single/dual-control authorisation & release (FR-036)",
+        "tags": [
+          "results"
+        ]
+      }
+    },
+    "/api/v1/lab/results/{id}/amendments": {
+      "post": {
+        "operationId": "ResultsController_amend",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Append immutable v+1 result amendment preserving history (FR-038)",
+        "tags": [
+          "results"
+        ]
+      }
+    },
+    "/api/v1/student/results": {
+      "get": {
+        "operationId": "ResultsController_listStudentResults",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Read student's own released results with plain-English copy (FR-039)",
+        "tags": [
+          "results"
+        ]
+      }
+    },
+    "/api/v1/institution/students/{studentId}/clinical-view": {
+      "get": {
+        "operationId": "ResultsController_getClinicalView",
+        "parameters": [
+          {
+            "name": "studentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-access-purpose",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Authorised purpose-declared clinical view (FR-050, X-Access-Purpose required)",
+        "tags": [
+          "results"
+        ]
+      }
+    },
     "/api/v1/qa/audit-logs": {
       "get": {
         "operationId": "AuditController_listAuditLogs",

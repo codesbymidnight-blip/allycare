@@ -387,7 +387,7 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
       WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname <> 'schema_migrations'
       ORDER BY c.relname
     `);
-    expect(rlsTables.rows).toHaveLength(21);
+    expect(rlsTables.rows).toHaveLength(27);
     for (const row of rlsTables.rows) {
       expect(row.rls_enabled).toBe(true);
       expect(row.force_rls).toBe(true);
@@ -424,12 +424,77 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
       withWorkerTransaction(workerConn, (tx) => tx.execute(sql`SELECT 1 FROM users`)),
       /permission denied/i
     );
-    // Append-only Phase 2 table: student_authorisations denies UPDATE/DELETE
+    // Append-only Phase 2 & Phase 3 tables deny UPDATE/DELETE on runtime role
+    for (const immutTable of [
+      "student_authorisations",
+      "chain_of_custody_events",
+      "result_versions",
+      "result_releases"
+    ]) {
+      await expectPgReject(
+        withTenantTransaction(appConn, { tenantId: tenantA, role: "OPS_SUPER_ADMIN", userId: opsAdmin.id }, (tx) =>
+          tx.execute(sql.raw(`DELETE FROM ${immutTable} WHERE false`))
+        ),
+        /permission denied/i
+      );
+    }
+  });
+
+  it("enforces Phase 3 P2-RLS-1, clinical isolation on result_versions & outcome taxonomy CHECK", async () => {
+    // P2-RLS-1: Unclaimed student rows MUST NOT be visible to STUDENT directly via SQL
+    const unclaimedId = generateUuidV7();
+    await withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "SYSTEM_WORKER" }, (tx) =>
+      tx.execute(sql`
+        INSERT INTO students (id, tenant_id, user_id, institutional_ref, secondary_verifier_hash, display_name, eligibility_status, is_synthetic)
+        VALUES (${unclaimedId}, ${tenantA}, NULL, ${`UNCL-${unclaimedId.slice(-6)}`}, 'hash', 'Unclaimed Fixture', 'eligible', true)
+      `)
+    );
+    const stuSeeUnclaimed = await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: studentA.id, role: "STUDENT" },
+      (tx) => tx.execute(sql`SELECT id FROM students WHERE id = ${unclaimedId}`)
+    );
+    expect(stuSeeUnclaimed.rows).toHaveLength(0);
+
+    // P2-RLS-1: Unassigned lab (CONFIRMATORY with no appt/order) MUST NOT see unclaimed/unassigned student
+    const labSeeUnassigned = await withTenantTransaction(
+      appConn,
+      { tenantId: tenantA, userId: opsAdmin.id, role: "LAB_DIRECTOR_AUTH", labId: "01950000-0000-7000-8000-000000000202" },
+      (tx) => tx.execute(sql`SELECT id FROM students WHERE id = ${unclaimedId}`)
+    );
+    expect(labSeeUnassigned.rows).toHaveLength(0);
+
+    // Non-clinical roles & Ops WITHOUT Break-Glass MUST see ZERO rows in result_versions!
+    for (const [role, labId] of [
+      ["UNI_PROG_ADMIN", null],
+      ["UNI_FINANCE_OBSERVER", null],
+      ["OPS_SUPPORT", null],
+      ["OPS_SUPER_ADMIN", null],
+      ["OPS_FINANCE", null],
+      ["LAB_RECEPTION", "01950000-0000-7000-8000-000000000201"]
+    ] as const) {
+      const rv = await withTenantTransaction(
+        appConn,
+        { tenantId: tenantA, userId: opsAdmin.id, role, labId, breakGlassGrantId: null },
+        (tx) => tx.execute(sql`SELECT id FROM result_versions`)
+      );
+      expect(rv.rows, `Role ${role} without Break-Glass must see 0 result_versions`).toHaveLength(0);
+    }
+
+    // DB CHECK forbids definitive outcome on preliminary stage even under SYSTEM_WORKER!
     await expectPgReject(
-      withTenantTransaction(appConn, { tenantId: tenantA, role: "OPS_SUPER_ADMIN", userId: opsAdmin.id }, (tx) =>
-        tx.execute(sql`UPDATE student_authorisations SET lawful_basis = 'consent' WHERE false`)
+      withTenantTransaction(appConn, { tenantId: tenantA, userId: opsAdmin.id, role: "SYSTEM_WORKER" }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO result_versions (
+            id, tenant_id, result_id, screening_order_id, version_number,
+            stage, outcome_code, clinical_summary, author_user_id
+          ) VALUES (
+            ${generateUuidV7()}, ${tenantA}, ${generateUuidV7()}, ${generateUuidV7()}, 1,
+            'preliminary', 'confirmed_positive', 'bad', ${opsAdmin.id}
+          )
+        `)
       ),
-      /permission denied/i
+      /chk_result_versions_outcome_taxonomy|check constraint/i
     );
   });
 
