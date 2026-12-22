@@ -1,54 +1,57 @@
 import pino, { type DestinationStream, type Logger } from "pino";
 
-/**
- * Mandatory Pino redaction list (AUDIT_AND_LOGGING_POLICY.md / SEC-007, NFR-004).
- * Zero PII, PHI, clinical outcomes, auth secrets, or payment card fields in logs!
- */
-export const REDACTED_LOG_PATHS: readonly string[] = [
+const BASE_SENSITIVE_FIELDS = [
   "password",
   "passwordHash",
+  "password_hash",
   "token",
+  "tokenHash",
+  "token_hash",
   "accessToken",
   "refreshToken",
   "mfaSecret",
+  "mfaSecretRef",
+  "mfa_secret_ref",
   "otp",
   "recoveryCode",
   "authorization",
   "cookie",
+  "set-cookie",
   "matricNumber",
+  "matric_number",
   "nin",
+  "bvn",
+  "dob",
+  "dateOfBirth",
   "email",
+  "emailNormalized",
+  "email_normalized",
   "phone",
   "resultValue",
+  "result_value",
   "analyte",
+  "analytes",
   "pan",
   "cardNumber",
   "cvv",
-  "pin",
-  "*.password",
-  "*.passwordHash",
-  "*.token",
-  "*.accessToken",
-  "*.refreshToken",
-  "*.mfaSecret",
-  "*.otp",
-  "*.recoveryCode",
-  "*.authorization",
-  "*.cookie",
-  "*.matricNumber",
-  "*.nin",
-  "*.email",
-  "*.phone",
-  "*.resultValue",
-  "*.analyte",
-  "*.pan",
-  "*.cardNumber",
-  "*.cvv",
-  "*.pin",
+  "pin"
+] as const;
+
+/**
+ * Mandatory Pino redaction list covering depth 0, 1, and 2 plus HTTP headers (F-09).
+ * Zero PII, PHI, clinical outcomes, auth secrets, or payment card fields in logs!
+ */
+export const REDACTED_LOG_PATHS: readonly string[] = [
+  ...BASE_SENSITIVE_FIELDS,
+  ...BASE_SENSITIVE_FIELDS.map((k) => `*.${k}`),
+  ...BASE_SENSITIVE_FIELDS.map((k) => `*.*.${k}`),
   "req.headers.authorization",
   "req.headers.cookie",
+  "req.headers[\"x-csrf-token\"]",
+  "res.headers[\"set-cookie\"]",
   "headers.authorization",
-  "headers.cookie"
+  "headers.cookie",
+  "headers[\"set-cookie\"]"
 ];
 
 export function createRedactedLogger(

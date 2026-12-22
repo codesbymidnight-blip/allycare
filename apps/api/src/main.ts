@@ -7,7 +7,7 @@ import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { AppModule } from "./app.module.js";
 import { loadEnv } from "./shared/config/env.js";
 import { ProblemDetailsFilter } from "./shared/errors/problem-details.filter.js";
-import { runWithCorrelation } from "./shared/observability/correlation.js";
+import { enterCorrelation } from "./shared/observability/correlation.js";
 import { createRedactedLogger } from "./shared/observability/logger.js";
 
 export function buildOpenApiDocument(app: NestFastifyApplication) {
@@ -16,7 +16,7 @@ export function buildOpenApiDocument(app: NestFastifyApplication) {
     .setDescription(
       "Multi-tenant digital healthcare coordination platform API (/api/v1). Synthetic data only prior to Gate B."
     )
-    .setVersion("0.1.0")
+    .setVersion("0.2.0")
     .addCookieAuth("ap_care_session")
     .build();
 
@@ -45,17 +45,19 @@ async function bootstrap(): Promise<void> {
 
   app.enableCors({
     origin: env.WEB_ORIGIN,
-    credentials: true
+    credentials: true,
+    allowedHeaders: ["content-type", "x-csrf-token", "x-correlation-id", "idempotency-key"],
+    methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"]
   });
 
-  app.useGlobalFilters(new ProblemDetailsFilter());
+  app.useGlobalFilters(new ProblemDetailsFilter(logger));
 
   fastifyInstance.addHook("onRequest", (req, reply, done) => {
-    const incoming = typeof req.headers["x-correlation-id"] === "string" ? req.headers["x-correlation-id"] : undefined;
-    runWithCorrelation(incoming, () => {
-      reply.header("x-correlation-id", incoming ?? "generated");
-      done();
-    });
+    const incoming =
+      typeof req.headers["x-correlation-id"] === "string" ? req.headers["x-correlation-id"] : undefined;
+    const safeId = enterCorrelation(incoming);
+    reply.header("x-correlation-id", safeId);
+    done();
   });
 
   const openApiDoc = buildOpenApiDocument(app);
