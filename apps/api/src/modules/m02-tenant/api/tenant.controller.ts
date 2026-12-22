@@ -1,9 +1,9 @@
 import { Body, Controller, Get, Inject, Param, Patch, Post, UseGuards } from "@nestjs/common";
 import { ApiOperation, ApiProperty, ApiTags } from "@nestjs/swagger";
 import { CurrentActor } from "../../../shared/security/actor.decorator.js";
+import { AuthGuard } from "../../../shared/security/auth.guard.js";
 import { CsrfGuard } from "../../../shared/security/csrf.guard.js";
 import type { SessionActor } from "../../../shared/security/policy.engine.js";
-import { AuthGuard } from "../../m01-identity/api/auth.guard.js";
 import { TenantService } from "../application/tenant.service.js";
 
 class CreateTenantDto {

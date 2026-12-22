@@ -387,11 +387,25 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
       WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname <> 'schema_migrations'
       ORDER BY c.relname
     `);
-    expect(rlsTables.rows).toHaveLength(8);
+    expect(rlsTables.rows).toHaveLength(21);
     for (const row of rlsTables.rows) {
       expect(row.rls_enabled).toBe(true);
       expect(row.force_rls).toBe(true);
     }
+
+    // R-05: Column-level UPDATE narrowing on `users` (ally_app_rw CANNOT modify password_hash or mfa_enabled!)
+    await expectPgReject(
+      withTenantTransaction(appConn, { userId: studentA.id, role: "STUDENT", tenantId: tenantA }, (tx) =>
+        tx.execute(sql`UPDATE users SET mfa_enabled = false WHERE id = ${studentA.id}`)
+      ),
+      /permission denied/i
+    );
+    await expectPgReject(
+      withAuthServiceTransaction(authConn, { userId: studentA.id }, (tx) =>
+        tx.execute(sql`UPDATE users SET password_hash = 'tampered' WHERE id = ${studentA.id}`)
+      ),
+      /permission denied/i
+    );
 
     // Narrow auth role CANNOT query tenant_configs, institution_org_units, or schema_migrations!
     await expectPgReject(
@@ -409,6 +423,31 @@ describeIfDb("PostgreSQL 16 Complete FORCE RLS, Anti-Escalation & Role Grants (P
     await expectPgReject(
       withWorkerTransaction(workerConn, (tx) => tx.execute(sql`SELECT 1 FROM users`)),
       /permission denied/i
+    );
+    // Append-only Phase 2 table: student_authorisations denies UPDATE/DELETE
+    await expectPgReject(
+      withTenantTransaction(appConn, { tenantId: tenantA, role: "OPS_SUPER_ADMIN", userId: opsAdmin.id }, (tx) =>
+        tx.execute(sql`UPDATE student_authorisations SET lawful_basis = 'consent' WHERE false`)
+      ),
+      /permission denied/i
+    );
+  });
+
+  it("enforces Phase 2 DB triggers: provider credential SoD & capacity CHECK invariant", async () => {
+    // Submitter cannot self-verify a provider credential (trg_provider_credentials_sod)
+    await expectPgReject(
+      withTenantTransaction(appConn, { userId: qaAuditor.id, role: "OPS_ONBOARDING" }, (tx) =>
+        tx.execute(sql`
+          INSERT INTO provider_credentials (
+            id, partner_lab_id, credential_type, licence_number, verification_status,
+            submitted_by_user_id, verified_by_user_id, expires_at_utc
+          ) VALUES (
+            ${generateUuidV7()}, '01950000-0000-7000-8000-000000000201', 'eqa_certificate',
+            'SYN-SOD-001', 'verified', ${qaAuditor.id}, ${qaAuditor.id}, '2029-01-01T00:00:00Z'
+          )
+        `)
+      ),
+      /DUAL_CONTROL_VIOLATION/i
     );
   });
 });

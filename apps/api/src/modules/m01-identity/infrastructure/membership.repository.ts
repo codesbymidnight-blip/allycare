@@ -96,6 +96,27 @@ export class MembershipRepository {
     );
   }
 
+  async findMembershipById(actor: SessionActor, membershipId: string) {
+    return withTenantTransaction(
+      this.appConn,
+      { tenantId: actor.activeTenantId, userId: actor.userId, role: actor.role },
+      async (tx) => {
+        const [row] = await tx
+          .select({
+            id: tenantMemberships.id,
+            userId: tenantMemberships.userId,
+            tenantId: tenantMemberships.tenantId,
+            roleCode: tenantMemberships.roleCode,
+            status: tenantMemberships.status
+          })
+          .from(tenantMemberships)
+          .where(eq(tenantMemberships.id, membershipId))
+          .limit(1);
+        return row ?? null;
+      }
+    );
+  }
+
   async updateMembershipRole(
     actor: SessionActor,
     membershipId: string,
