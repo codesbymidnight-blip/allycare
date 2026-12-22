@@ -7,3 +7,4 @@ export * from "./m04-onboarding.js";
 export * from "./m06-scheduling.js";
 export * from "./m07-screening.js";
 export * from "./m08-results.js";
+export * from "./m09-finance.js";

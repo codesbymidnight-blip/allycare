@@ -61,7 +61,17 @@ export type PolicyAction =
   | "result:authorise"
   | "result:amend"
   | "result:student_read"
-  | "result:uni_clinical_read";
+  | "result:uni_clinical_read"
+  // Phase 4 actions (M09 Finance, Double-Entry Ledger & Reconciliation)
+  | "finance:fee_schedule_manage"
+  | "finance:fee_schedule_read"
+  | "finance:invoice_create"
+  | "finance:payment_initiate"
+  | "finance:payment_read"
+  | "finance:ledger_read"
+  | "finance:refund_request"
+  | "finance:refund_decide"
+  | "finance:reconcile";
 
 const PLATFORM_WIDE_ROLES = new Set<RoleCode>([
   "OPS_SUPPORT",
@@ -594,6 +604,92 @@ export class PolicyEngine {
           ERROR_CODES.ERR_ACCESS_DENIED,
           "Institutional dashboards default to aggregate reporting only."
         );
+
+      // --- Phase 4: M09 Finance, Double-Entry Ledger & Reconciliation ---
+      case "finance:fee_schedule_manage":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "OPS_FINANCE" || actor.role === "OPS_SUPER_ADMIN") return;
+        throw forbiddenError();
+
+      case "finance:fee_schedule_read":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "OPS_FINANCE" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "UNI_FINANCE_OBSERVER" ||
+          actor.role === "UNI_PROG_ADMIN" ||
+          actor.role === "QA_AUDITOR" ||
+          actor.role === "STUDENT"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "finance:invoice_create":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "STUDENT" ||
+          actor.role === "OPS_FINANCE" ||
+          actor.role === "UNI_PROG_ADMIN"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "finance:payment_initiate":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "STUDENT") return;
+        throw forbiddenError();
+
+      case "finance:payment_read":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "STUDENT") {
+          if (context?.resourceStudentUserId !== undefined && context.resourceStudentUserId !== actor.userId) {
+            throw notFoundAntiEnumError();
+          }
+          return;
+        }
+        if (
+          actor.role === "OPS_FINANCE" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "QA_AUDITOR"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "finance:ledger_read":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (
+          actor.role === "OPS_FINANCE" ||
+          actor.role === "OPS_SUPER_ADMIN" ||
+          actor.role === "QA_AUDITOR" ||
+          actor.role === "UNI_FINANCE_OBSERVER"
+        ) {
+          return;
+        }
+        throw forbiddenError();
+
+      case "finance:refund_request":
+      case "finance:refund_decide":
+      case "finance:reconcile":
+        if (!actor.activeTenantId) {
+          throw forbiddenError(ERROR_CODES.ERR_TENANT_MISMATCH, "Active tenant context required.");
+        }
+        if (actor.role === "OPS_FINANCE") return;
+        throw forbiddenError();
 
       default:
         throw forbiddenError();
