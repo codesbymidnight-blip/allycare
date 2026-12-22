@@ -2,7 +2,7 @@ name: AP Care CI
 
 on:
   push:
-    branches: [main, phase-1b-security-remediation, phase-2-core-workflows, phase-3-clinical-safety, phase-4-finance-ledger]
+    branches: [main, phase-1b-security-remediation, phase-2-core-workflows, phase-3-clinical-safety, phase-4-finance-ledger, phase-5-workspaces-comms-exports]
   pull_request:
 
 permissions:

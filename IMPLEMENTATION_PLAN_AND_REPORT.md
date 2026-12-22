@@ -8,9 +8,9 @@
 | **Proposed Operating Entity** | AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — [`DEC-001`](docs/14-governance/DECISION_REGISTER.md))* |
 | **Initial Market** | Nigerian tertiary educational institutions (universities, polytechnics, colleges of education) |
 | **Last Updated** | `2026-12-22` |
-| **`main` Branch** | `4c937a4` (`4c937a42196c17dd3e37ccd8b5656046577a8878`) — Phase 3 merged cleanly (`phase-3-clinical-safety` CI Run `50953427035` **`success`**) |
+| **`main` Branch** | `86a89bb` — Phase 4 merged cleanly (`phase-4-finance-ledger` @ `b0feffb`, CI Run `50967521078` **`success`**) |
 | **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
-| **Active Development Branch** | `phase-4-finance-ledger` *(branched off `main` @ `65f7cad` — Phase 4 complete, awaiting CI & founder merge approval)* |
+| **Active Development Branch** | `phase-5-workspaces-comms-exports` *(branched off `main` — Phase 5 in progress)* |
 | **Live Test & Security Baseline** | **`63/63` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`37/37` operational tables `FORCE RLS`** · **`64` canonical OpenAPI 3.1 paths** · **`0` high/critical audit advisories** (`2` moderate) |
 | **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
 
@@ -28,8 +28,8 @@
 | **Phase 1b** | Security remediation of all 11 findings (5 HIGH, 5 MEDIUM, 1 LOW), complete `FORCE RLS` on 8/8 tables, 4 least-privilege DB roles (`NOBYPASSRLS`), anti-escalation trigger, POST/CSRF auth forms, Windows CLI & Docker port `55432` fixes, `M01`/`M02`/`M12` live Drizzle persistence | **`COMPLETED & MERGED INTO main`** | `fbcc9b7` (from `phase-1b-security-remediation` @ `63230f7`) · CI Runs `50944668122` & `50946806930` (`success`) | Residual items `R-01`–`R-04`, `R-07`–`R-09` tracked in §4.3 (`R-05` & `R-06` now CLOSED). |
 | **Phase 2** | Core Workflows: `M05` Provider Network, `M03` Programme Management, `M04` Student Onboarding/CSV/Consent, `M06` Scheduling (`FOR UPDATE` locking, atomic reschedule), plus `R-05` column-level `users` `UPDATE`, `D-02` shared `AuthGuard`, `23505` → `409`, `updateMembershipRole` pre-fetch | **`COMPLETED & MERGED INTO main`** | `ddbe4bc` (from `phase-2-core-workflows` @ `897ae25`) · CI Run `50949598952` (`success`: 3/3 jobs) | All Phase 2 gates green. See [`PHASE_2_DELIVERY_REPORT.md`](PHASE_2_DELIVERY_REPORT.md). |
 | **Phase 3** | Clinical Safety & Results: `M07` Screening Orders, pseudonymised specimens, Chain-of-Custody (CoC), rejection/recollection, confirmatory referral; `M08` Draft entry, credentialed MLS single/dual-control auth, confirmatory link, immutable amendments (`v+1`), policy-scoped release + `P2-RLS-1` `students` RLS tightening | **`COMPLETED & MERGED INTO main`** | `4c937a4` (from `phase-3-clinical-safety` @ `290b10e` / `cb24b46`) · CI Run `50953427035` (`success`: 3/3 jobs) | **`56/56` tests PASS**, **`27/27 FORCE RLS`**, **`52` OpenAPI paths**. See [`PHASE_3_DELIVERY_REPORT.md`](PHASE_3_DELIVERY_REPORT.md). |
-| **Phase 4** | Financial Integrity & Ledger: `M09` configurable kobo `BIGINT` fee schedules (`10,000 bps`), invoices/waivers, vendor-neutral sandbox PSP adapter, HMAC webhook verify + replay guard, balanced immutable double-entry ledger, reconciliation, Maker/Checker refunds | **`COMPLETED — AWAITING FOUNDER MERGE APPROVAL`** | `phase-4-finance-ledger` *(CI pending push)* | **`63/63` tests PASS**, **`37/37 FORCE RLS`**, **`64` OpenAPI paths**. See [`PHASE_4_DELIVERY_REPORT.md`](PHASE_4_DELIVERY_REPORT.md). *(Live PSP `DEC-014` still required for prod.)* |
-| **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, `FR-050` unlock, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` BullMQ outbox relay; Redis `R-01`; accessible 50-screen UI | **`NOT STARTED`** | — | Requires Redis-backed rate limits/TOTP replay (`R-01`), Next.js session middleware (`R-04`), and KMS secret encryption (`R-02`) before real accounts. |
+| **Phase 4** | Financial Integrity & Ledger: `M09` configurable kobo `BIGINT` fee schedules (`10,000 bps`), invoices/waivers, vendor-neutral sandbox PSP adapter, HMAC webhook verify + replay guard, balanced immutable double-entry ledger, reconciliation, Maker/Checker refunds | **`COMPLETED & MERGED INTO main`** | `86a89bb` (from `phase-4-finance-ledger` @ `b0feffb`) · CI Run `50967521078` (`success`: 3/3 jobs) | **`63/63` tests PASS**, **`37/37 FORCE RLS`**, **`64` OpenAPI paths**. See [`PHASE_4_DELIVERY_REPORT.md`](PHASE_4_DELIVERY_REPORT.md). *(Live PSP `DEC-014` still required for prod.)* |
+| **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, `FR-050` unlock, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` BullMQ outbox relay; Redis `R-01`; Next.js middleware `R-04`; accessible 5-workspace UI | **`IN PROGRESS`** | `phase-5-workspaces-comms-exports` | Closing `R-01` (Redis 7 rate-limit & TOTP replay), `R-03` (worker outbox relay & session sweeper), and `R-04` (Next.js route protection middleware); reaching **44/44** canonical `FORCE RLS` tables. |
 | **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`, `TC-ACC` (+ manual NVDA/TalkBack), `k6` `TC-PERF-01`–`07` on `10,000` synthetic students, OWASP baseline, DR backup/restore drill, independent pen-test prep (`DEC-024`) | **`NOT STARTED`** | — | Independent external pen-test vendor (`DEC-024`) `PROPOSED` — budget/book ahead of Phase 6/Gate B. |
 | **Gate B** | Production Pilot Launch — **FIRST real student record allowed** | **`BLOCKED — WITH SUGGESTED FIXES`** | Locked per [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B | Blocked on external legal/CAC/NDPA/DPIA/clinical/MLSCN/pilot-MSA gates (`DEC-001`, `016`–`019`, `021`, `022`). **See §4.1 for exact unblocking steps.** |
 
@@ -40,8 +40,8 @@ flowchart LR
     P1 --> P1B["Phase 1b (fbcc9b7)\nMERGED TO MAIN"]
     P1B --> P2["Phase 2 (ddbe4bc)\nMERGED TO MAIN"]
     P2 --> P3["Phase 3 (4c937a4)\nMERGED TO MAIN"]
-    P3 --> P4["Phase 4: M09\nAWAITING MERGE"]
-    P4 --> P5["Phase 5: M10-M12 + UI\nNOT STARTED"]
+    P3 --> P4["Phase 4 (86a89bb)\nMERGED TO MAIN"]
+    P4 --> P5["Phase 5: M10-M12 + UI\nIN PROGRESS"]
     P5 --> P6["Phase 6: Gate A\nNOT STARTED"]
     P6 --> GB["Gate B: Live Pilot\nBLOCKED"]
     EXT["External WS-4:\nCAC, NDPA, Clinical,\nMLSCN, Pilot MSA"] -.->|"Required to unblock"| GB
