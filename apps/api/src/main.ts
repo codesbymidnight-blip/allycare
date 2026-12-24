@@ -38,7 +38,16 @@ async function bootstrap(): Promise<void> {
   const fastifyInstance = app.getHttpAdapter().getInstance();
   // @fastify/cookie augments FastifyInstance types across Nest's FastifyAdapter generics.
   await app.register(helmet as unknown as Parameters<typeof app.register>[0], {
-    contentSecurityPolicy: true
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        frameAncestors: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"]
+      }
+    },
+    noSniff: true,
+    referrerPolicy: { policy: "no-referrer" }
   });
   await app.register(cookie as unknown as Parameters<typeof app.register>[0], {
     secret: env.SESSION_SECRET
@@ -58,6 +67,10 @@ async function bootstrap(): Promise<void> {
       typeof req.headers["x-correlation-id"] === "string" ? req.headers["x-correlation-id"] : undefined;
     const safeId = enterCorrelation(incoming);
     reply.header("x-correlation-id", safeId);
+    if (env.APP_ENV !== "production") {
+      // Load-testing safety guard (QA-008 §3): k6 scripts abort if this header is absent.
+      reply.header("x-ally-env", "synthetic-load");
+    }
     done();
   });
 

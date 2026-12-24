@@ -2,12 +2,12 @@ import { randomBytes } from "node:crypto";
 import { Inject, Injectable } from "@nestjs/common";
 import { ERROR_CODES, ROLE_POLICY_METADATA, type RoleCode } from "@ap-care/shared";
 import { z } from "zod";
-import { loadEnv } from "../../../shared/config/env.js";
 import {
   DomainError,
   forbiddenError,
   notFoundAntiEnumError
 } from "../../../shared/errors/domain-error.js";
+import { KmsEnvelopeService } from "../../../shared/security/kms-envelope.service.js";
 import { PasswordService } from "../../../shared/security/password.service.js";
 import { PolicyEngine, type SessionActor } from "../../../shared/security/policy.engine.js";
 import { RateLimitService } from "../../../shared/security/rate-limit.service.js";
@@ -67,8 +67,6 @@ export interface IssuedSessionCookies {
 
 @Injectable()
 export class AuthService {
-  private readonly env = loadEnv();
-
   constructor(
     @Inject(AuthRepository) private readonly authRepo: AuthRepository,
     @Inject(MembershipRepository) private readonly membershipRepo: MembershipRepository,
@@ -76,16 +74,12 @@ export class AuthService {
     @Inject(TotpService) private readonly totpSvc: TotpService,
     @Inject(PolicyEngine) private readonly policy: PolicyEngine,
     @Inject(RateLimitService) private readonly rateLimiter: RateLimitService,
-    @Inject(RedisSecurityStore) private readonly redisStore: RedisSecurityStore
+    @Inject(RedisSecurityStore) private readonly redisStore: RedisSecurityStore,
+    @Inject(KmsEnvelopeService) private readonly kmsEnvelope: KmsEnvelopeService
   ) {}
 
   private extractTotpSecret(mfaSecretRef: string | null): string | null {
-    if (!mfaSecretRef) return null;
-    if (mfaSecretRef.startsWith("synthetic:")) {
-      if (this.env.APP_ENV === "production") return null;
-      return mfaSecretRef.slice("synthetic:".length);
-    }
-    return mfaSecretRef;
+    return this.kmsEnvelope.decryptSecret(mfaSecretRef);
   }
 
   private invalidCredentialsError(): DomainError {

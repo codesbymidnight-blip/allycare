@@ -11,7 +11,7 @@
 | **`main` Branch** | `b653759` — Phase 5 merged cleanly (`phase-5-workspaces-comms-exports` @ `5ce427b`, CI Run `50996768656` **`success`**) |
 | **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
 | **Active Development Branch** | `phase-6-hardening-gate-a` *(branched off `main` — Phase 6 in progress)* |
-| **Live Test & Security Baseline** | **`79/79` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`0` high/critical audit advisories** (`2` moderate) |
+| **Live Test & Security Baseline** | **`91/91` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`0` prod vulnerabilities (`pnpm audit --prod`)** |
 | **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
 
 > **Purpose:** Single central source of truth showing **what AP Care is building**, **what has been completed and verified**, **what comes next**, **what is blocked (with suggested fixes)**, and **where every canonical specification and audit report lives**.
@@ -30,7 +30,7 @@
 | **Phase 3** | Clinical Safety & Results: `M07` Screening Orders, pseudonymised specimens, Chain-of-Custody (CoC), rejection/recollection, confirmatory referral; `M08` Draft entry, credentialed MLS single/dual-control auth, confirmatory link, immutable amendments (`v+1`), policy-scoped release + `P2-RLS-1` `students` RLS tightening | **`COMPLETED & MERGED INTO main`** | `4c937a4` (from `phase-3-clinical-safety` @ `290b10e` / `cb24b46`) · CI Run `50953427035` (`success`: 3/3 jobs) | **`56/56` tests PASS**, **`27/27 FORCE RLS`**, **`52` OpenAPI paths**. See [`PHASE_3_DELIVERY_REPORT.md`](PHASE_3_DELIVERY_REPORT.md). |
 | **Phase 4** | Financial Integrity & Ledger: `M09` configurable kobo `BIGINT` fee schedules (`10,000 bps`), invoices/waivers, vendor-neutral sandbox PSP adapter, HMAC webhook verify + replay guard, balanced immutable double-entry ledger, reconciliation, Maker/Checker refunds | **`COMPLETED & MERGED INTO main`** | `86a89bb` (from `phase-4-finance-ledger` @ `b0feffb`) · CI Run `50967521078` (`success`: 3/3 jobs) | **`63/63` tests PASS**, **`37/37 FORCE RLS`**, **`64` OpenAPI paths**. See [`PHASE_4_DELIVERY_REPORT.md`](PHASE_4_DELIVERY_REPORT.md). *(Live PSP `DEC-014` still required for prod.)* |
 | **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` outbox relay (`R-03`); Redis `R-01`; Next.js middleware `R-04`; accessible 5-workspace UI | **`COMPLETED & MERGED INTO main`** | `b653759` (from `phase-5-workspaces-comms-exports` @ `5ce427b`) · CI Run `50996768656` (`success`: 3/3 jobs) | **`79/79` tests PASS**, **`44/44 FORCE RLS`**, **`86` OpenAPI paths**. Closed `R-01`, `R-03`, `R-04`. See [`PHASE_5_DELIVERY_REPORT.md`](PHASE_5_DELIVERY_REPORT.md). |
-| **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`, `TC-ACC`, `10,000`-student synthetic scale seed + `k6` `TC-PERF-01`–`07` suite, live DR encrypted restore drill, `R-02` KMS envelope encryption, `DEP-MOD` closure, security headers & `X-Ally-Env` guard | **`IN PROGRESS`** | `phase-6-hardening-gate-a` | Closing `R-02` & `DEP-MOD`; independent external pen-test (`DEC-024`) & manual NVDA/TalkBack remain pre-Gate B requirements. |
+| **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`/`TC-ACC`, `10,000`-student synthetic scale seed + `k6` `TC-PERF-01`–`07` suite, live encrypted DR restore drill (`7.73 s`), `R-02` KMS envelope encryption, `DEP-MOD` closure (`0` vulns), security headers & `X-Ally-Env` guard | **`COMPLETED — AWAITING FOUNDER MERGE APPROVAL`** | `phase-6-hardening-gate-a` *(CI pending push)* | **`91/91` tests PASS**, **`0` prod vulnerabilities**, **`44/44 FORCE RLS`**, **`0/50` cross-tenant leaks @ 10k**. See [`PHASE_6_HARDENING_AND_GATE_A_REPORT.md`](PHASE_6_HARDENING_AND_GATE_A_REPORT.md). *(Manual NVDA/TalkBack, 15m staging `k6`, & pen-test `DEC-024` required before Gate B.)* |
 | **Gate B** | Production Pilot Launch — **FIRST real student record allowed** | **`BLOCKED — WITH SUGGESTED FIXES`** | Locked per [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B | Blocked on external legal/CAC/NDPA/DPIA/clinical/MLSCN/pilot-MSA gates (`DEC-001`, `016`–`019`, `021`, `022`). **See §4.1 for exact unblocking steps.** |
 
 ```mermaid
@@ -42,7 +42,7 @@ flowchart LR
     P2 --> P3["Phase 3 (4c937a4)\nMERGED TO MAIN"]
     P3 --> P4["Phase 4 (86a89bb)\nMERGED TO MAIN"]
     P4 --> P5["Phase 5 (b653759)\nMERGED TO MAIN"]
-    P5 --> P6["Phase 6: Gate A\nIN PROGRESS"]
+    P5 --> P6["Phase 6: Gate A\nAWAITING MERGE"]
     P6 --> GB["Gate B: Live Pilot\nBLOCKED"]
     EXT["External WS-4:\nCAC, NDPA, Clinical,\nMLSCN, Pilot MSA"] -.->|"Required to unblock"| GB
 ```
@@ -160,12 +160,12 @@ Each phase follows the vertical-slice workflow (OpenAPI DTO → SQL migration + 
 | **`R-06`** | Remote GitHub Actions CI run | **`CLOSED` *(Phase 1b & 2)*** | Done | Green on `main` (`50946806930`) & `phase-2-core-workflows` (`50949598952`). Enable GitHub branch protection requiring all 3 checks. |
 | **`D-02`** | Duplicate `AuthGuard` inside `m01-identity/api/` | **`CLOSED` *(Phase 2)*** | Done | Extracted to `apps/api/src/shared/security/auth.guard.ts` via `SESSION_VALIDATOR_TOKEN`. |
 | **`R-01`** | In-memory `RateLimitService` & `lastUsedTotpStep` replay map | **`CLOSED` *(Phase 5)*** | Done (`RedisSecurityStore`) | Backed by **Redis 7** (`INCR`/`PEXPIRE` + `SET ... PX ... NX`); verified live across two simulated replicas. |
-| **`R-02`** | Synthetic `mfa_secret_ref` (no KMS envelope encryption yet) | **Open** *(blocks real users)* | Phase 5 / Gate B | Integrate KMS/Vault `AES-256-GCM` envelope encryption for TOTP secrets (`synthetic:` marker already blocked when `APP_ENV === "production"`). |
+| **`R-02`** | Synthetic `mfa_secret_ref` (no KMS envelope encryption yet) | **`CLOSED` *(Phase 6)*** | Done (`KmsEnvelopeService`) | AES-256-GCM envelope encryption (`enc:v1:<keyId>:...`), key rotation via `MFA_ENCRYPTION_KEY_PREV`, tampered-tag rejection & `synthetic:` blocked in `production`. |
 | **`R-03`** | Background worker runtime (`apps/api/src/worker.ts`) | **`CLOSED` *(Phase 5)*** | Done (`outbox-relay.service.ts`) | `FOR UPDATE SKIP LOCKED` outbox relay + expired-session sweeper using `ally_worker` (`NOBYPASSRLS`); verified live in PG16. |
 | **`R-04`** | Web workspace route guards & live API wiring | **`CLOSED` *(Phase 5)*** | Done (`middleware.ts` + 5 UIs) | Next.js session-guard middleware with open-redirect sanitization + live `/api/v1/workspaces/*/bootstrap` fetch across all 5 workspaces. |
 | **`P2-RLS-1`** | `students` RLS visibility (`LAB_%` & pre-claim `user_id IS NULL`) | **`CLOSED` *(Phase 3)*** | Done (`0005`) | Acyclic `student_user_id` ownership column; removed `OR user_id IS NULL` for `STUDENT`; `LAB_%` restricted to assigned appointments/orders. Verified live in PG16. |
 | **`P2-SEC-1`** | `ProviderService.assertLabReadyForRole` internal `SYSTEM_WORKER` read | **Open** *(optional hardening)* | Phase 3+ | Current control exposes `void` only (zero credential leakage). Optionally replace with a narrow SQL `SECURITY DEFINER` boolean function. |
-| **`DEP-MOD`** | `2` moderate `pnpm audit --prod` advisories (`0` high/critical) | **Open** *(informational)* | Phase 3 / 6 | Triage both moderate advisories via `pnpm audit --prod` during next dependency refresh. |
+| **`DEP-MOD`** | `2` moderate `pnpm audit --prod` advisories (`0` high/critical) | **`CLOSED` *(Phase 6)*** | Done (`pnpm.overrides`) | Patched `semver >=7.8.6` and `cron-parser >=5.10.1` via root `pnpm.overrides`; `pnpm audit --prod` reports **`No known vulnerabilities found`**. |
 | **`R-07`** | Non-fatal ESLint Next.js plugin warning in `next build` | **Open** *(informational)* | Phase 5 | Register `@next/eslint-plugin-next` in root `eslint.config.mjs`. |
 | **`R-08`** | OneDrive `apps/web/.next` `EINVAL readlink` flake on local rebuilds | **Open** *(local Windows dev only)* | Local dev | Delete `apps/web/.next` prior to local rebuilds or move repo clone outside OneDrive. |
 | **`R-09`** | Gate B legal/privacy/clinical/MLSCN blockers (`BLK-01`–`08`) | **`BLOCKED` *(Hard Stop)*** | Gate B | See §4.1 (`DEC-001`, `016`–`019`, `021`, `022`). |
@@ -186,6 +186,9 @@ Each phase follows the vertical-slice workflow (OpenAPI DTO → SQL migration + 
 ## 6. Central Reference Document Directory
 
 ### 6.1 Phase Verification, Security & Audit Reports (Repo Root)
+- [`PHASE_6_HARDENING_AND_GATE_A_REPORT.md`](PHASE_6_HARDENING_AND_GATE_A_REPORT.md) — Phase 6 / Gate A hardening summary, `R-02`/`DEP-MOD` closures, `TC-SEC`/`TC-ACC` results & remaining Gate B requirements
+- [`PHASE_6_DR_RESTORE_DRILL_REPORT.md`](PHASE_6_DR_RESTORE_DRILL_REPORT.md) — Live AES-256-GCM encrypted backup & isolated restore drill proof (`7.73 s`, `2|10000|0|0|44`)
+- [`docs/10-quality-assurance/reports/LTR-2026-12-22-PHASE6-LOCAL-BASELINE.md`](docs/10-quality-assurance/reports/LTR-2026-12-22-PHASE6-LOCAL-BASELINE.md) — Local 10,000-student `EXPLAIN ANALYZE` & cross-tenant load benchmark
 - [`PHASE_5_DELIVERY_REPORT.md`](PHASE_5_DELIVERY_REPORT.md) — Phase 5 (`M10`–`M12`, 5 workspaces, `R-01`/`R-03`/`R-04` closures) deliverables, test counts & exit codes
 - [`PHASE_5_SECURITY_AND_RLS_MATRIX.md`](PHASE_5_SECURITY_AND_RLS_MATRIX.md) — Complete 44/44 `FORCE RLS` table inventory, SoD triggers, Redis, worker & middleware proofs
 - [`PHASE_4_DELIVERY_REPORT.md`](PHASE_4_DELIVERY_REPORT.md) — Phase 4 (`M09`) deliverables, webhook replay & double-entry ledger evidence & exit codes

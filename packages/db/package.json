@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "migrate": "node ./dist/migrate.js",
-    "seed:synthetic": "node ./dist/seed/synthetic.seed.js"
+    "seed:synthetic": "node ./dist/seed/synthetic.seed.js",
+    "seed:load": "node ./dist/seed/synthetic-load.seed.js"
   },
   "dependencies": {
     "@ap-care/shared": "workspace:*",
