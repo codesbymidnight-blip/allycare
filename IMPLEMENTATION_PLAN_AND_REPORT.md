@@ -8,9 +8,9 @@
 | **Proposed Operating Entity** | AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — [`DEC-001`](docs/14-governance/DECISION_REGISTER.md))* |
 | **Initial Market** | Nigerian tertiary educational institutions (universities, polytechnics, colleges of education) |
 | **Last Updated** | `2026-12-24` |
-| **`main` Branch** | `b5b41ba` — Phase 6 merged cleanly (`phase-6-hardening-gate-a` @ `4979fe2`, CI Run `51007639290` **`success`**) |
+| **`main` Branch** | `85693a1` — Phase 7 merged cleanly (`phase-7-staging-and-gate-b-prep` @ `a4e0c45`, CI Run `51549278374` **`success`**) |
 | **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
-| **Active Development Branch** | `phase-7-staging-and-gate-b-prep` *(branched off `main` — Phase 7 in progress)* |
+| **Active Development Branch** | `main` *(All engineering phases 0–7 merged; Gate B blocked on external `WS-4` sign-offs)* |
 | **Live Test & Security Baseline** | **`91/91` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`0` prod vulnerabilities (`pnpm audit --prod`)** |
 | **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
 
@@ -31,7 +31,7 @@
 | **Phase 4** | Financial Integrity & Ledger: `M09` configurable kobo `BIGINT` fee schedules (`10,000 bps`), invoices/waivers, vendor-neutral sandbox PSP adapter, HMAC webhook verify + replay guard, balanced immutable double-entry ledger, reconciliation, Maker/Checker refunds | **`COMPLETED & MERGED INTO main`** | `86a89bb` (from `phase-4-finance-ledger` @ `b0feffb`) · CI Run `50967521078` (`success`: 3/3 jobs) | **`63/63` tests PASS**, **`37/37 FORCE RLS`**, **`64` OpenAPI paths**. See [`PHASE_4_DELIVERY_REPORT.md`](PHASE_4_DELIVERY_REPORT.md). *(Live PSP `DEC-014` still required for prod.)* |
 | **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` outbox relay (`R-03`); Redis `R-01`; Next.js middleware `R-04`; accessible 5-workspace UI | **`COMPLETED & MERGED INTO main`** | `b653759` (from `phase-5-workspaces-comms-exports` @ `5ce427b`) · CI Run `50996768656` (`success`: 3/3 jobs) | **`79/79` tests PASS**, **`44/44 FORCE RLS`**, **`86` OpenAPI paths**. Closed `R-01`, `R-03`, `R-04`. See [`PHASE_5_DELIVERY_REPORT.md`](PHASE_5_DELIVERY_REPORT.md). |
 | **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`/`TC-ACC`, `10,000`-student synthetic scale seed + `k6` `TC-PERF-01`–`07` suite, live encrypted DR restore drill (`7.73 s`), `R-02` KMS envelope encryption, `DEP-MOD` closure (`0` vulns), security headers & `X-Ally-Env` guard | **`COMPLETED & MERGED INTO main`** | `b5b41ba` (from `phase-6-hardening-gate-a` @ `4979fe2`) · CI Run `51007639290` (`success`: 3/3 jobs) | **`91/91` tests PASS**, **`0` prod vulnerabilities**, **`44/44 FORCE RLS`**, **`0/50` cross-tenant leaks @ 10k**. See [`PHASE_6_HARDENING_AND_GATE_A_REPORT.md`](PHASE_6_HARDENING_AND_GATE_A_REPORT.md). |
-| **Phase 7** | Pre-Gate B Staging Packaging & Operational Readiness (100% synthetic): multi-stage non-root Dockerfiles (`api`/`worker`/`web`), `docker-compose.staging.yml`, executable `gate-b-preflight.mjs` guard, Tier-0 `staging-smoke.mjs`, and founder-ready [`GATE_B_READINESS_DOSSIER.md`](GATE_B_READINESS_DOSSIER.md) | **`COMPLETED — AWAITING FOUNDER MERGE APPROVAL`** | `phase-7-staging-and-gate-b-prep` *(CI pending push)* | `91/91` tests PASS, `0` prod vulns, `44/44 FORCE RLS`, `gate-b-preflight.mjs` exits `0` (`staging-audit`) & `2` (`require-gate-b` hard stop). |
+| **Phase 7** | Pre-Gate B Staging Packaging & Operational Readiness (100% synthetic): multi-stage non-root Dockerfiles (`api`/`worker`/`web`), `docker-compose.staging.yml`, executable `gate-b-preflight.mjs` guard, Tier-0 `staging-smoke.mjs`, and founder-ready [`GATE_B_READINESS_DOSSIER.md`](GATE_B_READINESS_DOSSIER.md) | **`COMPLETED & MERGED INTO main`** | `85693a1` (from `phase-7-staging-and-gate-b-prep` @ `a4e0c45`) · CI Run `51549278374` (`success`: 3/3 jobs) | `91/91` tests PASS, `0` prod vulns, `44/44 FORCE RLS`, `gate-b-preflight.mjs` exits `0` (`staging-audit`) & `2` (`require-gate-b` hard stop). |
 | **Gate B** | Production Pilot Launch — **FIRST real student record allowed** | **`BLOCKED — WITH SUGGESTED FIXES`** | Locked per [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B | Blocked on external legal/CAC/NDPA/DPIA/clinical/MLSCN/pilot-MSA gates (`DEC-001`, `016`–`019`, `021`, `022`). **See §4.1 for exact unblocking steps.** |
 
 ```mermaid
@@ -44,7 +44,7 @@ flowchart LR
     P3 --> P4["Phase 4 (86a89bb)\nMERGED TO MAIN"]
     P4 --> P5["Phase 5 (b653759)\nMERGED TO MAIN"]
     P5 --> P6["Phase 6 (b5b41ba)\nMERGED TO MAIN"]
-    P6 --> P7["Phase 7: Staging Pack\nAWAITING MERGE"]
+    P6 --> P7["Phase 7 (85693a1)\nMERGED TO MAIN"]
     P7 --> GB["Gate B: Live Pilot\nBLOCKED"]
     EXT["External WS-4:\nCAC, NDPA, Clinical,\nMLSCN, Pilot MSA"] -.->|"Required to unblock"| GB
 ```
