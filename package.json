@@ -17,7 +17,8 @@
     "db:seed:synthetic": "pnpm --filter @ap-care/db seed:synthetic",
     "db:seed:load": "pnpm --filter @ap-care/db seed:load",
     "openapi:generate": "pnpm --filter @ap-care/api openapi:generate",
-    "openapi:check": "pnpm --filter @ap-care/api openapi:check"
+    "openapi:check": "pnpm --filter @ap-care/api openapi:check",
+    "gate-b:preflight": "node infra/scripts/gate-b-preflight.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
