@@ -1,0 +1,116 @@
+# AP Care — Synthetic Staging Stack (100% SYNTHETIC DATA ONLY — Gate B Remains BLOCKED)
+# Unapproved external/government integration flags are explicitly locked to "false".
+# Host PostgreSQL port defaults to 55432 to avoid host port 5432 collisions.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ap-care-staging-postgres
+    environment:
+      POSTGRES_DB: ap_care_staging
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:-synthetic_staging_root_pw_change_me}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55432}:5432"
+    volumes:
+      - ap_care_staging_pg_data:/var/lib/postgresql/data
+      - ./infra/docker/postgres/init-roles.sql:/docker-entrypoint-initdb.d/00-init-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ap_care_staging"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: ap-care-staging-redis
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+      target: api
+    container_name: ap-care-staging-api
+    environment:
+      APP_ENV: staging
+      NODE_ENV: production
+      APP_BRAND_NAME: AP Care
+      API_PORT: "3001"
+      API_HOST: 0.0.0.0
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://127.0.0.1:3000}
+      DATABASE_URL: postgresql://ally_app_rw:${ALLY_APP_PW:-synthetic_app_pw_change_me}@postgres:5432/ap_care_staging
+      DATABASE_AUTH_URL: postgresql://ally_auth_svc:${ALLY_AUTH_PW:-synthetic_auth_pw_change_me}@postgres:5432/ap_care_staging
+      DATABASE_WORKER_URL: postgresql://ally_worker:${ALLY_WORKER_PW:-synthetic_worker_pw_change_me}@postgres:5432/ap_care_staging
+      REDIS_URL: redis://redis:6379
+      SESSION_SECRET: ${SESSION_SECRET:-synthetic_staging_session_secret_do_not_use_in_prod_0123456789}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-synthetic_staging_mfa_key_32bytes_0123456789abcdef}
+      INT_NDLEA_ENABLED: "false"
+      INT_SIS_ENABLED: "false"
+      INT_IDV_NIN_ENABLED: "false"
+      INT_LIS_ENABLED: "false"
+      INT_PSP_LIVE: "false"
+      INT_SMS_LIVE: "false"
+      INT_EMAIL_LIVE: "false"
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+      target: worker
+    container_name: ap-care-staging-worker
+    environment:
+      APP_ENV: staging
+      NODE_ENV: production
+      APP_BRAND_NAME: AP Care
+      DATABASE_URL: postgresql://ally_app_rw:${ALLY_APP_PW:-synthetic_app_pw_change_me}@postgres:5432/ap_care_staging
+      DATABASE_AUTH_URL: postgresql://ally_auth_svc:${ALLY_AUTH_PW:-synthetic_auth_pw_change_me}@postgres:5432/ap_care_staging
+      DATABASE_WORKER_URL: postgresql://ally_worker:${ALLY_WORKER_PW:-synthetic_worker_pw_change_me}@postgres:5432/ap_care_staging
+      REDIS_URL: redis://redis:6379
+      SESSION_SECRET: ${SESSION_SECRET:-synthetic_staging_session_secret_do_not_use_in_prod_0123456789}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-synthetic_staging_mfa_key_32bytes_0123456789abcdef}
+      INT_NDLEA_ENABLED: "false"
+      INT_SIS_ENABLED: "false"
+      INT_IDV_NIN_ENABLED: "false"
+      INT_LIS_ENABLED: "false"
+      INT_PSP_LIVE: "false"
+      INT_SMS_LIVE: "false"
+      INT_EMAIL_LIVE: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_APP_ENV: staging
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://127.0.0.1:3001}
+    container_name: ap-care-staging-web
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_ENV: staging
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://127.0.0.1:3001}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  ap_care_staging_pg_data:
