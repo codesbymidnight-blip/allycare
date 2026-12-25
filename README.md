@@ -4,9 +4,9 @@
 > **Parent Organisation:** Ally Partners  
 > **Product (Working Name):** **AP Care** *(formerly `Ally Care` in `SRC-001`/`SRC-002`; never abbreviate to standalone `APC`)*  
 > **Proposed Operating Entity:** AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — [`DEC-001`](docs/14-governance/DECISION_REGISTER.md) / [`NAME_AND_TRADEMARK_RISK.md`](docs/01-market-research/NAME_AND_TRADEMARK_RISK.md))*  
-> **Current Milestone:** Phases 1, 1b & 2 merged on `main` (`ddbe4bc` / `4dfee92`) · Phase 3 (`M07`–`M08`) complete on `phase-3-clinical-safety` (`290b10e`, CI Run `50953427035` green)  
-> **Live Baseline:** **`56/56` tests PASS** · **`27/27` operational tables `FORCE RLS`** · **`52` canonical OpenAPI 3.1 paths** · **`0` high/critical audit advisories**  
-> **Central Tracker:** See [`IMPLEMENTATION_PLAN_AND_REPORT.md`](IMPLEMENTATION_PLAN_AND_REPORT.md) for the complete implementation plan, phase statuses, blockers, and suggested fixes.
+> **Current Milestone:** Phases 0–8 merged on `main` (`1640666`, Phase 8 CI Run [`51858083087`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51858083087) `success`) · Phase 9 (`phase-9-workflow-integration`) active  
+> **Live Baseline:** **`93/93` tests PASS** (`0` skipped) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`30/30` static Next.js pages (`24` canonical workspace routes)** · **`0` production vulnerabilities (`pnpm audit --prod`)**  
+> **Central Tracker:** See [`IMPLEMENTATION_PLAN_AND_REPORT.md`](IMPLEMENTATION_PLAN_AND_REPORT.md) and [`docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md) (`RDM-007`).
 
 ---
 
@@ -25,13 +25,19 @@
 4. **AP Care Operations Console** (`/ops/dashboard`) — Institution/lab onboarding, programme setup, queues, audit monitoring (**no blanket clinical-record access**; Break-Glass `FR-055` required).
 5. **Quality & Audit Workspace** (`/qa/dashboard`) — Lab credential verification (SoD), audit trail explorer, QA/CAPA & compliance oversight.
 
-### Modular Monolith Status (`M01`–`M12`)
-| Modules | Status |
+### Modular Monolith & Pre-Gate B Status (`M01`–`M12`, Phases 0–12)
+| Modules / Track | Status |
 |---|---|
 | `M01` Identity & Membership · `M02` Tenant & Institution · `M12` Audit Core | **Merged on `main`** (Phase 1b) |
 | `M03` Programmes · `M04` Student Onboarding & Consent · `M05` Partner Labs · `M06` Scheduling | **Merged on `main`** (Phase 2) |
-| `M07` Screening Orders & CoC · `M08` Results, Dual-Control MLS & Releases | **Complete on `phase-3-clinical-safety`** (awaiting merge approval) |
-| `M09` Finance & Double-Entry Ledger · `M10` Comms/DLQ · `M11` Dashboards/Exports · Full 50-Screen UI | **Planned** (Phases 4–6) |
+| `M07` Screening Orders & CoC · `M08` Results, Dual-Control MLS & Releases | **Merged on `main`** (Phase 3) |
+| `M09` Finance & Double-Entry Ledger (`BIGINT` kobo, sandbox PSP, Maker/Checker refunds) | **Merged on `main`** (Phase 4) |
+| `M10` Comms/DLQ · `M11` Dashboards, `k`-Suppression & Async Exports · `M12` Support/CAPA/Break-Glass | **Merged on `main`** (Phase 5) |
+| Phase 6 Hardening & Gate A Exit (`TC-SEC`/`TC-ACC`, `10k` seed, `k6` suite, DR drill `7.73 s`, KMS envelope) | **Merged on `main`** (Phase 6) |
+| Phase 7 Staging Packaging & Gate B Guard (`api`/`worker`/`web` Dockerfiles, `gate-b-preflight.mjs`, Dossier) | **Merged on `main`** (Phase 7) |
+| **Phase 8 (Opt A / Track A):** Shared UI Library & **24 Canonical Workspace Routes** (`30/30` static pages) | **Merged on `main`** (`1640666`, Phase 8 CI green) |
+| **Phase 9 (Opt A / Track B):** Controlled Workflow Integration (typed CSRF/cookie API client) | **In Progress** (`phase-9-workflow-integration`) |
+| **Phases 10–12:** Track C Playwright/A11y · Opt C Cloud Staging Pack · Opt B `WS-4` Founder Prep Pack | **Planned** (see [`PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md)) |
 
 ---
 
@@ -73,11 +79,7 @@ cd allycare
 pnpm install --frozen-lockfile
 ```
 
-*(If you want to run the latest Phase 3 clinical modules before they are merged to `main`, check out `phase-3-clinical-safety`:)*
-
-```bash
-git checkout phase-3-clinical-safety
-```
+*(Note: `main` contains all merged phases through Phase 8. To follow active Phase 9 integration work, check out `phase-9-workflow-integration` once branched.)*
 
 ---
 
@@ -137,10 +139,11 @@ pnpm build
 
 ### Step 5 — Run Database Migrations & Seed Synthetic Fixtures
 
-Migrations run strictly as the DDL role `ally_migrator` (`0001` through `0005`, enabling **`FORCE ROW LEVEL SECURITY` on all 27 operational tables**). The seed script populates 2 synthetic tenants, 14 synthetic users, and 3 synthetic partner labs using transaction-scoped `SET LOCAL`.
+Migrations run strictly as the DDL role `ally_migrator` (`0001` through `0007`, enabling **`FORCE ROW LEVEL SECURITY` on all 44 operational tables**). The seed script populates 2 synthetic tenants, 19 synthetic users, and 3 synthetic partner labs using transaction-scoped `SET LOCAL` (note: `db:seed:synthetic` aborts intentionally under `NODE_ENV=production`).
 
 **Windows PowerShell:**
 ```powershell
+$env:NODE_ENV="development"
 $env:DATABASE_MIGRATOR_URL="postgresql://ally_migrator:synthetic_migrator_pw_change_me@127.0.0.1:55432/ap_care_dev"
 pnpm db:migrate
 pnpm db:seed:synthetic
@@ -148,14 +151,15 @@ pnpm db:seed:synthetic
 
 **macOS / Linux (Bash / Zsh):**
 ```bash
+export NODE_ENV=development
 export DATABASE_MIGRATOR_URL="postgresql://ally_migrator:synthetic_migrator_pw_change_me@127.0.0.1:55432/ap_care_dev"
 pnpm db:migrate
 pnpm db:seed:synthetic
 ```
 
 Expected output:
-- `Applied 5 migration(s): 0001_phase1_foundations.sql, ..., 0005_phase3_clinical_safety.sql`
-- `Seeded synthetic fixtures cleanly (2 tenants, 14 synthetic users, 3 synthetic partner labs; TEN-SYN-A & TEN-SYN-B).`
+- `Applied 7 migration(s): 0001_phase1_foundations.sql, ..., 0007_phase5_comms_exports_qa.sql`
+- `Seeded synthetic fixtures cleanly (2 tenants, 19 synthetic users, 3 synthetic partner labs; TEN-SYN-A & TEN-SYN-B).`
 
 *(Both commands are idempotent — re-running them prints `0 new migrations applied` and keeps fixtures intact.)*
 
@@ -205,7 +209,7 @@ Expected `/health/ready` checks: live PostgreSQL connectivity (`SELECT 1`).
 | **Sign-In (POST + CSRF)** | http://localhost:3000/auth/sign-in |
 | **MFA Verification (TOTP)** | http://localhost:3000/auth/mfa |
 | **API Base (`/api/v1`)** | http://localhost:3001/api/v1 |
-| **Swagger / OpenAPI Docs (dev only)** | http://localhost:3001/api/docs |
+| **OpenAPI JSON Contract (dev only)** | http://localhost:3001/api/docs-json |
 | **API Liveness / Readiness** | http://localhost:3001/health/live · http://localhost:3001/health/ready |
 | **PostgreSQL 16 (Docker)** | `127.0.0.1:55432` (db: `ap_care_dev`) |
 | **Redis 7** | `127.0.0.1:6379` |
@@ -284,11 +288,11 @@ SESSION_SECRET="synthetic_local_test_secret_do_not_use_in_production_0123456789"
 pnpm test
 ```
 
-### C. Verify All 27 Operational Tables Enforce `FORCE RLS`
+### C. Verify All 44 Operational Tables Enforce `FORCE RLS`
 ```bash
 docker exec ap-care-postgres psql -U postgres -d ap_care_dev -c "SELECT count(*) FILTER (WHERE relrowsecurity AND relforcerowsecurity) AS force_rls_tables, count(*) AS total_non_mig_tables FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND c.relname<>'schema_migrations';"
 ```
-Expected: **`27 | 27`**.
+Expected: **`44 | 44`**.
 
 ### D. Regenerate OpenAPI Contract After Changing Routes/DTOs
 ```bash
@@ -317,7 +321,7 @@ docker compose down -v
 | **`ERR_PNPM_BAD_PM_VERSION` / multiple pnpm versions** | Wrong global `pnpm` version | Use `pnpm@10.34.10` (`npm install -g pnpm@10.34.10`). |
 | **`/health/ready` fails or API crashes on start** | Containers not healthy or `.env` not loaded | Verify `docker compose ps` shows `healthy`, and launch API with `node --env-file=.env ./apps/api/dist/main.js`. |
 | **`REQUIRE_DB_TESTS=true` fails with missing URL** | Missing one of the 5 test DB env vars | Copy all 5 URLs + `SESSION_SECRET` from Section 5.B. |
-| **Test login returns `429`** | Exceeded `20/min` in-memory rate limit on repeated rapid runs | Wait 60 seconds or restart the API process (Redis-backed rate limiting arrives in Phase 5, `R-01`). |
+| **Test login returns `429`** | Exceeded `20/min` Redis-backed rate limit on repeated rapid runs | Wait 60 seconds or flush local test Redis keys (`docker exec ap-care-redis redis-cli FLUSHDB`). |
 
 ---
 
@@ -326,19 +330,21 @@ docker compose down -v
 ```text
 ally-care/
 ├── apps/
-│   ├── api/                         # NestJS 11 + Fastify 5 modular monolith (M01–M08, M12)
-│   │   ├── openapi.json             # Canonical OpenAPI 3.1 contract (52 paths)
-│   │   └── src/modules/             # m01..m08 + m12 (domain / application / infrastructure / api)
-│   └── web/                         # Next.js 15 + React 19 + Tailwind v4 (5 shells + POST/CSRF auth)
+│   ├── api/                         # NestJS 11 + Fastify 5 modular monolith (M01–M12)
+│   │   ├── openapi.json             # Canonical OpenAPI 3.1 contract (86 paths)
+│   │   └── src/modules/             # m01..m12 (domain / application / infrastructure / api)
+│   └── web/                         # Next.js 15 + React 19 + Tailwind v4 (24 workspace routes, 30 static pages)
 ├── packages/
 │   ├── shared/                      # Canonical roles, error codes, tokens, synthetic guards, UUIDv7
-│   └── db/                          # Drizzle ORM schemas, SQL migrations (0001..0005), seed & RLS tests
-├── infra/docker/postgres/           # init-roles.sql (4 least-privilege NOBYPASSRLS roles)
+│   └── db/                          # Drizzle ORM schemas, SQL migrations (0001..0007), seed & RLS tests
+├── infra/                           # Dockerfiles (api/worker/web), init-roles.sql, gate-b-preflight.mjs, staging-smoke.mjs
+├── tests/load/                      # k6 TC-PERF-01..07 synthetic scale benchmark suite
 ├── source-materials/                # Preserved SRC-001 (.docx), SRC-002 (.zip) & brand assets
 ├── docs/                            # 16 specification suites (product, UX, design, arch, security, QA)
 ├── .agents/                         # Persistent constraint rules & 12 reusable Agent Skills
 ├── IMPLEMENTATION_PLAN_AND_REPORT.md # Central hub: status board, blockers & roadmap
-├── PHASE_1_*.md / PHASE_1B_*.md / PHASE_2_*.md / PHASE_3_*.md  # Phase delivery & security reports
+├── GATE_B_READINESS_DOSSIER.md      # External WS-4 Gate B checklist & sign-off dossier
+├── PHASE_*.md                       # Phase 1–8 delivery, verification & security reports
 ├── AGENTS.md / GEMINI.md            # Coding-agent instructions
 ├── docker-compose.yml               # Local PG16 (55432), Redis 7, MinIO, Mailpit, optional ClamAV
 └── .env.example                     # Synthetic local environment template
