@@ -111,6 +111,7 @@ export default function LabReferralsPage() {
             className="min-h-[44px] min-w-[200px] flex-1 rounded-lg border border-[#6E7C91] bg-white px-3 text-sm"
           />
           <select
+            aria-label="Confirmatory result outcome"
             value={confOutcome}
             onChange={(e) => setConfOutcome(e.target.value)}
             className="min-h-[44px] rounded-lg border border-[#6E7C91] bg-white px-3 text-sm"

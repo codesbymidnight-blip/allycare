@@ -13,6 +13,7 @@
     "lint": "eslint apps packages",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
+    "test:e2e": "playwright test",
     "db:migrate": "pnpm --filter @ap-care/db migrate",
     "db:seed:synthetic": "pnpm --filter @ap-care/db seed:synthetic",
     "db:seed:load": "pnpm --filter @ap-care/db seed:load",
@@ -21,6 +22,8 @@
     "gate-b:preflight": "node infra/scripts/gate-b-preflight.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.15.0",
     "eslint": "^9.26.0",
     "typescript": "^5.8.3",
