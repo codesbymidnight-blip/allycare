@@ -2,32 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3001";
-
-const WORKSPACE_HOME_BY_ROLE: Readonly<Record<string, string>> = {
-  STUDENT: "/student/home",
-  LAB_RECEPTION: "/lab/dashboard",
-  LAB_SCIENTIST_MLS: "/lab/dashboard",
-  LAB_DIRECTOR_AUTH: "/lab/dashboard",
-  UNI_PROG_ADMIN: "/institution/dashboard",
-  UNI_FINANCE_OBSERVER: "/institution/dashboard",
-  UNI_CLINICAL_AUTH_VIEWER: "/institution/dashboard",
-  OPS_SUPPORT: "/ops/dashboard",
-  OPS_ONBOARDING: "/ops/dashboard",
-  OPS_FINANCE: "/ops/dashboard",
-  OPS_SUPER_ADMIN: "/ops/dashboard",
-  QA_AUDITOR: "/qa/dashboard"
-};
-
-function readCookie(name: string): string {
-  if (typeof document === "undefined") return "";
-  const match = document.cookie
-    .split(";")
-    .map((part) => part.trim())
-    .find((part) => part.startsWith(`${name}=`));
-  return match ? decodeURIComponent(match.slice(name.length + 1)) : "";
-}
+import {
+  ApiError,
+  apiGet,
+  apiPost,
+  WORKSPACE_HOME_BY_ROLE
+} from "@/lib/api-client";
 
 export function MfaForm() {
   const router = useRouter();
@@ -41,36 +21,19 @@ export function MfaForm() {
     setSubmitting(true);
 
     try {
-      const csrfToken = readCookie("ap_care_csrf");
-      const response = await fetch(`${API_BASE}/api/v1/auth/mfa/verify`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          "X-CSRF-Token": csrfToken
-        },
-        body: JSON.stringify({ code: code.trim() })
-      });
-
-      if (!response.ok) {
-        const body = (await response.json().catch(() => null)) as { message?: string } | null;
-        setErrorMessage(body?.message ?? "Verification code was invalid or expired.");
-        return;
-      }
-
+      await apiPost("/api/v1/auth/mfa/verify", { code: code.trim() });
       setCode("");
-      const meRes = await fetch(`${API_BASE}/api/v1/auth/me`, {
-        method: "GET",
-        credentials: "include"
-      });
-      if (!meRes.ok) {
-        router.push("/auth/sign-in");
-        return;
-      }
-      const me = (await meRes.json()) as { activeRole?: string };
+
+      const me = await apiGet<{ activeRole?: string }>("/api/v1/auth/me");
       router.push(WORKSPACE_HOME_BY_ROLE[me.activeRole ?? ""] ?? "/institution/dashboard");
-    } catch {
-      setErrorMessage("Unable to reach the verification service. Please try again.");
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        setErrorMessage(err.detail || "Verification code was invalid or expired.");
+      } else if (err instanceof ApiError) {
+        setErrorMessage(err.detail);
+      } else {
+        setErrorMessage("Unable to reach the verification service. Please try again.");
+      }
     } finally {
       setSubmitting(false);
     }

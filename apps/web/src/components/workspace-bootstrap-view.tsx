@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { apiGet, formatApiError } from "@/lib/api-client";
 import { StatusChip } from "./status-chip";
+import { ErrorBanner, LoadingSkeleton } from "./ui/states";
 
 interface BootstrapResponse {
   readonly workspace: string;
@@ -11,8 +13,6 @@ interface BootstrapResponse {
   readonly summary: Record<string, unknown>;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
-
 export function WorkspaceBootstrapView({
   workspaceKey,
   emptyHint
@@ -21,37 +21,20 @@ export function WorkspaceBootstrapView({
   readonly emptyHint: string;
 }) {
   const [data, setData] = useState<BootstrapResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ message: string; correlationId?: string } | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${API_BASE}/api/v1/workspaces/${workspaceKey}/bootstrap`, {
-        method: "GET",
-        credentials: "include",
-        headers: { Accept: "application/json" }
-      });
-      if (res.status === 401) {
-        setError("Authentication required. Please sign in to load live workspace metrics.");
-        setData(null);
-        return;
-      }
-      if (res.status === 403) {
-        setError("Access denied. Your active role does not have permission for this workspace.");
-        setData(null);
-        return;
-      }
-      if (!res.ok) {
-        setError(`Unable to load workspace summary (HTTP ${res.status}).`);
-        setData(null);
-        return;
-      }
-      const json = (await res.json()) as BootstrapResponse;
+      const json = await apiGet<BootstrapResponse>(
+        `/api/v1/workspaces/${workspaceKey}/bootstrap`
+      );
       setData(json);
-    } catch {
-      setError("Network unavailable. Verify the AP Care API is running and retry.");
+    } catch (err) {
+      const formatted = formatApiError(err);
+      setError({ message: formatted.message, correlationId: formatted.correlationId });
       setData(null);
     } finally {
       setLoading(false);
@@ -63,31 +46,16 @@ export function WorkspaceBootstrapView({
   }, [load]);
 
   if (loading) {
-    return (
-      <div
-        aria-busy="true"
-        className="rounded-xl border border-[#DCE2EC] bg-white p-4 text-sm text-[#5E5399]"
-      >
-        Loading live workspace status…
-      </div>
-    );
+    return <LoadingSkeleton rows={3} />;
   }
 
   if (error) {
     return (
-      <div
-        role="alert"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
-      >
-        <span>{error}</span>
-        <button
-          type="button"
-          onClick={() => void load()}
-          className="rounded-md border border-[#991B1B] bg-white px-3 py-1 text-xs font-semibold text-[#991B1B]"
-        >
-          Retry
-        </button>
-      </div>
+      <ErrorBanner
+        message={error.message}
+        correlationId={error.correlationId}
+        onRetry={() => void load()}
+      />
     );
   }
 

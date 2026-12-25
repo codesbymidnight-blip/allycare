@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState, type ReactNode } from "react";
+import { apiGet, apiPost, WORKSPACE_HOME_BY_ROLE } from "@/lib/api-client";
 import { StatusChip } from "./status-chip";
 import { ModalDrawer } from "./ui/modal-drawer";
 import { NotificationCenter } from "./ui/notification-center";
@@ -10,6 +11,19 @@ import { NotificationCenter } from "./ui/notification-center";
 export interface WorkspaceNavItem {
   readonly label: string;
   readonly href: string;
+}
+
+interface SessionMembership {
+  readonly id: string;
+  readonly roleCode: string;
+  readonly tenantId?: string | null;
+}
+
+interface MePayload {
+  readonly email?: string;
+  readonly activeRole?: string;
+  readonly activeMembershipId?: string;
+  readonly memberships?: readonly SessionMembership[];
 }
 
 export function WorkspaceShell({
@@ -28,11 +42,55 @@ export function WorkspaceShell({
   readonly children: ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [session, setSession] = useState<MePayload | null>(null);
+  const [signingOut, setSigningOut] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    apiGet<MePayload>("/api/v1/auth/me")
+      .then((me) => {
+        if (active) setSession(me);
+      })
+      .catch(() => {
+        if (active) setSession(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   function isActive(href: string): boolean {
     const clean = href.split("#")[0] ?? href;
     return pathname === clean;
+  }
+
+  async function handleLogout() {
+    setSigningOut(true);
+    try {
+      await apiPost("/api/v1/auth/logout", {});
+    } catch {
+      // Clear navigation even if session was already expired
+    } finally {
+      setSession(null);
+      setSigningOut(false);
+      router.push("/auth/sign-in");
+    }
+  }
+
+  async function handleContextSwitch(membershipId: string) {
+    if (!membershipId || membershipId === session?.activeMembershipId) return;
+    try {
+      const res = await apiPost<{ activeRole?: string }>("/api/v1/auth/context-switch", {
+        membershipId
+      });
+      const target = WORKSPACE_HOME_BY_ROLE[res.activeRole ?? ""] ?? "/";
+      router.push(target);
+      router.refresh();
+    } catch {
+      // Server enforces RBAC/membership check; stay on current page
+    }
   }
 
   return (
@@ -63,17 +121,49 @@ export function WorkspaceShell({
             </span>
             <h1 className="text-sm font-semibold text-[#272968] sm:text-base">{workspaceTitle}</h1>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="hidden md:inline-flex">
               <StatusChip label={workspaceBadge} tone="teal" />
             </span>
+            {session?.activeRole ? (
+              <span className="hidden lg:inline-flex">
+                <StatusChip label={session.activeRole} tone="purple" />
+              </span>
+            ) : null}
+            {session?.memberships && session.memberships.length > 1 ? (
+              <label className="hidden sm:inline-flex">
+                <span className="sr-only">Switch active workspace membership</span>
+                <select
+                  value={session.activeMembershipId ?? ""}
+                  onChange={(e) => void handleContextSwitch(e.target.value)}
+                  className="min-h-[40px] rounded-lg border border-[#DCE2EC] bg-white px-2 text-xs font-medium text-[#272968]"
+                >
+                  {session.memberships.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.roleCode}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
             <NotificationCenter />
-            <Link
-              href="/auth/sign-in"
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-[#3B3E95] px-3 py-1.5 text-xs font-semibold text-[#3B3E95] hover:bg-[#F1EFFA] focus:outline-none focus:ring-2 focus:ring-[#3B3E95]"
-            >
-              Switch Account
-            </Link>
+            {session ? (
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={() => void handleLogout()}
+                className="inline-flex min-h-[40px] items-center rounded-lg border border-[#3B3E95] px-3 py-1.5 text-xs font-semibold text-[#3B3E95] hover:bg-[#F1EFFA] focus:outline-none focus:ring-2 focus:ring-[#3B3E95] disabled:opacity-60"
+              >
+                {signingOut ? "Signing out..." : "Sign Out"}
+              </button>
+            ) : (
+              <Link
+                href="/auth/sign-in"
+                className="inline-flex min-h-[40px] items-center rounded-lg border border-[#3B3E95] px-3 py-1.5 text-xs font-semibold text-[#3B3E95] hover:bg-[#F1EFFA] focus:outline-none focus:ring-2 focus:ring-[#3B3E95]"
+              >
+                Switch Account
+              </Link>
+            )}
           </div>
         </div>
         <nav
