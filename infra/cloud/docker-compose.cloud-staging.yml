@@ -1,0 +1,102 @@
+# AP Care — Cloud Synthetic Staging Compose (Modular Monolith — ADR-001 / ADR-012)
+# Connects non-root API, Worker, Web & TLS Caddy proxy to external managed PG16 + Redis 7.
+# Validate locally without secrets:
+#   docker compose -f infra/cloud/docker-compose.cloud-staging.yml --env-file infra/cloud/.env.staging.example config --quiet
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: ap-care-cloud-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      STAGING_WEB_DOMAIN: ${STAGING_WEB_DOMAIN}
+      STAGING_API_DOMAIN: ${STAGING_API_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+      target: api
+    container_name: ap-care-cloud-api
+    restart: unless-stopped
+    env_file:
+      - ${STAGING_ENV_FILE:-.env.staging.example}
+    environment:
+      APP_ENV: staging
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: "3001"
+      INT_NDLEA_ENABLED: "false"
+      INT_SIS_ENABLED: "false"
+      INT_IDV_NIN_ENABLED: "false"
+      INT_LIS_ENABLED: "false"
+      INT_PSP_LIVE: "false"
+      INT_SMS_LIVE: "false"
+      INT_EMAIL_LIVE: "false"
+    expose:
+      - "3001"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+      target: worker
+    container_name: ap-care-cloud-worker
+    restart: unless-stopped
+    env_file:
+      - ${STAGING_ENV_FILE:-.env.staging.example}
+    environment:
+      APP_ENV: staging
+      NODE_ENV: production
+      INT_NDLEA_ENABLED: "false"
+      INT_SIS_ENABLED: "false"
+      INT_IDV_NIN_ENABLED: "false"
+      INT_LIS_ENABLED: "false"
+      INT_PSP_LIVE: "false"
+      INT_SMS_LIVE: "false"
+      INT_EMAIL_LIVE: "false"
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_APP_ENV: staging
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+    container_name: ap-care-cloud-web
+    restart: unless-stopped
+    env_file:
+      - ${STAGING_ENV_FILE:-.env.staging.example}
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_ENV: staging
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  caddy_data:
+  caddy_config:

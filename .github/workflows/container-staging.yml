@@ -1,0 +1,115 @@
+name: AP Care Container Build & Trivy Scan (Synthetic Staging)
+
+on:
+  push:
+    branches: [main, phase-11-cloud-staging-pack]
+    paths:
+      - "infra/**"
+      - ".github/workflows/container-staging.yml"
+  pull_request:
+    paths:
+      - "infra/**"
+      - ".github/workflows/container-staging.yml"
+  workflow_dispatch:
+    inputs:
+      staging_api_url:
+        description: "Optional deployed synthetic staging API URL for post-deploy smoke test"
+        required: false
+        type: string
+      staging_web_url:
+        description: "Optional deployed synthetic staging Web URL for post-deploy smoke test"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-scan:
+    name: Validate Cloud Pack, Build Staging Images & Trivy Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Cloud Staging Pack integrity & flag locks
+        run: node infra/scripts/validate-cloud-pack.mjs
+
+      - name: Validate Docker Compose staging manifests
+        run: |
+          docker compose -f docker-compose.staging.yml config --quiet
+          docker compose -f infra/cloud/docker-compose.cloud-staging.yml --env-file infra/cloud/.env.staging.example config --quiet
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build api staging image (non-root)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/api.Dockerfile
+          target: api
+          load: true
+          tags: ap-care-api:staging
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Build worker staging image (non-root)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/api.Dockerfile
+          target: worker
+          load: true
+          tags: ap-care-worker:staging
+          cache-from: type=gha,scope=worker
+          cache-to: type=gha,mode=max,scope=worker
+
+      - name: Build web staging image (NEXT_PUBLIC_APP_ENV=staging)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/web.Dockerfile
+          build-args: |
+            NEXT_PUBLIC_APP_ENV=staging
+            NEXT_PUBLIC_API_URL=http://127.0.0.1:3001
+          load: true
+          tags: ap-care-web:staging
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+      - name: Trivy scan — ap-care-api:staging (CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: ap-care-api:staging
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Trivy scan — ap-care-worker:staging (CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: ap-care-worker:staging
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Trivy scan — ap-care-web:staging (CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: ap-care-web:staging
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Optional post-deploy synthetic staging smoke test
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.staging_api_url != '' && inputs.staging_web_url != '' }}
+        env:
+          API_URL: ${{ inputs.staging_api_url }}
+          WEB_URL: ${{ inputs.staging_web_url }}
+        run: node infra/scripts/staging-smoke.mjs --api="$API_URL" --web="$WEB_URL"
