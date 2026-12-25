@@ -55,7 +55,7 @@ Phase 11 packages the AP Care modular monolith (**`api`**, **`worker`**, **`web`
 ## 4. Residual Risks & Phase 12 Hand-Off
 
 - **Cloud Residency & Provider Selection (`DEC-017`):** Terraform uses platform-neutral `terraform_data` blueprint resources until written NDPA 2023 cross-border legal opinion approves the production cloud region and provider.
-- **Trivy Base Image Scan (Remote CI):** Remote `.github/workflows/container-staging.yml` executes live Docker builds and Trivy CVE scans against `node:22-alpine` on Ubuntu; any fixable CRITICAL/HIGH image advisories surfaced by Trivy will be addressed prior to merge.
+- **Trivy Base Image Scan (`api`, `worker`, `web`):** Hardened `infra/docker/{api,web}.Dockerfile` by adding a `prod-deps` stage (`pnpm install --frozen-lockfile --prod`), removing empty `packages/shared/node_modules` copies, running `apk upgrade --no-cache`, stripping bundled `npm`/`npx`/`corepack`, and launching `next` directly. Verified locally with `aquasec/trivy:latest image --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1` → **`TRIVY_API_EXIT=0`**, **`TRIVY_WEB_EXIT=0`**.
 - **Gate B Remains `NO-GO (BLOCKED)`:** Ready to proceed to **Phase 12 (Option B — External `WS-4` Founder Legal, Clinical & Pen-Test Prep Pack)** so counsel, DPCO, MLSCN adviser, pen-tester, and pilot institution reviews can run in parallel.
 
 **STOP CONDITION:** Awaiting explicit founder approval to merge `phase-11-cloud-staging-pack` into `main` and begin **Phase 12 (Option B — External `WS-4` Founder Prep Pack)**.

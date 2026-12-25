@@ -41,7 +41,6 @@ RUN apk upgrade --no-cache \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/lib/node_modules/corepack /usr/local/bin/corepack \
   && addgroup -S -g 1001 apcare && adduser -S -u 1001 -G apcare apcare
 COPY --from=prod-deps --chown=apcare:apcare /app/node_modules ./node_modules
-COPY --from=prod-deps --chown=apcare:apcare /app/packages/shared/node_modules ./packages/shared/node_modules
 COPY --from=prod-deps --chown=apcare:apcare /app/apps/web/node_modules ./apps/web/node_modules
 COPY --from=build --chown=apcare:apcare /app/packages/shared/package.json ./packages/shared/
 COPY --from=build --chown=apcare:apcare /app/packages/shared/dist ./packages/shared/dist
