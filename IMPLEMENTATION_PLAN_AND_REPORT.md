@@ -8,9 +8,9 @@
 | **Proposed Operating Entity** | AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — [`DEC-001`](docs/14-governance/DECISION_REGISTER.md))* |
 | **Initial Market** | Nigerian tertiary educational institutions (universities, polytechnics, colleges of education) |
 | **Last Updated** | `2026-12-26` |
-| **`main` Branch** | `934273e` — Phase 9 merged (`phase-9-workflow-integration` @ `1bf22a1`, CI Run [`51859999866`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51859999866) **`success`**) |
+| **`main` Branch** | `5453d3b` — Phase 10 merged (`phase-10-visual-qa-a11y` @ `21354e3`, CI Run [`51862577535`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51862577535) **`success`**) |
 | **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
-| **Active Development Branch** | `phase-10-visual-qa-a11y` *(Phase 10 complete — awaiting founder merge approval)* |
+| **Active Development Branch** | `phase-11-cloud-staging-pack` *(Phase 11 in progress)* |
 | **Live Test & Security Baseline** | **`98/98` unit/integration + `66/66` Playwright/`axe-core` E2E PASS (`164/164` total, `0` skipped)** · **`44/44` `FORCE RLS`** · **`86` OpenAPI 3.1 paths** · **`30/30` static pages** · **`0` prod vulns** |
 | **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
 
@@ -34,8 +34,8 @@
 | **Phase 7** | Pre-Gate B Staging Packaging & Operational Readiness (100% synthetic): multi-stage non-root Dockerfiles (`api`/`worker`/`web`), `docker-compose.staging.yml`, executable `gate-b-preflight.mjs` guard, Tier-0 `staging-smoke.mjs`, and founder-ready [`GATE_B_READINESS_DOSSIER.md`](GATE_B_READINESS_DOSSIER.md) | **`COMPLETED & MERGED INTO main`** | `85693a1` (from `phase-7-staging-and-gate-b-prep` @ `a4e0c45`) · CI Run `51549278374` (`success`: 3/3 jobs) | `91/91` tests PASS, `0` prod vulns, `44/44 FORCE RLS`, `gate-b-preflight.mjs` exits `0` (`staging-audit`) & `2` (`require-gate-b` hard stop). |
 | **Phase 8** | **Option A / Track A — Product UI Completion:** shared UI component system (`DataTable`, `AccessibleChartWithTable`, `ModalDrawer`, `NotificationCenter`, empty/loading/error states) & full **24-route** responsive screen trees across all 5 workspaces (100% synthetic) | **`COMPLETED & MERGED INTO main`** | `1640666` (from `phase-8-ui-completion` @ `8476fe5`) · CI Run [`51858083087`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51858083087) (`success`: 3/3 jobs) | **`93/93` tests PASS**, **`30/30` static pages**, **`0` prod vulns**. See [`PHASE_8_UI_COMPLETION_REPORT.md`](PHASE_8_UI_COMPLETION_REPORT.md). |
 | **Phase 9** | **Option A / Track B — Controlled Workflow Integration:** typed CSRF/cookie API client wiring all 5 workspaces to existing `86` `/api/v1/*` endpoints under RBAC/ABAC/RLS controls | **`COMPLETED & MERGED INTO main`** | `934273e` (from `phase-9-workflow-integration` @ `1bf22a1`) · CI Run [`51859999866`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51859999866) (`success`: 3/3 jobs) | **`98/98` tests PASS**, **`30/30` static pages**, **`0` prod vulns**, Gate B exit `2`. See [`PHASE_9_WORKFLOW_INTEGRATION_REPORT.md`](PHASE_9_WORKFLOW_INTEGRATION_REPORT.md). |
-| **Phase 10** | **Option A / Track C — Visual QA, Playwright E2E & A11y:** automated Playwright + `@axe-core/playwright` (`1280px` & `360px`), keyboard/reflow/touch-target checks & manual NVDA/TalkBack sign-off workbook | **`COMPLETED — AWAITING MERGE APPROVAL`** | `phase-10-visual-qa-a11y` | **`66/66` Playwright/`axe-core` PASS** (`2` real WCAG fixes), **`98/98` tests PASS**, **`0` prod vulns**. Manual AT remains `PENDING HUMAN EXECUTION`. See [`PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md`](PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md). |
-| **Phase 11** | **Option C — Cloud Synthetic Staging Deployment Pack:** cloud IaC/container manifests, TLS/HSTS proxy, observability/alerting rules, GitHub Actions image build + Trivy scan & post-deploy smoke workflow | **`PLANNED`** | See [`PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md) | Platform-neutral pending `DEC-017` cloud residency opinion. |
+| **Phase 10** | **Option A / Track C — Visual QA, Playwright E2E & A11y:** automated Playwright + `@axe-core/playwright` (`1280px` & `360px`), keyboard/reflow/touch-target checks & manual NVDA/TalkBack sign-off workbook | **`COMPLETED & MERGED INTO main`** | `5453d3b` (from `phase-10-visual-qa-a11y` @ `21354e3`) · CI Run [`51862577535`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51862577535) (`success`: 3/3 jobs incl. Playwright) | **`66/66` Playwright/`axe-core` PASS** (`2` real WCAG fixes), **`98/98` tests PASS**, **`0` prod vulns**. Manual AT remains `PENDING HUMAN EXECUTION`. See [`PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md`](PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md). |
+| **Phase 11** | **Option C — Cloud Synthetic Staging Deployment Pack:** cloud IaC/container manifests, TLS/HSTS proxy, observability/alerting rules, GitHub Actions image build + Trivy scan & post-deploy smoke workflow | **`IN PROGRESS`** | `phase-11-cloud-staging-pack` | Platform-neutral pending `DEC-017` cloud residency opinion. |
 | **Phase 12** | **Option B — External `WS-4` Founder Prep Pack:** ready-to-send CAC/TM counsel brief, NDPA/DPCO/DPIA package, clinical/MLSCN SOP pack, non-punitive pilot MSA term sheet, pen-test RFP & PSP/SMS vendor scorecards | **`PLANNED`** | See [`PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md) | Prepares external `WS-4` reviews; never fabricates approvals. |
 | **Gate B** | Production Pilot Launch — **FIRST real student record allowed** | **`BLOCKED — WITH SUGGESTED FIXES`** | Locked per [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B | Blocked on external legal/CAC/NDPA/DPIA/clinical/MLSCN/pilot-MSA gates (`DEC-001`, `016`–`019`, `021`, `022`). **See §4.1 for exact unblocking steps.** |
 
@@ -52,8 +52,8 @@ flowchart LR
     P6 --> P7["Phase 7 (85693a1)\nMERGED TO MAIN"]
     P7 --> P8["Phase 8: Opt A / Track A\nUI COMPLETION (MERGED)"]
     P8 --> P9["Phase 9: Opt A / Track B\nWORKFLOW INTEGRATION (MERGED)"]
-    P9 --> P10["Phase 10: Opt A / Track C\nPLAYWRIGHT & A11Y (AWAITING MERGE)"]
-    P10 --> P11["Phase 11: Opt C\nCLOUD STAGING PACK"]
+    P9 --> P10["Phase 10: Opt A / Track C\nPLAYWRIGHT & A11Y (MERGED)"]
+    P10 --> P11["Phase 11: Opt C\nCLOUD STAGING PACK (IN PROGRESS)"]
     P11 --> P12["Phase 12: Opt B\nWS-4 FOUNDER PACK"]
     P12 --> GB["Gate B: Live Pilot\nBLOCKED"]
     EXT["External WS-4:\nCAC, NDPA, Clinical,\nMLSCN, Pilot MSA"] -.->|"Required to unblock"| GB
@@ -135,22 +135,18 @@ flowchart LR
 - Refactored auth forms, `WorkspaceBootstrapView`, `NotificationCenter`, and `WorkspaceShell` (`/auth/me`, `/context-switch`, `/logout`), and wired all **5 workspaces** (`Student`, `Lab`, `University`, `Ops`, `QA`) to canonical `/api/v1/*` endpoints with graceful synthetic preview fallbacks.
 - Merged at **`934273e`** (from `phase-9-workflow-integration` @ `1bf22a1`, CI Run [`51859999866`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51859999866) `success`, **`98/98` tests PASS**, **`30/30` static pages**, Gate B exit `2`). See [`PHASE_9_WORKFLOW_INTEGRATION_REPORT.md`](PHASE_9_WORKFLOW_INTEGRATION_REPORT.md).
 
+### 2.12 Phase 10 — Option A / Track C: Visual QA, Playwright E2E & Accessibility Hardening (`COMPLETED & MERGED INTO main`)
+- Installed `@playwright/test` and `@axe-core/playwright` (`devDependencies` only; `0` prod vulnerabilities), authored `playwright.config.ts` (`desktop-1280` & `mobile-360` touch), `tests/e2e/a11y-and-visual.spec.ts` (`54` tests across all 27 routes), `tests/e2e/keyboard-and-interactions.spec.ts` (`12` interactive/redirect/reduced-motion tests), and [`docs/10-quality-assurance/MANUAL_AT_SIGNOFF_WORKBOOK.md`](docs/10-quality-assurance/MANUAL_AT_SIGNOFF_WORKBOOK.md) (`PENDING HUMAN EXECUTION`).
+- Caught and fixed **2 genuine WCAG 2.2 AA defects** (`scrollable-region-focusable` on `DataTable`/`AccessibleChartWithTable` and `select-name` on 4 `<select>` controls) without disabling any `axe-core` rule. Wired Chromium + `pnpm test:e2e` into `.github/workflows/ci.yml`.
+- Merged at **`5453d3b`** (from `phase-10-visual-qa-a11y` @ `21354e3`, CI Run [`51862577535`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51862577535) `success`, **`164/164` tests PASS**). See [`PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md`](PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md).
+
 ---
 
 ## 3. Open & Upcoming Phases (Pre-Gate B Roadmap per `RDM-007`)
 
 See full specifications in [`docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md).
 
-### 3.1 Phase 10 — Option A / Track C: Visual QA, Playwright E2E & Accessibility Hardening · *`IN PROGRESS`*
-- **Branch:** `phase-10-visual-qa-a11y`
-- **Scope:**
-  - Install `@playwright/test` and `@axe-core/playwright` (`devDependencies` only; verify `0` prod vulnerabilities).
-  - Run automated browser E2E + `axe-core` (`wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`) across public/auth routes and all 5 workspaces at **desktop (`1280×800`)** and **mobile (`360×800`)**, asserting **`0` critical/serious violations**, visible `SYNTHETIC DEMO DATA` / `SYNTHETIC PREVIEW ONLY` notices, calm `PresumptivePositiveCard` copy, zero 2D horizontal overflow, and `>= 44px` mobile touch targets.
-  - Verify live browser `R-04` middleware redirect, skip-link keyboard jump, paste-friendly auth (`SC 3.3.8`), `AccessibleChartWithTable` toggle, `ModalDrawer` / `NotificationCenter` `Escape` dismissal, and `prefers-reduced-motion: reduce`.
-  - Publish [`docs/10-quality-assurance/MANUAL_AT_SIGNOFF_WORKBOOK.md`](docs/10-quality-assurance/MANUAL_AT_SIGNOFF_WORKBOOK.md) for human **NVDA** & **Android TalkBack** checks (honestly marked `PENDING HUMAN EXECUTION`), and wire Playwright + `axe-core` into `.github/workflows/ci.yml`.
-- **Stop Gate:** `PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md` + remote CI green (3/3 jobs incl. Playwright) → await founder approval for Phase 11.
-
-### 3.2 Phase 11 — Option C: Cloud Synthetic Staging Deployment Pack · *`PLANNED`*
+### 3.1 Phase 11 — Option C: Cloud Synthetic Staging Deployment Pack · *`IN PROGRESS`*
 - **Branch:** `phase-11-cloud-staging-pack`
 - **Scope:** Platform-neutral container deployment manifests / Terraform skeleton (pending `DEC-017`), TLS 1.2+/1.3 + HSTS proxy config, `.env.staging.example`, observability/alerting rules, `.github/workflows/container-staging.yml` with **Trivy** image scanning, and `infra/cloud/STAGING_DEPLOY_RUNBOOK.md`.
 
