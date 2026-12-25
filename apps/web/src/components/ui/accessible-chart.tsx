@@ -51,7 +51,12 @@ export function AccessibleChartWithTable({
       </div>
 
       {showTable ? (
-        <div className="overflow-x-auto">
+        <div
+          className="overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#3B3E95]"
+          tabIndex={0}
+          role="region"
+          aria-label={`${title} data table`}
+        >
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[#DCE2EC] bg-[#F4F7FB] text-xs font-semibold uppercase text-[#5E5399]">

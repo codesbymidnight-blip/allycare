@@ -99,6 +99,20 @@ jobs:
       - name: Production build (all packages & apps)
         run: pnpm build
 
+      - name: Install Playwright Chromium for E2E & WCAG 2.2 AA scans
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run Playwright E2E, mobile 360px & axe-core WCAG 2.2 AA checks
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
       - name: Dependency audit (high/critical)
         run: pnpm audit --prod --audit-level=high
 

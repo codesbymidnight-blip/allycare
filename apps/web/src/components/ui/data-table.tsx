@@ -92,7 +92,12 @@ export function DataTable<T extends { readonly id: string }>({
       {filtered.length === 0 ? (
         <EmptyState title={emptyTitle} description={emptyDescription} />
       ) : (
-        <div className="overflow-x-auto">
+        <div
+          className="overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#3B3E95]"
+          tabIndex={0}
+          role="region"
+          aria-label={caption}
+        >
           <table className="w-full min-w-[600px] border-collapse text-left text-sm">
             <caption className="sr-only">{caption}</caption>
             <thead>

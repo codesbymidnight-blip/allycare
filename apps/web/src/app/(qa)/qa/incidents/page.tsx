@@ -113,7 +113,7 @@ export default function QaIncidentsPage() {
           <span className="font-semibold text-[#272968]">Open Quality Incident / CAPA</span>
           <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Describe synthetic quality observation..." className="mt-1 min-h-[44px] w-full rounded-lg border border-[#6E7C91] px-3 text-sm" />
         </label>
-        <select value={severity} onChange={(e) => setSeverity(e.target.value)} className="min-h-[44px] rounded-lg border border-[#6E7C91] bg-white px-3 text-sm">
+        <select aria-label="Incident severity" value={severity} onChange={(e) => setSeverity(e.target.value)} className="min-h-[44px] rounded-lg border border-[#6E7C91] bg-white px-3 text-sm">
           <option value="low">low</option>
           <option value="medium">medium</option>
           <option value="high">high</option>

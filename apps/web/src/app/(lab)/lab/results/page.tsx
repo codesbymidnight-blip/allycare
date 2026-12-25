@@ -64,6 +64,7 @@ export default function LabResultsPage() {
             className="min-h-[44px] min-w-[200px] flex-1 rounded-lg border border-[#6E7C91] bg-white px-3 text-sm"
           />
           <select
+            aria-label="Result outcome taxonomy"
             value={outcome}
             onChange={(e) => setOutcome(e.target.value)}
             className="min-h-[44px] rounded-lg border border-[#6E7C91] bg-white px-3 text-sm"
