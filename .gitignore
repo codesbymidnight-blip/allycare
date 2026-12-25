@@ -26,6 +26,7 @@ ehthumbs.db
 .env
 .env.*
 !.env.example
+!infra/cloud/.env.staging.example
 *.pem
 *.key
 *.p12
