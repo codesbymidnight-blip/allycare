@@ -76,7 +76,8 @@ async function bootstrap(): Promise<void> {
 
   const openApiDoc = buildOpenApiDocument(app);
   if (env.APP_ENV !== "production") {
-    SwaggerModule.setup("api/docs", app, openApiDoc);
+    // Serve OpenAPI JSON directly without requiring @fastify/static for Swagger UI assets.
+    fastifyInstance.get("/api/docs-json", async () => openApiDoc);
   }
 
   await app.init();
