@@ -2,23 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3001";
-
-const WORKSPACE_HOME_BY_ROLE: Readonly<Record<string, string>> = {
-  STUDENT: "/student/home",
-  LAB_RECEPTION: "/lab/dashboard",
-  LAB_SCIENTIST_MLS: "/lab/dashboard",
-  LAB_DIRECTOR_AUTH: "/lab/dashboard",
-  UNI_PROG_ADMIN: "/institution/dashboard",
-  UNI_FINANCE_OBSERVER: "/institution/dashboard",
-  UNI_CLINICAL_AUTH_VIEWER: "/institution/dashboard",
-  OPS_SUPPORT: "/ops/dashboard",
-  OPS_ONBOARDING: "/ops/dashboard",
-  OPS_FINANCE: "/ops/dashboard",
-  OPS_SUPER_ADMIN: "/ops/dashboard",
-  QA_AUDITOR: "/qa/dashboard"
-};
+import {
+  ApiError,
+  apiPost,
+  WORKSPACE_HOME_BY_ROLE
+} from "@/lib/api-client";
 
 export function SignInForm() {
   const router = useRouter();
@@ -33,22 +21,10 @@ export function SignInForm() {
     setSubmitting(true);
 
     try {
-      const response = await fetch(`${API_BASE}/api/v1/auth/login`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
-      });
-
-      if (!response.ok) {
-        const body = (await response.json().catch(() => null)) as { message?: string } | null;
-        setErrorMessage(body?.message ?? "Email or password was not recognised.");
-        return;
-      }
-
-      const data = (await response.json()) as {
+      const data = await apiPost<{
         user?: { activeRole?: string; mfaRequired?: boolean; mfaVerified?: boolean };
-      };
+      }>("/api/v1/auth/login", { email, password });
+
       setPassword("");
 
       if (data.user?.mfaRequired && !data.user.mfaVerified) {
@@ -57,8 +33,12 @@ export function SignInForm() {
       }
       const nextPath = WORKSPACE_HOME_BY_ROLE[data.user?.activeRole ?? ""] ?? "/student/home";
       router.push(nextPath);
-    } catch {
-      setErrorMessage("Unable to reach the authentication service. Please try again.");
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setErrorMessage(err.detail || "Email or password was not recognised.");
+      } else {
+        setErrorMessage("Unable to reach the authentication service. Please try again.");
+      }
     } finally {
       setSubmitting(false);
     }
