@@ -7,11 +7,11 @@
 | **Parent Organisation** | Ally Partners |
 | **Proposed Operating Entity** | AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — [`DEC-001`](docs/14-governance/DECISION_REGISTER.md))* |
 | **Initial Market** | Nigerian tertiary educational institutions (universities, polytechnics, colleges of education) |
-| **Last Updated** | `2026-12-24` |
-| **`main` Branch** | `85693a1` — Phase 7 merged cleanly (`phase-7-staging-and-gate-b-prep` @ `a4e0c45`, CI Run `51549278374` **`success`**) |
+| **Last Updated** | `2026-12-25` |
+| **`main` Branch** | `b749ab9` — Phase 7 merged (`85693a1`), boot fix (`52a4c8f`, CI Run `51852974713` **`success`**), Pre-Gate B roadmap (`459fe8f`), CI branch prep (`b749ab9`) |
 | **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
-| **Active Development Branch** | `phase-8-ui-completion` *(branched off `main` — Phase 8 in progress)* |
-| **Live Test & Security Baseline** | **`91/91` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`0` prod vulnerabilities (`pnpm audit --prod`)** |
+| **Active Development Branch** | `phase-8-ui-completion` *(Phase 8 complete — awaiting founder merge approval)* |
+| **Live Test & Security Baseline** | **`93/93` tests PASS** (`0` skipped, `REQUIRE_DB_TESTS=true`) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`30/30` static Next.js pages (`24` workspace routes)** · **`0` prod vulnerabilities (`pnpm audit --prod`)** |
 | **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
 
 > **Purpose:** Single central source of truth showing **what AP Care is building**, **what has been completed and verified**, **what comes next**, **what is blocked (with suggested fixes)**, and **where every canonical specification and audit report lives**.
@@ -32,7 +32,7 @@
 | **Phase 5** | 5 Workspaces Full UI, Comms & Exports: `M10` privacy-safe comms + DLQ; `M11` 5 bootstrap endpoints, `k`-suppressed aggregates, dual-checked async exports; `M12` support/appeals, CAPA, Break-Glass (`FR-055`); `worker.ts` outbox relay (`R-03`); Redis `R-01`; Next.js middleware `R-04`; accessible 5-workspace UI | **`COMPLETED & MERGED INTO main`** | `b653759` (from `phase-5-workspaces-comms-exports` @ `5ce427b`) · CI Run `50996768656` (`success`: 3/3 jobs) | **`79/79` tests PASS**, **`44/44 FORCE RLS`**, **`86` OpenAPI paths**. Closed `R-01`, `R-03`, `R-04`. See [`PHASE_5_DELIVERY_REPORT.md`](PHASE_5_DELIVERY_REPORT.md). |
 | **Phase 6** | Hardening & Gate A Exit: full `TC-SEC`/`TC-ACC`, `10,000`-student synthetic scale seed + `k6` `TC-PERF-01`–`07` suite, live encrypted DR restore drill (`7.73 s`), `R-02` KMS envelope encryption, `DEP-MOD` closure (`0` vulns), security headers & `X-Ally-Env` guard | **`COMPLETED & MERGED INTO main`** | `b5b41ba` (from `phase-6-hardening-gate-a` @ `4979fe2`) · CI Run `51007639290` (`success`: 3/3 jobs) | **`91/91` tests PASS**, **`0` prod vulnerabilities**, **`44/44 FORCE RLS`**, **`0/50` cross-tenant leaks @ 10k**. See [`PHASE_6_HARDENING_AND_GATE_A_REPORT.md`](PHASE_6_HARDENING_AND_GATE_A_REPORT.md). |
 | **Phase 7** | Pre-Gate B Staging Packaging & Operational Readiness (100% synthetic): multi-stage non-root Dockerfiles (`api`/`worker`/`web`), `docker-compose.staging.yml`, executable `gate-b-preflight.mjs` guard, Tier-0 `staging-smoke.mjs`, and founder-ready [`GATE_B_READINESS_DOSSIER.md`](GATE_B_READINESS_DOSSIER.md) | **`COMPLETED & MERGED INTO main`** | `85693a1` (from `phase-7-staging-and-gate-b-prep` @ `a4e0c45`) · CI Run `51549278374` (`success`: 3/3 jobs) | `91/91` tests PASS, `0` prod vulns, `44/44 FORCE RLS`, `gate-b-preflight.mjs` exits `0` (`staging-audit`) & `2` (`require-gate-b` hard stop). |
-| **Phase 8** | **Option A / Track A — Product UI Completion:** shared UI component system (`DataTable`, `AccessibleChartWithTable`, `Modal`/`Drawer`, `NotificationCenter`, empty/loading/error states) & full multi-screen responsive trees across all 5 workspaces (100% synthetic) | **`IN PROGRESS`** | `phase-8-ui-completion` | Zero live clinical workflows enabled; prominent synthetic labels on all lab/clinical screens. |
+| **Phase 8** | **Option A / Track A — Product UI Completion:** shared UI component system (`DataTable`, `AccessibleChartWithTable`, `ModalDrawer`, `NotificationCenter`, empty/loading/error states) & full **24-route** responsive screen trees across all 5 workspaces (100% synthetic) | **`COMPLETED — AWAITING MERGE APPROVAL`** | `phase-8-ui-completion` | **`93/93` tests PASS**, **`30/30` static pages**, **`0` prod vulns**. See [`PHASE_8_UI_COMPLETION_REPORT.md`](PHASE_8_UI_COMPLETION_REPORT.md). |
 | **Phase 9** | **Option A / Track B — Controlled Workflow Integration:** typed CSRF/cookie API client wiring all 5 workspaces to existing `86` `/api/v1/*` endpoints under RBAC/ABAC/RLS controls | **`PLANNED`** | See [`PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md) | All `INT_*` live/government flags remain strictly `"false"`. |
 | **Phase 10** | **Option A / Track C — Visual QA, Playwright E2E & A11y:** automated Playwright + `@axe-core/playwright` (`1280px` & `360px`), keyboard/reflow/touch-target checks & manual NVDA/TalkBack sign-off workbook | **`PLANNED`** | See [`PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md) | Manual device screen-reader checks honestly tracked as human-executed. |
 | **Phase 11** | **Option C — Cloud Synthetic Staging Deployment Pack:** cloud IaC/container manifests, TLS/HSTS proxy, observability/alerting rules, GitHub Actions image build + Trivy scan & post-deploy smoke workflow | **`PLANNED`** | See [`PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md) | Platform-neutral pending `DEC-017` cloud residency opinion. |
@@ -50,7 +50,7 @@ flowchart LR
     P4 --> P5["Phase 5 (b653759)\nMERGED TO MAIN"]
     P5 --> P6["Phase 6 (b5b41ba)\nMERGED TO MAIN"]
     P6 --> P7["Phase 7 (85693a1)\nMERGED TO MAIN"]
-    P7 --> P8["Phase 8: Opt A / Track A\nUI COMPLETION (IN PROGRESS)"]
+    P7 --> P8["Phase 8: Opt A / Track A\nUI COMPLETION (AWAITING MERGE)"]
     P8 --> P9["Phase 9: Opt A / Track B\nWORKFLOW INTEGRATION"]
     P9 --> P10["Phase 10: Opt A / Track C\nPLAYWRIGHT & A11Y"]
     P10 --> P11["Phase 11: Opt C\nCLOUD STAGING PACK"]

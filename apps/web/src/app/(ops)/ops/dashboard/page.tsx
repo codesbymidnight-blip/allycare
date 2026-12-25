@@ -1,6 +1,8 @@
 import { StatusChip } from "@/components/status-chip";
+import { MetricCard } from "@/components/ui/states";
 import { WorkspaceBootstrapView } from "@/components/workspace-bootstrap-view";
 import { WorkspaceShell } from "@/components/workspace-shell";
+import { OPS_NAV } from "@/lib/synthetic-fixtures";
 
 const OPS_MODULES = [
   { title: "Tenants & Programmes", detail: "Onboard tertiary institutions and manage programme lifecycles without accessing clinical results.", badge: "M02 / M03" },
@@ -15,15 +17,20 @@ export default function OpsDashboardPage() {
       workspaceTitle="AP Care Operations Console"
       workspaceBadge="No Blanket Clinical Access"
       description="Coordinate institution onboarding, provider onboarding, finance reconciliation, support queues, and operational performance under least-privilege boundaries."
-      navItems={[
-        { label: "Control Plane", href: "/ops/dashboard" },
-        { label: "Modules", href: "/ops/dashboard#modules" }
-      ]}
+      navItems={OPS_NAV}
     >
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <MetricCard label="Synthetic Tenants" value={2} hint="Alpha Univ & Beta Poly" badge="M02" badgeTone="teal" />
+        <MetricCard label="Verified Labs" value={2} hint="1 expired blocked by gate" badge="M05" badgeTone="success" />
+        <MetricCard label="Ledger Variance" value="0 kobo" hint="DEBIT == CREDIT enforced" badge="M09" badgeTone="teal" />
+        <MetricCard label="Clinical Blanket Access" value="OFF" hint="Break-Glass only (FR-055)" badge="Locked" badgeTone="purple" />
+      </div>
+
       <WorkspaceBootstrapView
         workspaceKey="ops"
         emptyHint="No active operational queues pending right now."
       />
+
       <section id="modules" className="grid gap-4 md:grid-cols-2">
         {OPS_MODULES.map((m) => (
           <article key={m.title} className="rounded-xl border border-[#DCE2EC] bg-white p-5">
