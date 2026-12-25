@@ -84,7 +84,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=web
 
       - name: Trivy scan — ap-care-api:staging (CRITICAL/HIGH)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ap-care-api:staging
           severity: CRITICAL,HIGH
@@ -92,7 +92,7 @@ jobs:
           exit-code: "1"
 
       - name: Trivy scan — ap-care-worker:staging (CRITICAL/HIGH)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ap-care-worker:staging
           severity: CRITICAL,HIGH
@@ -100,7 +100,7 @@ jobs:
           exit-code: "1"
 
       - name: Trivy scan — ap-care-web:staging (CRITICAL/HIGH)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ap-care-web:staging
           severity: CRITICAL,HIGH
