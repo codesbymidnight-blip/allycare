@@ -1,0 +1,91 @@
+# AP Care — Synthetic Staging Observability & Alerting Baseline (Prometheus / Alertmanager)
+# Covers all 8 mandatory operational and security alert signals from RDM-007 §3.4.
+
+groups:
+  - name: ap_care_staging_alerts
+    interval: 30s
+    rules:
+      - alert: ApiHigh5xxErrorRate
+        expr: |
+          (sum(rate(http_requests_total{service="ap-care-api",status=~"5.."}[5m]))
+           / clamp_min(sum(rate(http_requests_total{service="ap-care-api"}[5m])), 1)) > 0.02
+        for: 3m
+        labels:
+          severity: critical
+          component: api
+        annotations:
+          summary: "AP Care API 5xx error rate exceeded 2% for 3 minutes"
+          runbook: "infra/cloud/STAGING_DEPLOY_RUNBOOK.md"
+
+      - alert: ApiReadinessCheckFailed
+        expr: probe_success{job="ap-care-api-health-ready"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: api
+        annotations:
+          summary: "AP Care API /health/ready probe failing"
+          runbook: "infra/cloud/STAGING_DEPLOY_RUNBOOK.md"
+
+      - alert: PostgresConnectionPoolExhausted
+        expr: (pg_stat_activity_count / clamp_min(pg_settings_max_connections, 1)) > 0.85
+        for: 2m
+        labels:
+          severity: warning
+          component: postgres
+        annotations:
+          summary: "PostgreSQL 16 connection pool usage exceeded 85%"
+          runbook: "infra/cloud/STAGING_DEPLOY_RUNBOOK.md"
+
+      - alert: RedisOutageDetected
+        expr: redis_up{service="ap-care-redis"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: redis
+        annotations:
+          summary: "Redis 7 unavailable — rate limiting, TOTP replay guard, and queues impacted"
+          runbook: "infra/cloud/STAGING_DEPLOY_RUNBOOK.md"
+
+      - alert: CommsDlqOrWebhookFailureSpike
+        expr: |
+          increase(ap_care_comms_dlq_total[15m]) > 5
+          or increase(ap_care_webhook_verification_failures_total[15m]) > 5
+        for: 2m
+        labels:
+          severity: warning
+          component: worker
+        annotations:
+          summary: "Spike in privacy-safe communications DLQ items or payment webhook verification failures"
+          runbook: "infra/cloud/STAGING_DEPLOY_RUNBOOK.md"
+
+      - alert: UnexpectedBreakGlassGrant
+        expr: increase(ap_care_audit_events_total{action="BREAK_GLASS_APPROVED"}[5m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+          component: security
+        annotations:
+          summary: "Break-Glass emergency clinical access granted — notify QA & Security immediately"
+          runbook: "docs/09-security-and-compliance/INCIDENT_RESPONSE_PLAN.md"
+
+      - alert: CrossTenantForbiddenSpike
+        expr: |
+          sum(increase(http_requests_total{service="ap-care-api",status=~"403|404"}[5m])) > 50
+        for: 2m
+        labels:
+          severity: warning
+          component: security
+        annotations:
+          summary: "Elevated 403/404 responses detected — review for cross-tenant probe or RBAC misconfiguration"
+          runbook: "docs/09-security-and-compliance/INCIDENT_RESPONSE_PLAN.md"
+
+      - alert: BackupOrDrJobFailed
+        expr: increase(ap_care_backup_failures_total[1h]) > 0
+        for: 0m
+        labels:
+          severity: critical
+          component: backup
+        annotations:
+          summary: "Encrypted PostgreSQL backup or DR verification job failed"
+          runbook: "infra/cloud/STAGING_DEPLOY_RUNBOOK.md"
