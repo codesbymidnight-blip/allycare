@@ -2,7 +2,7 @@ name: AP Care CI
 
 on:
   push:
-    branches: [main, phase-1b-security-remediation, phase-2-core-workflows, phase-3-clinical-safety, phase-4-finance-ledger, phase-5-workspaces-comms-exports, phase-6-hardening-gate-a, phase-7-staging-and-gate-b-prep, phase-8-ui-completion, phase-9-workflow-integration, phase-10-visual-qa-a11y, phase-11-cloud-staging-pack]
+    branches: [main, phase-1b-security-remediation, phase-2-core-workflows, phase-3-clinical-safety, phase-4-finance-ledger, phase-5-workspaces-comms-exports, phase-6-hardening-gate-a, phase-7-staging-and-gate-b-prep, phase-8-ui-completion, phase-9-workflow-integration, phase-10-visual-qa-a11y, phase-11-cloud-staging-pack, phase-12-ws4-founder-prep-pack]
   pull_request:
 
 permissions:
