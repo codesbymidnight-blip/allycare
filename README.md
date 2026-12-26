@@ -4,9 +4,9 @@
 > **Parent Organisation:** Ally Partners  
 > **Product (Working Name):** **AP Care** *(formerly `Ally Care` in `SRC-001`/`SRC-002`; never abbreviate to standalone `APC`)*  
 > **Proposed Operating Entity:** AP Care Health Technologies Limited *(subject to CAC registration & trademark clearance — [`DEC-001`](docs/14-governance/DECISION_REGISTER.md) / [`NAME_AND_TRADEMARK_RISK.md`](docs/01-market-research/NAME_AND_TRADEMARK_RISK.md))*  
-> **Current Milestone:** Phases 0–8 merged on `main` (`1640666`, Phase 8 CI Run [`51858083087`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51858083087) `success`) · Phase 9 (`phase-9-workflow-integration`) active  
-> **Live Baseline:** **`93/93` tests PASS** (`0` skipped) · **`44/44` operational tables `FORCE RLS`** · **`86` canonical OpenAPI 3.1 paths** · **`30/30` static Next.js pages (`24` canonical workspace routes)** · **`0` production vulnerabilities (`pnpm audit --prod`)**  
-> **Central Tracker:** See [`IMPLEMENTATION_PLAN_AND_REPORT.md`](IMPLEMENTATION_PLAN_AND_REPORT.md) and [`docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md) (`RDM-007`).
+> **Current Milestone:** **All Pre-Gate B Phases 0–12 merged on `main` (`3c693ff`, Phase 12 CI Run [`51914516003`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51914516003) `success`)** · Ready for external `WS-4` & staging validation  
+> **Live Baseline:** **`164/164` tests PASS** (`98` unit/integration + `66` Playwright/`axe-core` E2E, `0` skipped) · **`44/44` `FORCE RLS`** · **`86` OpenAPI 3.1 paths** · **`30/30` static Next.js pages (`24` workspace routes)** · **`0` prod vulns** · **`0` fixable CRITICAL/HIGH Trivy CVEs**  
+> **Central Tracker:** See [`IMPLEMENTATION_PLAN_AND_REPORT.md`](IMPLEMENTATION_PLAN_AND_REPORT.md), [`GATE_B_READINESS_DOSSIER.md`](GATE_B_READINESS_DOSSIER.md), and [`docs/14-governance/ws4-packages/README.md`](docs/14-governance/ws4-packages/README.md).
 
 ---
 
@@ -35,9 +35,12 @@
 | `M10` Comms/DLQ · `M11` Dashboards, `k`-Suppression & Async Exports · `M12` Support/CAPA/Break-Glass | **Merged on `main`** (Phase 5) |
 | Phase 6 Hardening & Gate A Exit (`TC-SEC`/`TC-ACC`, `10k` seed, `k6` suite, DR drill `7.73 s`, KMS envelope) | **Merged on `main`** (Phase 6) |
 | Phase 7 Staging Packaging & Gate B Guard (`api`/`worker`/`web` Dockerfiles, `gate-b-preflight.mjs`, Dossier) | **Merged on `main`** (Phase 7) |
-| **Phase 8 (Opt A / Track A):** Shared UI Library & **24 Canonical Workspace Routes** (`30/30` static pages) | **Merged on `main`** (`1640666`, Phase 8 CI green) |
-| **Phase 9 (Opt A / Track B):** Controlled Workflow Integration (typed CSRF/cookie API client) | **In Progress** (`phase-9-workflow-integration`) |
-| **Phases 10–12:** Track C Playwright/A11y · Opt C Cloud Staging Pack · Opt B `WS-4` Founder Prep Pack | **Planned** (see [`PRE_GATE_B_EXECUTION_PHASES.md`](docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASES.md)) |
+| **Phase 8 (Opt A / Track A):** Shared UI Library & **24 Canonical Workspace Routes** (`30/30` static pages) | **Merged on `main`** (`1640666`) |
+| **Phase 9 (Opt A / Track B):** Controlled Workflow Integration (typed CSRF/cookie API client) | **Merged on `main`** (`934273e`) |
+| **Phase 10 (Opt A / Track C):** Playwright E2E + `axe-core` WCAG 2.2 AA (`66/66` PASS) & Manual AT Workbook | **Merged on `main`** (`5453d3b`) |
+| **Phase 11 (Opt C):** Cloud Synthetic Staging Pack (Caddy TLS/HSTS, Terraform blueprint, 8 alerts, Trivy-hardened images) | **Merged on `main`** (`1613d1a`) |
+| **Phase 12 (Opt B):** External `WS-4` Founder Prep Pack (`6` counsel/clinical/MSA/RFP/vendor briefs + validator) | **Merged on `main`** (`3c693ff`) |
+| **Gate B:** Controlled Live Pilot Launch (real student data) | **`BLOCKED`** — awaiting external `WS-4` sign-offs |
 
 ---
 
@@ -79,7 +82,7 @@ cd allycare
 pnpm install --frozen-lockfile
 ```
 
-*(Note: `main` contains all merged phases through Phase 8. To follow active Phase 9 integration work, check out `phase-9-workflow-integration` once branched.)*
+*(Note: `main` contains **all merged Phases 0–12**. Run `pnpm test:e2e` after building for all 66 Playwright + `axe-core` checks.)*
 
 ---
 
