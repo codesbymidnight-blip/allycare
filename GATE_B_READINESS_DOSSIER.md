@@ -3,14 +3,17 @@
 | Field | Value |
 |---|---|
 | **Document ID** | `GOV-GB-001` |
-| **Last Updated** | `2026-12-24` |
-| **Engineering Status (Phases 0–7 / Gate A)** | **`READY`** (`91/91` tests PASS, **`44/44 FORCE RLS`**, **`0` prod vulnerabilities**, **`86` OpenAPI paths**, `10k` synthetic benchmark + live encrypted DR drill `7.73 s`, staging Docker pack ready) |
+| **Last Updated** | `2026-12-26` |
+| **Engineering Status (Phases 0–11 / Gate A)** | **`READY`** (`98/98` unit/integration + `66/66` Playwright/`axe-core` E2E = **`164/164` PASS**, **`44/44 FORCE RLS`**, **`0` prod vulns**, **`0` fixable CRITICAL/HIGH Trivy CVEs**, **`86` OpenAPI paths**, cloud staging pack ready) |
 | **Live Pilot Status (Gate B — Real Student Data)** | **`NO-GO — BLOCKED`** *(Hard-enforced by `infra/scripts/gate-b-preflight.mjs --mode=require-gate-b` exit code `2`)* |
 | **Mandatory Rule** | **Zero real student health or screening records** may enter any AP Care environment until every item in §§1–4 below is closed with signed evidence and §5 shows unanimous Go/No-Go approval. |
 
 ---
 
 ## 1. External `WS-4` Action Pack *(Exact Decisions & Counsel Questions)*
+
+> **Ready-to-Dispatch Engagement Packages (Phase 12 — Option B):** See [`docs/14-governance/ws4-packages/README.md`](docs/14-governance/ws4-packages/README.md) for copy-ready briefs:
+> [01 CAC/TM](docs/14-governance/ws4-packages/01_CAC_AND_TRADEMARK_COUNSEL_BRIEF.md) · [02 NDPA/DPIA](docs/14-governance/ws4-packages/02_NDPA_2023_DPCO_AND_DPIA_PACKAGE.md) · [03 Clinical/MLSCN](docs/14-governance/ws4-packages/03_CLINICAL_AND_MLSCN_GOVERNANCE_PACK.md) · [04 Pilot MSA](docs/14-governance/ws4-packages/04_PILOT_INSTITUTION_MSA_TERM_SHEET.md) · [05 Pen-Test RFP](docs/14-governance/ws4-packages/05_EXTERNAL_PENTEST_RFP.md) · [06 Vendor Scorecards](docs/14-governance/ws4-packages/06_PSP_AND_DND_VENDOR_SCORECARD.md).
 
 | Decision ID | Owner / Specialist | Exact Question / Action Required to Clear | Status |
 |---|---|---|---|

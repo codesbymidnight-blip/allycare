@@ -10,7 +10,7 @@
 | **Last Updated** | `2026-12-26` |
 | **`main` Branch** | `1613d1a` — Phase 11 merged (`phase-11-cloud-staging-pack` @ `dec7803`, CI Runs [`51867492424`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51867492424) & [`51867492388`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51867492388) **`success`**) |
 | **Preserved Phase 1 Checkpoint** | `3fba277a50c7462d6fd175a9597547db5271ddec` *(intact in `main` ancestry)* |
-| **Active Development Branch** | `phase-12-ws4-founder-prep-pack` *(Phase 12 in progress — final pre-Gate B execution phase)* |
+| **Active Development Branch** | `phase-12-ws4-founder-prep-pack` *(Phase 12 complete — awaiting founder merge approval)* |
 | **Live Test & Security Baseline** | **`98/98` unit/integration + `66/66` Playwright/`axe-core` E2E PASS (`164/164` total, `0` skipped)** · **`44/44` `FORCE RLS`** · **`86` OpenAPI 3.1 paths** · **`30/30` static pages** · **`0` prod vulns** |
 | **Data Compliance (`WNT-006`)** | **100% synthetic data only** (`TEN-SYN-*`, `LAB-SYN-*`, `.invalid` domains). Zero real student/clinical data anywhere in repo, tests, or CI. |
 
@@ -36,7 +36,7 @@
 | **Phase 9** | **Option A / Track B — Controlled Workflow Integration:** typed CSRF/cookie API client wiring all 5 workspaces to existing `86` `/api/v1/*` endpoints under RBAC/ABAC/RLS controls | **`COMPLETED & MERGED INTO main`** | `934273e` (from `phase-9-workflow-integration` @ `1bf22a1`) · CI Run [`51859999866`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51859999866) (`success`: 3/3 jobs) | **`98/98` tests PASS**, **`30/30` static pages**, **`0` prod vulns**, Gate B exit `2`. See [`PHASE_9_WORKFLOW_INTEGRATION_REPORT.md`](PHASE_9_WORKFLOW_INTEGRATION_REPORT.md). |
 | **Phase 10** | **Option A / Track C — Visual QA, Playwright E2E & A11y:** automated Playwright + `@axe-core/playwright` (`1280px` & `360px`), keyboard/reflow/touch-target checks & manual NVDA/TalkBack sign-off workbook | **`COMPLETED & MERGED INTO main`** | `5453d3b` (from `phase-10-visual-qa-a11y` @ `21354e3`) · CI Run [`51862577535`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51862577535) (`success`: 3/3 jobs incl. Playwright) | **`66/66` Playwright/`axe-core` PASS** (`2` real WCAG fixes), **`98/98` tests PASS**, **`0` prod vulns**. Manual AT remains `PENDING HUMAN EXECUTION`. See [`PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md`](PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md). |
 | **Phase 11** | **Option C — Cloud Synthetic Staging Deployment Pack:** cloud IaC/container manifests, TLS/HSTS proxy, observability/alerting rules, GitHub Actions image build + Trivy scan & post-deploy smoke workflow | **`COMPLETED & MERGED INTO main`** | `1613d1a` (from `phase-11-cloud-staging-pack` @ `dec7803`) · CI Runs [`51867492424`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51867492424) & [`51867492388`](https://github.com/codesbymidnight-blip/allycare/actions/runs/51867492388) (`success`) | **`9` artifacts validated**, **`0` fixable CRITICAL/HIGH CVEs in Trivy**, **`164/164` tests PASS**. See [`PHASE_11_CLOUD_STAGING_PACK_REPORT.md`](PHASE_11_CLOUD_STAGING_PACK_REPORT.md). |
-| **Phase 12** | **Option B — External `WS-4` Founder Prep Pack:** ready-to-send CAC/TM counsel brief, NDPA/DPCO/DPIA package, clinical/MLSCN SOP pack, non-punitive pilot MSA term sheet, pen-test RFP & PSP/SMS vendor scorecards | **`IN PROGRESS`** | `phase-12-ws4-founder-prep-pack` | Prepares external `WS-4` reviews; never fabricates approvals. |
+| **Phase 12** | **Option B — External `WS-4` Founder Prep Pack:** ready-to-send CAC/TM counsel brief, NDPA/DPCO/DPIA package, clinical/MLSCN SOP pack, non-punitive pilot MSA term sheet, pen-test RFP & PSP/SMS vendor scorecards | **`COMPLETED — AWAITING MERGE APPROVAL`** | `phase-12-ws4-founder-prep-pack` | **`7` docs validated** (disclaimers, links, zero legacy defaults), **`164/164` tests PASS**, Gate B exit `2`. See [`PHASE_12_WS4_PREP_PACK_REPORT.md`](PHASE_12_WS4_PREP_PACK_REPORT.md). |
 | **Gate B** | Production Pilot Launch — **FIRST real student record allowed** | **`BLOCKED — WITH SUGGESTED FIXES`** | Locked per [`RELEASE_CHECKLIST.md`](docs/10-quality-assurance/RELEASE_CHECKLIST.md) Part B | Blocked on external legal/CAC/NDPA/DPIA/clinical/MLSCN/pilot-MSA gates (`DEC-001`, `016`–`019`, `021`, `022`). **See §4.1 for exact unblocking steps.** |
 
 ```mermaid
@@ -54,7 +54,7 @@ flowchart LR
     P8 --> P9["Phase 9: Opt A / Track B\nWORKFLOW INTEGRATION (MERGED)"]
     P9 --> P10["Phase 10: Opt A / Track C\nPLAYWRIGHT & A11Y (MERGED)"]
     P10 --> P11["Phase 11: Opt C\nCLOUD STAGING PACK (MERGED)"]
-    P11 --> P12["Phase 12: Opt B\nWS-4 FOUNDER PACK (IN PROGRESS)"]
+    P11 --> P12["Phase 12: Opt B\nWS-4 FOUNDER PACK (AWAITING MERGE)"]
     P12 --> GB["Gate B: Live Pilot\nBLOCKED"]
     EXT["External WS-4:\nCAC, NDPA, Clinical,\nMLSCN, Pilot MSA"] -.->|"Required to unblock"| GB
 ```
@@ -221,6 +221,7 @@ See full specifications in [`docs/13-delivery-roadmap/PRE_GATE_B_EXECUTION_PHASE
 ## 6. Central Reference Document Directory
 
 ### 6.1 Phase Verification, Security & Audit Reports (Repo Root)
+- [`PHASE_12_WS4_PREP_PACK_REPORT.md`](PHASE_12_WS4_PREP_PACK_REPORT.md) — Phase 12 (Option B): 6 ready-to-dispatch external `WS-4` packages ([`docs/14-governance/ws4-packages/`](docs/14-governance/ws4-packages/README.md)) & validator
 - [`PHASE_11_CLOUD_STAGING_PACK_REPORT.md`](PHASE_11_CLOUD_STAGING_PACK_REPORT.md) — Phase 11 (Option C): cloud synthetic staging pack, TLS/HSTS Caddy, Terraform blueprint (`DEC-017`), 8 alerts, Trivy CI workflow & validator
 - [`PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md`](PHASE_10_VISUAL_QA_AND_A11Y_REPORT.md) — Phase 10 (Option A / Track C): Playwright + `axe-core` (`66/66` PASS), `2` real WCAG 2.2 AA fixes & [`MANUAL_AT_SIGNOFF_WORKBOOK.md`](docs/10-quality-assurance/MANUAL_AT_SIGNOFF_WORKBOOK.md)
 - [`PHASE_9_WORKFLOW_INTEGRATION_REPORT.md`](PHASE_9_WORKFLOW_INTEGRATION_REPORT.md) — Phase 9 (Option A / Track B): typed CSRF/cookie API client, 5-workspace API wiring & `98/98` test proof
